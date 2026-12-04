@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCAFUS. — студия лендингов с характером</title>
+  <meta name="description" content="Сайты, которые продают с первого экрана. Уникальный дизайн, живые анимации, RU / EN.">
+  <meta name="theme-color" content="#121316">
+  <link rel="canonical" href="https://scafus.github.io/">
+
+  <!-- Фавикон -->
+  <link rel="icon" href="favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Превью ссылки (Telegram, WhatsApp, соцсети) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://scafus.github.io/">
+  <meta property="og:site_name" content="SCAFUS">
+  <meta property="og:title" content="SCAFUS. — студия лендингов с характером">
+  <meta property="og:description" content="Сайты, которые продают с первого экрана. Уникальный дизайн, живые анимации, RU / EN.">
+  <meta property="og:image" content="https://scafus.github.io/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SCAFUS — сайты, которые продают с первого экрана">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCAFUS. — студия лендингов с характером">
+  <meta name="twitter:description" content="Сайты, которые продают с первого экрана. Уникальный дизайн, живые анимации, RU / EN.">
+  <meta name="twitter:image" content="https://scafus.github.io/og-image.jpg">
+
+  <!-- Включаем режим анимаций как можно раньше, чтобы не было «мигания» hero -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!rm) d.classList.add('motion');
+      /* повторный заход в этой вкладке — логотип сразу готов */
+      try { if (sessionStorage.getItem('scaf-intro-seen')) d.classList.add('intro-done', 'intro-seen'); } catch (e) {}
+      /* Новогодний режим (снег, сугробы, ёлка в «Знакомьтесь, Скафус»): html.newyear.
+         Включается сам с 1 декабря по 14 января по дате на устройстве посетителя.
+         Выключить совсем: NEWYEAR = false. Включить всегда (для проверки): NEWYEAR = true. */
+      var NEWYEAR = 'auto';
+      var now = new Date(), m = now.getMonth(), day = now.getDate();
+      if (NEWYEAR === true || (NEWYEAR === 'auto' && (m === 11 || (m === 0 && day <= 14)))) d.classList.add('newyear');
+      /* страховка: если скрипты не стартовали — показываем всё */
+      window.__scafFailsafe = setTimeout(function () { d.classList.remove('motion'); d.classList.add('intro-done'); }, 4000);
+    })();
+  </script>
+
+  <!-- Шрифты лежат в папке сайта (fonts/), без обращений к Google Fonts -->
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <!-- ============ 1. Шапка ============ -->
+  <header class="hdr" id="hdr">
+    <div class="container hdr__in">
+      <a class="logo" href="#top" aria-label="SCAFUS. — наверх">SCAFUS<span class="logo__dot">.</span></a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="#works" data-i18n="nav.works"></a></li>
+          <li><a href="#prices" data-i18n="nav.prices"></a></li>
+          <li><a href="#process" data-i18n="nav.process"></a></li>
+          <li><a href="#faq" data-i18n="nav.faq"></a></li>
+          <li><a href="#contacts" data-i18n="nav.contacts"></a></li>
+        </ul>
+      </nav>
+
+      <div class="hdr__right">
+        <div class="lang" role="group" data-i18n-aria="nav.lang">
+          <button type="button" class="lang__btn" data-lang="ru" aria-pressed="true">RU</button>
+          <span class="lang__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--lav btn--sm hdr__cta" href="#contacts" data-i18n="nav.cta"></a>
+        <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 2. Hero ============ -->
+    <section class="hero dark" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__stage">
+          <div class="scaf" id="scaf" aria-hidden="true"></div>
+          <h1 class="hero__logo" id="hero-title" aria-label="SCAFUS.">
+            <span class="hl" aria-hidden="true"><span class="hl__ghost">S</span><span class="hl__fill"><span class="hl__in">S</span></span></span><span class="hl" aria-hidden="true"><span class="hl__ghost">C</span><span class="hl__fill"><span class="hl__in">C</span></span></span><span class="hl" aria-hidden="true"><span class="hl__ghost">A</span><span class="hl__fill"><span class="hl__in">A</span></span></span><span class="hl" aria-hidden="true"><span class="hl__ghost">F</span><span class="hl__fill"><span class="hl__in">F</span></span></span><span class="hl" aria-hidden="true"><span class="hl__ghost">U</span><span class="hl__fill"><span class="hl__in">U</span></span></span><span class="hl" aria-hidden="true"><span class="hl__ghost">S</span><span class="hl__fill"><span class="hl__in">S</span></span></span><span class="hl hl--dot" aria-hidden="true"><span class="hl__dot">.</span></span>
+          </h1>
+        </div>
+
+        <div class="hero__bottom">
+          <p class="hero__tagline"><span class="mask"><span class="mask__in" data-i18n="hero.tagline"></span></span></p>
+          <p class="hero__meta"><span class="mask"><span class="mask__in" data-i18n="hero.meta"></span></span></p>
+        </div>
+      </div>
+
+      <div class="scafus scafus--hero" data-pose="hi" data-eager data-wave></div>
+
+      <a class="hero__scroll" href="#about"><span data-i18n="hero.scroll"></span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ============ 3. Кто мы ============ -->
+    <section class="about light" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__text">
+          <p class="eyebrow" data-i18n="about.eyebrow"></p>
+          <h2 class="h2 reveal" id="about-title" data-i18n="about.title"></h2>
+          <p class="lead reveal" data-i18n="about.text"></p>
+
+          <ul class="stats">
+            <li class="stat reveal">
+              <span class="stat__num"><span data-count="5">5</span></span>
+              <span class="stat__label" data-i18n="about.stat1"></span>
+            </li>
+            <li class="stat reveal">
+              <span class="stat__num stat__num--lang">RU<i>/</i>EN</span>
+              <span class="stat__label" data-i18n="about.stat2"></span>
+            </li>
+            <li class="stat reveal">
+              <span class="stat__num"><span data-count="100">100</span>%</span>
+              <span class="stat__label" data-i18n="about.stat3"></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about__duo" aria-hidden="false">
+          <div class="scafus scafus--duo-a" data-pose="peace"></div>
+          <div class="scafus scafus--duo-b" data-pose="laptop-sit" data-delay="160"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. Почему с нами ============ -->
+    <section class="why dark" aria-labelledby="why-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="why.eyebrow"></p>
+        <h2 class="h2 reveal" id="why-title" data-i18n="why.title"></h2>
+
+        <ul class="why__grid">
+          <li class="why__item reveal has-mascot">
+            <span class="why__num">01</span>
+            <h3 class="h3" data-i18n="why.1.t"></h3>
+            <p data-i18n="why.1.d"></p>
+            <div class="scafus scafus--why scafus--cube" data-pose="cube-glasses"></div>
+          </li>
+          <li class="why__item reveal has-mascot">
+            <span class="why__num">02</span>
+            <h3 class="h3" data-i18n="why.2.t"></h3>
+            <p data-i18n="why.2.d"></p>
+            <div class="scafus scafus--why" data-pose="headphones"></div>
+          </li>
+          <li class="why__item reveal has-mascot">
+            <span class="why__num">03</span>
+            <h3 class="h3" data-i18n="why.3.t"></h3>
+            <p data-i18n="why.3.d"></p>
+            <div class="scafus scafus--why" data-pose="phone"></div>
+          </li>
+          <li class="why__item reveal">
+            <span class="why__num">04</span>
+            <div class="why__swap" id="whyDemo" aria-live="polite">
+              <h3 class="h3" data-i18n="why.4.t"></h3>
+              <p data-i18n="why.4.d"></p>
+            </div>
+            <div class="why__langs" role="group" data-i18n-aria="why.4.switch">
+              <button type="button" data-demo-lang="ru" aria-pressed="true">RU</button>
+              <button type="button" data-demo-lang="en" aria-pressed="false">EN</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 5. Работы ============ -->
+    <section class="works light light--2" id="works" aria-labelledby="works-title">
+      <div class="container">
+        <div class="works__head">
+          <div class="works__title">
+            <div>
+              <p class="eyebrow" data-i18n="works.eyebrow"></p>
+              <h2 class="h2 reveal" id="works-title" data-i18n="works.title"></h2>
+              <p class="works__note reveal" data-i18n="works.note"></p>
+            </div>
+            <div class="scafus scafus--works-jump" data-pose="jump-laptop"></div>
+          </div>
+          <p class="lead works__sub reveal" data-i18n="works.sub"></p>
+        </div>
+
+        <!-- Карточки генерируются из content.js -->
+        <ol class="stack" id="stack"></ol>
+
+        <!-- Под стопкой, после последней карточки -->
+        <div class="works__tail">
+          <div class="scafus scafus--works-lie" data-pose="laptop-lying"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. Как работаем ============ -->
+    <section class="process light" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="process.eyebrow"></p>
+        <h2 class="h2 reveal" id="process-title" data-i18n="process.title"></h2>
+
+        <div class="steps">
+          <div class="steps__track" aria-hidden="true"><span class="steps__line" id="stepsLine"></span></div>
+          <ol class="steps__list">
+            <li class="step">
+              <div class="step__pic"><div class="scafus scafus--step" data-pose="question"></div></div>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__num">01</span>
+              <h3 class="h3" data-i18n="process.1.t"></h3>
+              <p data-i18n="process.1.d"></p>
+            </li>
+            <li class="step">
+              <div class="step__pic"><div class="scafus scafus--step" data-pose="hat-laptop"></div></div>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__num">02</span>
+              <h3 class="h3" data-i18n="process.2.t"></h3>
+              <p data-i18n="process.2.d"></p>
+            </li>
+            <li class="step">
+              <div class="step__pic"><div class="scafus scafus--step" data-pose="stand"></div></div>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__num">03</span>
+              <h3 class="h3" data-i18n="process.3.t"></h3>
+              <p data-i18n="process.3.d"></p>
+            </li>
+            <li class="step">
+              <div class="step__pic"><div class="scafus scafus--step" data-pose="jump-laptop"></div></div>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__num">04</span>
+              <h3 class="h3" data-i18n="process.4.t"></h3>
+              <p data-i18n="process.4.d"></p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. Цены ============ -->
+    <section class="prices dark" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="prices__head">
+          <div>
+            <p class="eyebrow" data-i18n="prices.eyebrow"></p>
+            <h2 class="h2 reveal" id="prices-title" data-i18n="prices.title"></h2>
+          </div>
+          <p class="lead reveal" data-i18n="prices.sub"></p>
+        </div>
+        <!-- Тарифы генерируются из content.js -->
+        <ul class="plans" id="plans"></ul>
+        <p class="prices__note" data-i18n="prices.note"></p>
+      </div>
+    </section>
+
+    <!-- ============ 8. В каждом пакете ============ -->
+    <section class="pack light" aria-labelledby="pack-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="pack.eyebrow"></p>
+        <h2 class="h2 reveal" id="pack-title" data-i18n="pack.title"></h2>
+        <ul class="pack__grid">
+          <li class="pack__item reveal">
+            <span class="pack__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 22c6 0 6-12 13-12s7 12 13 12"/></svg></span>
+            <h3 class="h3" data-i18n="pack.1.t"></h3><p data-i18n="pack.1.d"></p>
+          </li>
+          <li class="pack__item reveal">
+            <span class="pack__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M11 17l3.5 3.5L21.5 12"/></svg></span>
+            <h3 class="h3" data-i18n="pack.2.t"></h3><p data-i18n="pack.2.d"></p>
+          </li>
+          <li class="pack__item reveal">
+            <span class="pack__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 26l3-8L22 5l5 5L14 23z"/><path d="M19 8l5 5"/></svg></span>
+            <h3 class="h3" data-i18n="pack.3.t"></h3><p data-i18n="pack.3.d"></p>
+          </li>
+          <li class="pack__item reveal">
+            <span class="pack__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 8h22v14H13l-6 5v-5H5z"/></svg></span>
+            <h3 class="h3" data-i18n="pack.4.t"></h3><p data-i18n="pack.4.d"></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 9. Знакомьтесь, Скафус ============ -->
+    <section class="meet dark dark--2" aria-labelledby="meet-title">
+      <!-- Новогоднее: снег (canvas), сугробы и ёлка — видны только при html.newyear -->
+      <canvas class="ny-snow" id="nySnow" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="meet__head">
+          <h2 class="h2 reveal" id="meet-title" data-i18n="meet.title"></h2>
+          <p class="lead reveal" data-i18n="meet.sub"></p>
+        </div>
+        <!-- Сценка: Скафус выходит слева, машет, зевает и засыпает. Клик — смена образа.
+             Вся логика — initMeetScene() в main.js, кадры — assets/scafus-anim/ -->
+        <div class="mscene" id="mscene">
+          <!-- сугробы: слева, по центру (на нём стоит/спит Скафус) и большой справа под ёлкой -->
+          <svg class="ny-drifts" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="nySnowFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F1EEE8"/>
+                <stop offset=".55" stop-color="#F1EEE8" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#F1EEE8" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="nySnowShade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#B9A3FF" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#B9A3FF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="ny-drifts__shade" d="M0 64 C30 52 70 36 150 33 C215 30 255 36 300 31 C345 26 370 25 400 25 L600 25 C640 25 680 31 720 27 C780 11 890 3 955 21 C982 34 995 50 1000 64 Z"/>
+            <path class="ny-drifts__snow" d="M0 64 C30 50 70 32 150 28 C215 25 255 31 300 26 C345 21 370 20 400 20 L600 20 C640 20 680 26 720 22 C780 6 890 -2 955 16 C982 30 995 48 1000 64 Z"/>
+          </svg>
+          <!-- ёлка в стиле Скафуса: толстая обводка, звезда, огоньки (жёлтые и сиреневые) -->
+          <svg class="ny-tree" viewBox="0 0 160 220" aria-hidden="true" focusable="false">
+            <rect class="ny-tree__trunk" x="69" y="186" width="22" height="26" rx="4"/>
+            <path class="ny-tree__tier" d="M80 92 L148 188 Q80 204 12 188 Z"/>
+            <path class="ny-tree__tier" d="M80 58 L132 134 Q80 148 28 134 Z"/>
+            <path class="ny-tree__tier" d="M80 28 L116 90 Q80 100 44 90 Z"/>
+            <path class="ny-tree__garland" d="M30 168 Q82 186 136 160"/>
+            <path class="ny-tree__garland" d="M42 122 Q84 136 120 112"/>
+            <path class="ny-tree__garland" d="M56 80 Q84 90 106 72"/>
+            <g class="ny-tree__lights">
+              <circle cx="36" cy="171" r="5" class="is-warm" style="--d:0s"/>
+              <circle cx="58" cy="177" r="5" class="is-lav" style="--d:.6s"/>
+              <circle cx="82" cy="178" r="5" class="is-warm" style="--d:1.2s"/>
+              <circle cx="106" cy="174" r="5" class="is-lav" style="--d:.3s"/>
+              <circle cx="128" cy="165" r="5" class="is-warm" style="--d:.9s"/>
+              <circle cx="48" cy="126" r="4.5" class="is-lav" style="--d:1.5s"/>
+              <circle cx="70" cy="131" r="4.5" class="is-warm" style="--d:.4s"/>
+              <circle cx="93" cy="129" r="4.5" class="is-lav" style="--d:1s"/>
+              <circle cx="114" cy="117" r="4.5" class="is-warm" style="--d:1.7s"/>
+              <circle cx="62" cy="83" r="4" class="is-warm" style="--d:.8s"/>
+              <circle cx="84" cy="85" r="4" class="is-lav" style="--d:.2s"/>
+              <circle cx="101" cy="76" r="4" class="is-warm" style="--d:1.3s"/>
+            </g>
+            <polygon class="ny-tree__star" points="80,4 84.4,15.9 96.2,16.7 87.1,24.3 90,35.8 80,29.5 70,35.8 72.9,24.3 63.8,16.7 75.6,15.9"/>
+          </svg>
+          <div class="mscene__actor" id="msActor">
+            <span class="mscene__shadow" aria-hidden="true"></span>
+            <div class="mscene__hop">
+              <button class="mscene__body" id="msBody" type="button">
+                <img class="mscene__img" alt="" decoding="async">
+                <img class="mscene__img" alt="" decoding="async">
+                <span class="mscene__sparks" aria-hidden="true"></span>
+              </button>
+              <span class="mscene__zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
+            </div>
+          </div>
+          <p class="mscene__hint" id="msHint" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9½. FAQ ============ -->
+    <section class="faq light" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div class="faq__head">
+          <p class="eyebrow" data-i18n="faq.eyebrow"></p>
+          <h2 class="h2 reveal" id="faq-title" data-i18n="faq.title"></h2>
+          <div class="faq__pic"><div class="scafus scafus--faq" data-pose="question"></div></div>
+        </div>
+        <!-- Вопросы и ответы генерируются из content.js (ключи faq.N.q / faq.N.a) -->
+        <div class="faq__list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ============ 10. CTA ============ -->
+    <section class="cta" id="contacts" aria-labelledby="cta-title">
+      <div class="container cta__grid">
+        <div class="cta__text">
+          <h2 class="cta__title reveal" id="cta-title" data-i18n="cta.title"></h2>
+          <p class="cta__sub reveal" data-i18n="cta.sub"></p>
+          <ul class="contacts" id="contacts-list"></ul>
+        </div>
+        <!-- Мы вдвоём: сначала peace, через 0.15 с — laptop-sit -->
+        <div class="cta__duo">
+          <div class="scafus scafus--cta scafus--cta-a" data-pose="peace" data-shadow></div>
+          <div class="scafus scafus--cta scafus--cta-b" data-pose="laptop-sit" data-shadow data-delay="150"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 11. Футер ============ -->
+  <footer class="ftr dark">
+    <div class="container ftr__in">
+      <div class="ftr__brand">
+        <a class="logo logo--lg" href="#top" aria-label="SCAFUS. — наверх">SCAFUS<span class="logo__dot">.</span></a>
+        <p class="ftr__rights" data-i18n="footer.rights"></p>
+        <a class="ftr__privacy" href="privacy.html" data-i18n="footer.privacy"></a>
+      </div>
+      <ul class="ftr__contacts" id="footer-contacts"></ul>
+      <a class="ftr__top" href="#top" data-i18n="footer.top"></a>
+    </div>
+  </footer>
+
+  <!-- Библиотеки — локальные копии в js/vendor/ (GSAP 3.12.5, ScrollTrigger 3.12.5, Lenis 1.1.13).
+       Без них сайт тоже работает — просто проще. -->
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

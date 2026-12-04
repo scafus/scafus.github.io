@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Политика конфиденциальности — SCAFUS.</title>
+  <meta name="description" content="Как студия SCAFUS обращается с данными, которые вы нам передаёте.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#121316">
+  <link rel="icon" href="favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <style>
+    :root { --g1:#121316; --p1:#F1EEE8; --muted:rgba(241,238,232,.66); --line:rgba(241,238,232,.12); --lav:#B9A3FF; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--g1); color: var(--p1); font: 16px/1.65 'Geologica', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 48px; }
+    .logo { font: 800 22px/1 'Unbounded', 'Arial Black', system-ui, sans-serif; letter-spacing: -.03em; color: var(--p1); text-decoration: none; }
+    .logo span { color: var(--lav); }
+    .lang { display: flex; gap: 4px; font: 600 12px/1 'Unbounded', system-ui, sans-serif; }
+    .lang button { background: none; border: 0; color: var(--muted); padding: 12px 8px; cursor: pointer; font: inherit; min-height: 44px; }
+    .lang button[aria-pressed="true"] { color: var(--lav); }
+    h1 { font: 700 clamp(26px, 5vw, 40px)/1.15 'Unbounded', system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 12px; }
+    h2 { font: 600 19px/1.3 'Unbounded', system-ui, sans-serif; margin: 40px 0 12px; }
+    p, li { color: var(--muted); }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    strong { color: var(--p1); font-weight: 600; }
+    a { color: var(--lav); }
+    .date { font-size: 14px; }
+    .back { display: inline-block; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); width: 100%; }
+    [data-l] { display: none; }
+    html[lang="ru"] [data-l="ru"], html[lang="en"] [data-l="en"] { display: block; }
+    :focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; border-radius: 6px; }
+  </style>
+  <script>
+    (function () {
+      var l = 'ru';
+      try { var s = localStorage.getItem('scaf-lang'); if (s === 'en' || s === 'ru') l = s; } catch (e) {}
+      var q = /[?&]lang=(ru|en)/.exec(location.search); if (q) l = q[1];
+      document.documentElement.lang = l;
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="./">SCAFUS<span>.</span></a>
+      <div class="lang" role="group" aria-label="Язык / Language">
+        <button type="button" data-set="ru">RU</button>
+        <button type="button" data-set="en">EN</button>
+      </div>
+    </div>
+
+    <!-- ===================== RU ===================== -->
+    <main data-l="ru" lang="ru">
+      <h1>Политика конфиденциальности</h1>
+      <p class="date">Редакция от 4 декабря 2026 года</p>
+
+      <h2>Кто мы</h2>
+      <p>Сайт scafus.github.io принадлежит студии <strong>SCAFUS</strong> — это двое разработчиков, Фуган и Аид. По всем вопросам о данных пишите на <a href="mailto:scafus.studio@gmail.com">scafus.studio@gmail.com</a>.</p>
+
+      <h2>Что собирает сайт</h2>
+      <p>Сам сайт <strong>не собирает ваши персональные данные</strong>: на нём нет форм, аналитики, рекламных трекеров и рекламных cookie.</p>
+      <p>Чтобы сайт работал удобнее, в вашем браузере (не у нас) сохраняются две технические отметки: выбранный язык сайта и то, что вступительная анимация уже была показана. Их можно удалить, очистив данные сайта в браузере.</p>
+      <p>Сайт размещён на GitHub Pages (GitHub Inc.). Как и любой хостинг, GitHub может записывать технические данные о посещении, например IP-адрес, для работы и защиты сервиса. Это регулируется <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">политикой GitHub</a>.</p>
+
+      <h2>Когда вы нам пишете</h2>
+      <p>Если вы пишете нам в Telegram или на почту, мы получаем то, что вы сами отправили: имя или ник, контакт для связи и описание проекта.</p>
+      <ul>
+        <li><strong>Зачем:</strong> чтобы ответить, обсудить проект, подготовить предложение и выполнить договорённости по заказу.</li>
+        <li><strong>Основание:</strong> вы сами начинаете переписку и передаёте эти данные для связи с нами; при заказе — для выполнения договора.</li>
+        <li><strong>Где хранятся:</strong> в переписке в Telegram и Gmail. Серверы этих сервисов могут находиться за пределами вашей страны.</li>
+        <li><strong>Сколько храним:</strong> пока идёт общение или работа над проектом, и не дольше 3 лет после последнего контакта, если вы не попросите удалить раньше.</li>
+        <li><strong>Кому передаём:</strong> никому. Мы не продаём и не передаём ваши данные третьим лицам, кроме случаев, прямо предусмотренных законом.</li>
+      </ul>
+
+      <h2>Ваши права</h2>
+      <p>Вы можете в любой момент попросить нас рассказать, какие ваши данные у нас есть, исправить их или удалить переписку и данные о вас. Напишите на <a href="mailto:scafus.studio@gmail.com">scafus.studio@gmail.com</a> — ответим в течение 10 рабочих дней.</p>
+
+      <h2>Изменения</h2>
+      <p>Если политика изменится, новая редакция появится на этой странице с новой датой.</p>
+
+      <a class="back" href="./">← Вернуться на сайт</a>
+    </main>
+
+    <!-- ===================== EN ===================== -->
+    <main data-l="en" lang="en">
+      <h1>Privacy policy</h1>
+      <p class="date">Last updated: 4 December 2026</p>
+
+      <h2>Who we are</h2>
+      <p>The website scafus.github.io belongs to <strong>SCAFUS</strong>, a studio of two developers, Fugan and Aid. For any question about your data, email <a href="mailto:scafus.studio@gmail.com">scafus.studio@gmail.com</a>.</p>
+
+      <h2>What the website collects</h2>
+      <p>The website itself <strong>does not collect your personal data</strong>: there are no forms, analytics, ad trackers or advertising cookies.</p>
+      <p>To make the site more convenient, two technical notes are stored in your browser (not on our side): the language you picked and whether the intro animation has already been shown. You can remove them by clearing this site’s data in your browser.</p>
+      <p>The site is hosted on GitHub Pages (GitHub Inc.). Like any host, GitHub may log technical visit data such as IP addresses to run and protect the service. This is governed by <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub’s privacy statement</a>.</p>
+
+      <h2>When you contact us</h2>
+      <p>If you message us on Telegram or by email, we receive what you send: your name or username, contact details and a description of your project.</p>
+      <ul>
+        <li><strong>Why:</strong> to reply, discuss your project, prepare a quote and deliver what we agreed.</li>
+        <li><strong>Basis:</strong> you start the conversation and share this data to reach us; for orders, to perform our agreement.</li>
+        <li><strong>Where it is stored:</strong> in our Telegram and Gmail conversations. These services’ servers may be located outside your country.</li>
+        <li><strong>How long:</strong> while we are talking or working on your project, and no longer than 3 years after our last contact, unless you ask us to delete it sooner.</li>
+        <li><strong>Who we share it with:</strong> nobody. We do not sell or share your data, except where the law directly requires it.</li>
+      </ul>
+
+      <h2>Your rights</h2>
+      <p>You can ask us at any time what data about you we have, to correct it, or to delete our conversation and your data. Email <a href="mailto:scafus.studio@gmail.com">scafus.studio@gmail.com</a> — we reply within 10 business days.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will appear on this page with a new date.</p>
+
+      <a class="back" href="./">← Back to the website</a>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btns = document.querySelectorAll('[data-set]');
+      function mark() {
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === root.lang)); });
+        document.title = root.lang === 'en' ? 'Privacy policy — SCAFUS.' : 'Политика конфиденциальности — SCAFUS.';
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.lang = b.getAttribute('data-set');
+          try { localStorage.setItem('scaf-lang', root.lang); } catch (e) {}
+          mark();
+        });
+      });
+      mark();
+    })();
+  </script>
+</body>
+</html>

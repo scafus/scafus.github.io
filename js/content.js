@@ -1,0 +1,344 @@
+/* ==========================================================================
+   SCAFUS — весь контент сайта в одном месте.
+   Меняйте тексты, цены, ссылки на кейсы и контакты здесь.
+   Обычный <script>, без модулей: работает при открытии index.html двойным кликом.
+   ========================================================================== */
+window.SCAF_CONTENT = {
+
+  /* Язык по умолчанию (если пользователь ещё не выбирал) */
+  defaultLang: 'ru',
+
+  /* ---------- Контакты ---------- */
+  contacts: [
+    { id: 'telegram', label: 'Telegram', handle: '@ScafusStudio', url: 'https://t.me/ScafusStudio' },
+    { id: 'email',    label: { ru: 'Почта', en: 'Email' }, handle: 'scafus.studio@gmail.com', url: 'mailto:scafus.studio@gmail.com' }
+    /* url '#' = контакт ещё не готов (покажется пометка «скоро») */
+  ],
+
+  /* ---------- Кейсы. url — живой сайт, открывается в новой вкладке ---------- */
+  cases: [
+    {
+      id: 'se1', img: 'assets/cases/se1.jpg', url: 'https://scafus.github.io/se1/',
+      ru: { cat: 'Мода', title: 'SE1 London',
+            desc: 'Лендинг лондонского бренда одежды в духе London Noir: строгая типографика, холодный свет и коллекция, которую хочется листать.',
+            tags: ['Мода', 'Лукбук', 'RU / EN'] },
+      en: { cat: 'Fashion', title: 'SE1 London',
+            desc: 'A London clothing label in a London Noir mood: strict type, cold light and a collection you want to keep scrolling.',
+            tags: ['Fashion', 'Lookbook', 'RU / EN'] }
+    },
+    {
+      id: 'pinch', img: 'assets/cases/pinch.jpg', url: 'https://scafus.github.io/pinch/',
+      ru: { cat: 'Личный повар', title: 'Pinch',
+            desc: 'Сайт частного шефа: винные тона, тёплая подача и меню, после которого хочется забронировать ужин.',
+            tags: ['Еда', 'Бронирование', 'Сторителлинг'] },
+      en: { cat: 'Private chef', title: 'Pinch',
+            desc: 'A private chef’s site: wine tones, a warm voice and a menu that makes you book dinner right away.',
+            tags: ['Food', 'Booking', 'Storytelling'] }
+    },
+    {
+      id: 'orbi', img: 'assets/cases/orbi.jpg', url: 'https://scafus.github.io/orbi/',
+      ru: { cat: 'Гаджет', title: 'ORBI',
+            desc: 'Умная колонка, которая парит: ночное небо, мягкое свечение и плавная подача продукта.',
+            tags: ['Продукт', '3D', 'Анимации'] },
+      en: { cat: 'Gadget', title: 'ORBI',
+            desc: 'A smart speaker that floats: night sky, soft glow and a smooth product reveal.',
+            tags: ['Product', '3D', 'Motion'] }
+    },
+    {
+      id: 'form', img: 'assets/cases/form.jpg', url: 'https://scafus.github.io/form/',
+      ru: { cat: 'Архитектура', title: 'FORM',
+            desc: 'Архитектурное бюро с кинематографичной подачей: тёплая бумага, крупные кадры и неторопливый ритм.',
+            tags: ['Архитектура', 'Кино', 'Портфолио'] },
+      en: { cat: 'Architecture', title: 'FORM',
+            desc: 'An architecture studio told like a film: warm paper, big frames and an unhurried rhythm.',
+            tags: ['Architecture', 'Cinema', 'Portfolio'] }
+    },
+    {
+      id: 'layer', img: 'assets/cases/layer.jpg', url: 'https://scafus.github.io/layer/',
+      ru: { cat: '3D-принтер · концепт', title: 'LAYER',
+            desc: 'Концепт лендинга 3D-принтера: электрический синий, инженерная сетка и подача слой за слоем.',
+            tags: ['Hardware', 'Концепт', 'Tech'] },
+      en: { cat: '3D printer · concept', title: 'LAYER',
+            desc: 'A 3D printer landing concept: electric blue, an engineering grid and a layer-by-layer story.',
+            tags: ['Hardware', 'Concept', 'Tech'] }
+    }
+  ],
+
+  /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах ---------- */
+  plans: [
+    {
+      id: 'start', pose: 'hat-selfie', rub: '15 000 ₽', usd: '$185', popular: false,
+      ru: { name: 'Старт', note: 'Быстрый и аккуратный лендинг',
+            features: ['До 5 секций', 'Адаптив под телефон', 'Анимации появления', 'Форма заявки', '1 круг правок'],
+            term: '~5 дней' },
+      en: { name: 'Start', note: 'A quick, neat landing page',
+            features: ['Up to 5 sections', 'Mobile-ready layout', 'Reveal animations', 'Lead form', '1 round of revisions'],
+            term: '~5 days' }
+    },
+    {
+      id: 'standard', pose: 'hat-briefcase', rub: '30 000 ₽', usd: '$365', popular: true,
+      ru: { name: 'Стандарт', note: 'Сайт с характером под ваш бренд',
+            features: ['До 10 секций', 'Уникальный дизайн', 'Анимации при скролле', 'RU / EN', '2 круга правок'],
+            term: '~10 дней' },
+      en: { name: 'Standard', note: 'A site with character, made for your brand',
+            features: ['Up to 10 sections', 'Unique design', 'Scroll animations', 'RU / EN', '2 rounds of revisions'],
+            term: '~10 days' }
+    },
+    {
+      id: 'premium', pose: 'round', rub: '50 000 ₽', usd: '$600', popular: false,
+      ru: { name: 'Премиум', note: 'Когда нужен вау-эффект',
+            features: ['Всё из Стандарта', 'Wow-интро или 3D', 'Скорость и SEO-база', '3 круга правок', 'Помощь с запуском'],
+            term: '~14–20 дней' },
+      en: { name: 'Premium', note: 'When you need a wow effect',
+            features: ['Everything in Standard', 'Wow intro or 3D', 'Speed & SEO basics', '3 rounds of revisions', 'Launch support'],
+            term: '~14–20 days' }
+    }
+  ],
+
+  /* ---------- Подписи (alt) к позам Скафуса ---------- */
+  alts: {
+    'hi':            { ru: 'Скафус машет рукой',               en: 'Scafus waving hello' },
+    'stand':         { ru: 'Скафус стоит',                     en: 'Scafus standing' },
+    'phone':         { ru: 'Скафус смотрит в телефон',         en: 'Scafus looking at a phone' },
+    'round':         { ru: 'Скафус свернулся клубком',         en: 'Scafus curled up in a ball' },
+    'hat-briefcase': { ru: 'Скафус в шляпе с портфелем',       en: 'Scafus in a hat with a briefcase' },
+    'hat-chill':     { ru: 'Скафус в шляпе отдыхает',          en: 'Scafus chilling in a hat' },
+    'peace':         { ru: 'Скафус показывает «мир»',          en: 'Scafus making a peace sign' },
+    'laptop-sit':    { ru: 'Скафус сидит с ноутбуком',         en: 'Scafus sitting with a laptop' },
+    'hat-laptop':    { ru: 'Скафус в шляпе за ноутбуком',      en: 'Scafus in a hat at a laptop' },
+    'cube-glasses':  { ru: 'Скафус в очках с кубиком',         en: 'Scafus in glasses with a cube' },
+    'jump-laptop':   { ru: 'Скафус прыгает с ноутбуком',       en: 'Scafus jumping with a laptop' },
+    'headphones':    { ru: 'Скафус в наушниках',               en: 'Scafus wearing headphones' },
+    'question':      { ru: 'Скафус задаёт вопрос',             en: 'Scafus asking a question' },
+    'laptop-lying':  { ru: 'Скафус лежит с ноутбуком',         en: 'Scafus lying with a laptop' },
+    'hat-selfie':    { ru: 'Скафус в шляпе делает селфи',      en: 'Scafus in a hat taking a selfie' },
+    'bags':          { ru: 'Скафус с пакетами покупок',        en: 'Scafus with shopping bags' },
+    'hug-knees':     { ru: 'Скафус обнимает колени',           en: 'Scafus hugging his knees' },
+    'sleep':         { ru: 'Скафус спит',                      en: 'Scafus sleeping' }
+  },
+
+  /* ---------- Все остальные тексты ---------- */
+  i18n: {
+    ru: {
+      'meta.title': 'SCAFUS. — студия лендингов с характером',
+      'meta.desc': 'SCAFUS — двое ребят, которые делают лендинги с характером: уникальный дизайн, живые анимации, RU / EN.',
+      'skip': 'Перейти к содержимому',
+      'nav.works': 'Работы',
+      'nav.prices': 'Цены',
+      'nav.process': 'Как работаем',
+      'nav.faq': 'FAQ',
+      'nav.contacts': 'Контакты',
+      'nav.cta': 'Обсудить проект',
+      'nav.menu': 'Меню',
+      'nav.lang': 'Язык сайта',
+
+      'hero.title': 'SCAFUS.',
+      'hero.tagline': 'Сайты, которые продают с первого экрана',
+      'hero.meta': 'Дизайн · Анимации · Разработка · RU / EN',
+      'hero.scroll': 'Листайте',
+
+      'about.eyebrow': 'Кто мы',
+      'about.title': 'Двое ребят, которые делают сайты так, чтобы их хотелось листать.',
+      'about.text': 'Привет, мы Фуган и Аид. Сайт вам делают те же двое, с кем вы переписываетесь: без посредников, без пересказов и без потерянных правок. Вы говорите, что нужно, а мы сразу показываем, как это может выглядеть.',
+      'about.stat1': 'проектов в портфолио',
+      'about.stat2': 'каждый сайт на двух языках',
+      'about.stat3': 'уникальный дизайн, без шаблонов',
+
+      'why.eyebrow': 'Почему с нами',
+      'why.title': 'Лендинг, который запоминают',
+      'why.1.t': 'Свой характер',
+      'why.1.d': 'Никаких шаблонов: под каждый проект придумываем свой визуальный язык, шрифты и настроение.',
+      'why.2.t': 'Живые анимации',
+      'why.2.d': 'Интро, скролл-сцены и микродвижения, которые ведут взгляд к кнопке, а не отвлекают от неё.',
+      'why.3.t': 'Удобно на телефоне',
+      'why.3.d': 'Большинство заходит с мобильного, поэтому телефонную версию продумываем отдельно, а не «сжимаем».',
+      'why.4.t': 'Два языка',
+      'why.4.d': 'RU и EN из коробки: переключатель без перезагрузки и тексты, которые звучат естественно на обоих.',
+      'why.4.switch': 'Язык этой карточки',
+
+      'works.eyebrow': 'Работы',
+      'works.title': 'Пять сайтов — пять характеров',
+      'works.sub': 'Каждый лендинг звучит по-своему. Вот как выглядят наши кейсы.',
+      'works.note': 'Это концепт-проекты: вымышленные бренды, на которых мы показываем, что умеем. Ваш сайт будет следующим настоящим.',
+      'works.concept': 'Концепт',
+      'works.case': 'Кейс',
+      'works.view': 'Смотреть сайт →',
+      'works.shotSoon': 'Скриншот скоро',
+      'works.newTab': '(откроется в новой вкладке)',
+
+      'process.eyebrow': 'Как работаем',
+      'process.title': 'Четыре шага от идеи до запуска',
+      'process.1.t': 'Бриф',
+      'process.1.d': 'Созваниваемся или переписываемся, узнаём задачу, аудиторию и что должно продавать.',
+      'process.2.t': 'Концепт',
+      'process.2.d': 'Показываем характер сайта: первый экран, шрифты, цвета и как всё будет двигаться.',
+      'process.3.t': 'Разработка',
+      'process.3.d': 'Собираем все секции, анимации и мобильную версию. Вы видите прогресс по ссылке.',
+      'process.4.t': 'Запуск',
+      'process.4.d': 'Вносим правки, проверяем на устройствах, помогаем выложить сайт и подключить домен.',
+
+      'prices.eyebrow': 'Цены',
+      'prices.title': 'Понятные пакеты',
+      'prices.sub': 'Фиксированная цена до старта. Нужно что-то особенное — обсудим.',
+      'prices.popular': '★ Популярный',
+      'prices.term': 'Срок',
+      'prices.cta': 'Обсудить',
+
+      'pack.eyebrow': 'В каждом пакете',
+      'pack.title': 'То, что мы делаем всегда',
+      'pack.1.t': 'Плавность',
+      'pack.1.d': 'Анимации на 60 fps: двигаем только то, что браузер рисует легко.',
+      'pack.2.t': 'Забота о каждом',
+      'pack.2.d': 'Учитываем reduced motion, работу с клавиатуры и видимый фокус.',
+      'pack.3.t': 'Легко поменять',
+      'pack.3.d': 'Тексты, цены и ссылки вынесены в один файл — правите сами за минуту.',
+      'pack.4.t': 'Прямая связь',
+      'pack.4.d': 'Пишете напрямую нам двоим. Без менеджеров и ожидания ответа по три дня.',
+
+      'meet.title': 'Знакомьтесь, Скафус',
+      'meet.sub': 'Наш маскот. Тоже немного вайбкодит.',
+      'meet.wake': 'Нажми — разбудишь',
+      'meet.again': 'Ещё раз — новый образ',
+      'meet.wakeAria': 'Разбудить Скафуса',
+      'meet.againAria': 'Сменить образ Скафуса',
+      'meet.idleAria': 'Скафус',
+
+      'faq.eyebrow': 'Вопросы',
+      'faq.title': 'Частые вопросы',
+      'faq.1.q': 'Нужна ли предоплата?',
+      'faq.1.a': 'Да, 50% до старта и 50% после того, как вы приняли готовый сайт. Так честно для обеих сторон.',
+      'faq.2.q': 'Что с доменом и хостингом?',
+      'faq.2.a': 'Поможем выбрать и подключить домен (адрес сайта). Он оформляется на вас, оплачиваете вы — обычно $10–15 в год. Хостинг для лендинга бесплатный, всё настроим сами.',
+      'faq.3.q': 'А если нужный домен занят?',
+      'faq.3.a': 'Подберём близкий свободный вариант: другая зона (.studio, .site, .shop, .ru), добавка к названию (get-, -studio, город). Если занятый домен продаётся — подскажем, как купить, но обычно это дорого.',
+      'faq.4.q': 'Сколько правок входит?',
+      'faq.4.a': 'Как в пакете: 1, 2 или 3 круга. Круг — это когда вы присылаете все замечания одним списком, а мы их вносим. Мелочи вроде опечатки правим без счёта.',
+      'faq.5.q': 'Смогу потом менять тексты сам?',
+      'faq.5.a': 'Да: все тексты и цены лежат в одном файле, покажем, как менять. Или напишите нам — в первый месяц мелкие правки бесплатно.',
+      'faq.6.q': 'А если не понравится?',
+      'faq.6.a': 'Перед разработкой показываем концепт первого экрана и согласуем стиль. Не попали — переделываем до старта, поэтому сюрпризов в конце не бывает.',
+      'faq.7.q': 'Сколько это займёт?',
+      'faq.7.a': 'От 5 до 20 дней в зависимости от пакета. Точный срок назовём после брифа.',
+
+      'cta.title': 'Напишите нам — обсудим проект бесплатно',
+      'cta.sub': 'Расскажите, что за проект, а мы предложим характер, сроки и цену. Отвечаем в течение дня.',
+
+      'footer.rights': '© 2026 SCAFUS. Сайты с характером.',
+      'footer.privacy': 'Политика конфиденциальности',
+      'footer.top': 'Наверх ↑',
+      'prices.note': 'Цены на сайте — ориентир и не являются публичной офертой. Точную стоимость и состав работ фиксируем после брифа, до начала работы.',
+      'contacts.soon': 'скоро'
+    },
+
+    en: {
+      'meta.title': 'SCAFUS. — landing page studio with character',
+      'meta.desc': 'SCAFUS is a duo building landing pages with character: unique design, lively animation, RU / EN.',
+      'skip': 'Skip to content',
+      'nav.works': 'Work',
+      'nav.prices': 'Pricing',
+      'nav.process': 'Process',
+      'nav.faq': 'FAQ',
+      'nav.contacts': 'Contact',
+      'nav.cta': 'Discuss a project',
+      'nav.menu': 'Menu',
+      'nav.lang': 'Site language',
+
+      'hero.title': 'SCAFUS.',
+      'hero.tagline': 'Websites that sell from the very first screen',
+      'hero.meta': 'Design · Motion · Development · RU / EN',
+      'hero.scroll': 'Scroll',
+
+      'about.eyebrow': 'Who we are',
+      'about.title': 'Two guys who build websites you actually want to scroll.',
+      'about.text': 'Hi, we\'re Fuhan and Aid. Your site is built by the same two people you\'re chatting with: no middlemen, no lost-in-translation briefs, no forgotten edits. Tell us what you need, and we\'ll show you how it could look right away.',
+      'about.stat1': 'portfolio projects',
+      'about.stat2': 'every site in two languages',
+      'about.stat3': 'unique design, no templates',
+
+      'why.eyebrow': 'Why us',
+      'why.title': 'A landing page people remember',
+      'why.1.t': 'Its own character',
+      'why.1.d': 'No templates: every project gets its own visual language, typefaces and mood.',
+      'why.2.t': 'Lively motion',
+      'why.2.d': 'Intros, scroll scenes and micro-interactions that lead the eye to the button, not away from it.',
+      'why.3.t': 'Great on mobile',
+      'why.3.d': 'Most visitors come from phones, so we design the mobile version on purpose instead of just shrinking it.',
+      'why.4.t': 'Two languages',
+      'why.4.d': 'RU and EN out of the box: an instant switch and copy that sounds natural in both.',
+      'why.4.switch': 'Language of this card',
+
+      'works.eyebrow': 'Work',
+      'works.title': 'Five sites — five characters',
+      'works.sub': 'Every landing page has its own voice. Here is what our cases look like.',
+      'works.note': 'These are concept projects: fictional brands we built to show what we can do. Yours could be the first real one.',
+      'works.concept': 'Concept',
+      'works.case': 'Case',
+      'works.view': 'View site →',
+      'works.shotSoon': 'Screenshot coming soon',
+      'works.newTab': '(opens in a new tab)',
+
+      'process.eyebrow': 'Process',
+      'process.title': 'Four steps from idea to launch',
+      'process.1.t': 'Brief',
+      'process.1.d': 'We call or chat to learn the goal, the audience and what the page needs to sell.',
+      'process.2.t': 'Concept',
+      'process.2.d': 'We show the site’s character: first screen, type, colours and how things will move.',
+      'process.3.t': 'Build',
+      'process.3.d': 'We build every section, the motion and the mobile version. You follow progress via a link.',
+      'process.4.t': 'Launch',
+      'process.4.d': 'We polish, test on devices and help you publish the site and connect a domain.',
+
+      'prices.eyebrow': 'Pricing',
+      'prices.title': 'Clear packages',
+      'prices.sub': 'Fixed price agreed before we start. Need something special? Let’s talk.',
+      'prices.popular': '★ Popular',
+      'prices.term': 'Timeline',
+      'prices.cta': 'Let’s talk',
+
+      'pack.eyebrow': 'In every package',
+      'pack.title': 'What we always do',
+      'pack.1.t': 'Smoothness',
+      'pack.1.d': '60 fps motion: we only animate what the browser can draw cheaply.',
+      'pack.2.t': 'Care for everyone',
+      'pack.2.d': 'Reduced motion, keyboard navigation and a visible focus are built in.',
+      'pack.3.t': 'Easy to change',
+      'pack.3.d': 'Copy, prices and links live in one file — edit them yourself in a minute.',
+      'pack.4.t': 'Direct contact',
+      'pack.4.d': 'You talk straight to the two of us. No managers, no three-day waits.',
+
+      'meet.title': 'Meet Scafus',
+      'meet.sub': 'Our mascot. Does a bit of vibe coding too.',
+      'meet.wake': 'Tap to wake him up',
+      'meet.again': 'Tap again for a new look',
+      'meet.wakeAria': 'Wake Scafus up',
+      'meet.againAria': 'Give Scafus a new look',
+      'meet.idleAria': 'Scafus',
+
+      'faq.eyebrow': 'Questions',
+      'faq.title': 'FAQ',
+      'faq.1.q': 'Do you take a deposit?',
+      'faq.1.a': 'Yes: 50% before we start and 50% once you’ve approved the finished site. Fair for both sides.',
+      'faq.2.q': 'What about the domain and hosting?',
+      'faq.2.a': 'We’ll help you pick and connect a domain (your site’s address). It’s registered in your name and you pay for it — usually $10–15 a year. Hosting a landing page is free, and we’ll set everything up.',
+      'faq.3.q': 'What if the domain I want is taken?',
+      'faq.3.a': 'We’ll find a close alternative that’s still free: a different ending (.studio, .site, .shop, .ru) or a small addition to the name (get-, -studio, your city). If the taken domain is for sale, we’ll tell you how to buy it, though that’s usually pricey.',
+      'faq.4.q': 'How many revisions are included?',
+      'faq.4.a': 'It depends on the package: 1, 2 or 3 rounds. A round is when you send all your notes in one list and we apply them. Small fixes like typos don’t count.',
+      'faq.5.q': 'Can I edit the text myself later?',
+      'faq.5.a': 'Yes: all the text and prices live in one file, and we’ll show you how to change them. Or just message us — small edits are free for the first month.',
+      'faq.6.q': 'What if I don’t like it?',
+      'faq.6.a': 'Before we build anything, we show you a concept of the first screen and agree on the style. If it misses the mark, we redo it before development starts, so there are no surprises at the end.',
+      'faq.7.q': 'How long does it take?',
+      'faq.7.a': '5 to 20 days, depending on the package. We’ll give you an exact timeline after the brief.',
+
+      'cta.title': 'Write to us — let’s discuss your project for free',
+      'cta.sub': 'Tell us about the project and we’ll suggest a character, timeline and price. We reply within a day.',
+
+      'footer.rights': '© 2026 SCAFUS. Websites with character.',
+      'footer.privacy': 'Privacy policy',
+      'footer.top': 'Back to top ↑',
+      'prices.note': 'Prices on this site are a guide, not a binding offer. The exact price and scope are agreed after the brief, before work starts.',
+      'contacts.soon': 'soon'
+    }
+  }
+};
