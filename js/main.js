@@ -760,13 +760,14 @@
   function initCases() {
     var desktop = !isMobile && motion;
 
-    /* стопка: предыдущая карточка уменьшается и темнеет */
-    if (desktop && hasGSAP) {
+    /* стопка: предыдущая карточка уменьшается и темнеет.
+       Десктоп — как было; телефон — облегчённо (sticky из CSS, отступы 12px + 10px на карточку) */
+    if (motion && hasGSAP) {
       var hdrH = $('#hdr').offsetHeight;
       caseRefs.forEach(function (r, i) {
         var next = caseRefs[i + 1];
         if (!next) return;
-        var stickTop = hdrH + 28 + (i + 1) * 18;
+        var stickTop = isMobile ? hdrH + 12 + (i + 1) * 10 : hdrH + 28 + (i + 1) * 18;
         var tl = gsap.timeline({
           scrollTrigger: { trigger: next.li, start: 'top bottom', end: 'top ' + stickTop + 'px', scrub: true }
         });
@@ -815,6 +816,39 @@
     var line = $('#stepsLine');
     var wrap = $('.steps');
     var wide = window.matchMedia('(min-width: 961px)').matches;
+
+    /* Телефон: вертикальная линия слева, от центра первого кружка до центра последнего */
+    if (mqMobile.matches && wrap && line) {
+      var trackM = $('.steps__track');
+      var dots = steps.map(function (s) { return $('.step__dot', s); });
+      var mk = [];
+      var layout = function () {
+        var wr = wrap.getBoundingClientRect();
+        var ys = dots.map(function (d) { var r = d.getBoundingClientRect(); return r.top + r.height / 2 - wr.top; });
+        var top = ys[0], len = Math.max(1, ys[ys.length - 1] - top);
+        trackM.style.top = top + 'px';
+        trackM.style.height = len + 'px';
+        mk = ys.map(function (y) { return (y - top) / len; });
+      };
+      layout();
+      if (!motion || !hasGSAP) {
+        wrap.classList.add('no-motion-line');
+        steps.forEach(function (s) { s.classList.add('is-on'); });
+        window.addEventListener('resize', layout);
+        return;
+      }
+      gsap.fromTo(line, { scaleY: 0 }, {
+        scaleY: 1, ease: 'none',
+        scrollTrigger: {
+          trigger: trackM, start: 'top 65%', end: 'bottom 65%', scrub: 0.4,
+          onRefreshInit: layout,
+          onUpdate: function (self) {
+            steps.forEach(function (s, i) { s.classList.toggle('is-on', self.progress >= mk[i] - 0.005); });
+          }
+        }
+      });
+      return;
+    }
 
     if (!motion || !hasGSAP || !wide) {
       if (wrap) wrap.classList.add('no-motion-line');

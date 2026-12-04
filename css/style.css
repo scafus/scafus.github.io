@@ -959,6 +959,36 @@ section { position: relative; }
   .contact { min-width: 0; }
 }
 
+/* ==========================================================================
+   Телефон: облегчённые анимации (только с .motion; при reduced motion — статично)
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* «Как работаем»: вертикальная линия слева через центры кружков.
+     top/height ставит JS (от первого до последнего кружка), заполнение — scaleY */
+  .steps__track {
+    display: block; left: 8px; right: auto; width: 2px; top: 11px; height: 0;
+    background: var(--line-l);
+  }
+  .steps__line { transform-origin: 50% 0; transform: scaleY(0); }
+  .no-motion-line .steps__line, html:not(.motion) .steps__line { transform: none; }
+  .motion .step:not(.is-on) .step__dot::after { transform: scale(0); }
+  .step__dot { z-index: 1; }
+
+  /* «Работы»: карточки прилипают под шапкой, каждая следующая на 10px ниже */
+  .motion .case { position: sticky; top: calc(var(--hdr) + 12px + var(--i) * 10px); margin-bottom: 8vh; }
+  .motion .case:last-child { margin-bottom: 0; }
+  .motion .case__card { gap: 16px; }
+  .motion .case__top { margin-bottom: 12px; }
+  .motion .case__title { margin-bottom: 12px; }
+  .motion .case__desc { margin-bottom: 16px; }
+  .motion .case__tags { margin-bottom: 18px; }
+}
+/* низкие экраны (375×667 и т.п.): прячем строку тегов, чтобы карточка целиком помещалась */
+@media (max-width: 767px) and (max-height: 760px) {
+  .motion .case__tags { display: none; }
+  .motion .case__desc { margin-bottom: 18px; }
+}
+
 @media (max-width: 400px) {
   .lang__btn { padding: 8px 4px; }
 }
