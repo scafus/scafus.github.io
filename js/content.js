@@ -64,10 +64,12 @@ window.SCAF_CONTENT = {
     }
   ],
 
-  /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах ---------- */
+  /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах.
+     rubOld/usdOld — обычная цена (зачёркнутая), rub/usd — стартовая цена со скидкой.
+     Чтобы убрать скидку: удалите rubOld/usdOld/rubSave/usdSave и строку prices.launch. ---------- */
   plans: [
     {
-      id: 'start', pose: 'hat-selfie', rub: '15 000 ₽', usd: '$185', popular: false,
+      id: 'start', pose: 'hat-selfie', rub: '15 000 ₽', usd: '$185', rubOld: '20 000 ₽', usdOld: '$245', rubSave: '−5 000 ₽', usdSave: '−$60', popular: false,
       ru: { name: 'Старт', note: 'Быстрый и аккуратный лендинг',
             features: ['До 5 секций', 'Адаптив под телефон', 'Анимации появления', 'Форма заявки', '1 круг правок'],
             term: '~5 дней' },
@@ -76,7 +78,7 @@ window.SCAF_CONTENT = {
             term: '~5 days' }
     },
     {
-      id: 'standard', pose: 'hat-briefcase', rub: '30 000 ₽', usd: '$365', popular: true,
+      id: 'standard', pose: 'hat-briefcase', rub: '30 000 ₽', usd: '$365', rubOld: '35 000 ₽', usdOld: '$425', rubSave: '−5 000 ₽', usdSave: '−$60', popular: true,
       ru: { name: 'Стандарт', note: 'Сайт с характером под ваш бренд',
             features: ['До 10 секций', 'Уникальный дизайн', 'Анимации при скролле', 'RU / EN', '2 круга правок'],
             term: '~10 дней' },
@@ -85,7 +87,7 @@ window.SCAF_CONTENT = {
             term: '~10 days' }
     },
     {
-      id: 'premium', pose: 'round', rub: '50 000 ₽', usd: '$600', popular: false,
+      id: 'premium', pose: 'round', rub: '50 000 ₽', usd: '$600', rubOld: '55 000 ₽', usdOld: '$660', rubSave: '−5 000 ₽', usdSave: '−$60', popular: false,
       ru: { name: 'Премиум', note: 'Когда нужен вау-эффект',
             features: ['Всё из Стандарта', 'Wow-интро или 3D', 'Скорость и SEO-база', '3 круга правок', 'Помощь с запуском'],
             term: '~14–20 дней' },
@@ -183,6 +185,9 @@ window.SCAF_CONTENT = {
       'prices.popular': '★ Популярный',
       'prices.term': 'Срок',
       'prices.cta': 'Обсудить',
+      'prices.launch': 'Мы только начинаем — поэтому первые проекты делаем по стартовым ценам',
+      'prices.oldLabel': 'Обычная цена',
+      'prices.newLabel': 'Стартовая цена',
 
       'pack.eyebrow': 'В каждом пакете',
       'pack.title': 'То, что мы делаем всегда',
@@ -294,6 +299,9 @@ window.SCAF_CONTENT = {
       'prices.popular': '★ Popular',
       'prices.term': 'Timeline',
       'prices.cta': 'Let’s talk',
+      'prices.launch': 'We’re just getting started — so our first projects get launch prices',
+      'prices.oldLabel': 'Regular price',
+      'prices.newLabel': 'Launch price',
 
       'pack.eyebrow': 'In every package',
       'pack.title': 'What we always do',

@@ -230,7 +230,7 @@
         (p.popular ? '<span class="plan__badge"></span>' : '') +
         '<h3 class="plan__name"></h3>' +
         '<p class="plan__note"></p>' +
-        '<p class="plan__price"><span class="plan__main"></span><span class="plan__alt"></span></p>' +
+        '<p class="plan__price"><span class="plan__was"><s class="plan__old"></s><span class="plan__save"></span></span><span class="plan__main"></span></p>' +
         '<ul class="plan__list"></ul>' +
         '<p class="plan__term"><span class="plan__term-l"></span><b class="plan__term-v"></b></p>' +
         '<a class="btn" href="#contacts"></a>';
@@ -261,8 +261,19 @@
       if (badge) badge.textContent = t('prices.popular');
       $('.plan__name', li).textContent = d.name;
       $('.plan__note', li).textContent = typo(d.note);
-      $('.plan__main', li).textContent = lang === 'ru' ? p.rub : p.usd;
-      $('.plan__alt', li).textContent = ''; // одна валюта на язык: RU — только ₽, EN — только $
+      var priceNow = lang === 'ru' ? p.rub : p.usd;
+      var priceOld = lang === 'ru' ? p.rubOld : p.usdOld;
+      var was = $('.plan__was', li);
+      $('.plan__main', li).textContent = priceNow;
+      $('.plan__main', li).setAttribute('aria-label', (priceOld ? t('prices.newLabel') + ': ' : '') + priceNow);
+      if (priceOld) {
+        was.hidden = false;
+        $('.plan__old', li).textContent = priceOld;
+        $('.plan__old', li).setAttribute('aria-label', t('prices.oldLabel') + ': ' + priceOld);
+        $('.plan__save', li).textContent = lang === 'ru' ? p.rubSave : p.usdSave;
+      } else {
+        was.hidden = true;
+      }
       var ul = $('.plan__list', li);
       ul.innerHTML = '';
       d.features.forEach(function (f) { ul.appendChild(el('li', null, typo(f))); });
