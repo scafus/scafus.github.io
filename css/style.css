@@ -958,7 +958,7 @@ section { position: relative; }
   .scafus--hero { top: auto; bottom: 22px; margin-top: 0; right: 18px; }
 
   /* Скафусы только в hero, «Знакомьтесь» и CTA */
-  .scafus:not(.scafus--hero):not(.scafus--meet):not(.scafus--cta) { display: none; }
+  .scafus:not(.scafus--hero):not(.scafus--meet):not(.scafus--cta):not(.scafus--price):not(.scafus--about-lie) { display: none; }
   .about__duo, .step__pic { display: none; }
   /* только анимация появления, без покачиваний и прыжков */
   .motion .scafus.is-in .scafus__img, .motion .scafus__hop.is-hop { animation: none !important; }
@@ -1008,6 +1008,17 @@ section { position: relative; }
   .motion .case__desc { margin-bottom: 16px; }
   .motion .case__tags { margin-bottom: 18px; }
 }
+/* Маленькие Скафусы на телефоне: в тарифах — внутри карточки в правом верхнем углу,
+   в «Кто мы» — лежит с ноутбуком справа от «100%». На компе этого Скафуса нет. */
+.scafus--about-lie { display: none; }
+@media (max-width: 767px) {
+  .scafus--price, .scafus--price-lg { --zoom: .78; top: 18px; right: 16px; bottom: auto; }
+  .scafus--price-lg { --zoom: .86; }
+  .plan__name, .plan__note { padding-right: 84px; }
+  .stats .stat:last-child { position: relative; }
+  .scafus--about-lie { display: block; --zoom: 1.35; right: 0; bottom: 4px; }
+}
+
 /* низкие экраны (375×667 и т.п.): прячем строку тегов, чтобы карточка целиком помещалась */
 @media (max-width: 767px) and (max-height: 760px) {
   .motion .case__tags { display: none; }
