@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- GitHub Pages показывает эту страницу по любому несуществующему адресу (например /a/b/c),
+       поэтому на сайте все пути считаем от корня: <base href="/">. С диска (file://) — от папки сайта. -->
+  <base href="/">
+  <script>if (location.protocol === 'file:') document.querySelector('base').setAttribute('href', './');</script>
+  <title>Страница не найдена — SCAFUS.</title>
+  <meta name="description" content="Такой страницы нет на сайте SCAFUS.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#121316">
+
+  <link rel="icon" href="favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16.png">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'intro-done');
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!rm) d.classList.add('motion');
+      try { var l = localStorage.getItem('scaf-lang'); if (l === 'ru' || l === 'en') d.lang = l; } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <!-- ============ Шапка ============ -->
+  <header class="hdr" id="hdr">
+    <div class="container hdr__in">
+      <a class="logo" href="./" aria-label="SCAFUS. — на главную">SCAFUS<span class="logo__dot">.</span></a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="./" data-i18n="nav.home"></a></li>
+          <li><a href="works/" data-i18n="nav.works"></a></li>
+          <li><a href="./#prices" data-i18n="nav.prices"></a></li>
+          <li><a href="./#contacts" data-i18n="nav.contacts"></a></li>
+        </ul>
+      </nav>
+
+      <div class="hdr__right">
+        <div class="lang" role="group" data-i18n-aria="nav.lang">
+          <button type="button" class="lang__btn" data-lang="ru" aria-pressed="true">RU</button>
+          <span class="lang__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--lav btn--sm hdr__cta" href="./#contacts" data-i18n="nav.cta"></a>
+        <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nf dark" id="top" aria-labelledby="nf-title">
+      <div class="container nf__in">
+        <div class="scafus scafus--nf" data-pose="question" data-eager></div>
+        <p class="nf__code" aria-hidden="true">404</p>
+        <h1 class="h2 nf__title" id="nf-title" data-i18n="nf.title"></h1>
+        <p class="lead nf__text" data-i18n="nf.text"></p>
+        <div class="nf__btns">
+          <a class="btn btn--lav" href="./" data-i18n="nf.home"></a>
+          <a class="btn btn--ghost" href="works/" data-i18n="nf.works"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Футер ============ -->
+  <footer class="ftr dark">
+    <div class="container ftr__in">
+      <div class="ftr__brand">
+        <a class="logo logo--lg" href="./" aria-label="SCAFUS. — на главную">SCAFUS<span class="logo__dot">.</span></a>
+        <p class="ftr__rights" data-i18n="footer.rights"></p>
+        <a class="ftr__privacy" href="privacy.html" data-i18n="footer.privacy"></a>
+      </div>
+      <ul class="ftr__contacts" id="footer-contacts"></ul>
+      <a class="ftr__top" href="#top" data-i18n="footer.top"></a>
+    </div>
+  </footer>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

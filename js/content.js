@@ -15,10 +15,12 @@ window.SCAF_CONTENT = {
     /* url '#' = контакт ещё не готов (покажется пометка «скоро») */
   ],
 
-  /* ---------- Кейсы. url — живой сайт, открывается в новой вкладке ---------- */
+  /* ---------- Кейсы. url — живой сайт, открывается в новой вкладке.
+     type: 'landing' — лендинг, 'multi' — многостраничный сайт, 'logo' — логотип.
+     По type работы раскладываются по вкладкам на странице «Работы» (works/). ---------- */
   cases: [
     {
-      id: 'se1', img: 'assets/cases/se1.jpg', url: 'https://scafus.github.io/se1/',
+      id: 'se1', type: 'landing', img: 'assets/cases/se1.jpg', url: 'https://scafus.github.io/se1/',
       ru: { cat: 'Мода', title: 'SE1 London',
             desc: 'Лендинг лондонского бренда одежды в духе London Noir: строгая типографика, холодный свет и коллекция, которую хочется листать.',
             tags: ['Мода', 'Лукбук', 'RU / EN'] },
@@ -27,7 +29,7 @@ window.SCAF_CONTENT = {
             tags: ['Fashion', 'Lookbook', 'RU / EN'] }
     },
     {
-      id: 'pinch', img: 'assets/cases/pinch.jpg', url: 'https://scafus.github.io/pinch/',
+      id: 'pinch', type: 'landing', img: 'assets/cases/pinch.jpg', url: 'https://scafus.github.io/pinch/',
       ru: { cat: 'Личный повар', title: 'Pinch',
             desc: 'Сайт частного шефа: винные тона, тёплая подача и меню, после которого хочется забронировать ужин.',
             tags: ['Еда', 'Бронирование', 'Сторителлинг'] },
@@ -36,7 +38,7 @@ window.SCAF_CONTENT = {
             tags: ['Food', 'Booking', 'Storytelling'] }
     },
     {
-      id: 'orbi', img: 'assets/cases/orbi.jpg', url: 'https://scafus.github.io/orbi/',
+      id: 'orbi', type: 'landing', img: 'assets/cases/orbi.jpg', url: 'https://scafus.github.io/orbi/',
       ru: { cat: 'Гаджет', title: 'ORBI',
             desc: 'Умная колонка, которая парит: ночное небо, мягкое свечение и плавная подача продукта.',
             tags: ['Продукт', '3D', 'Анимации'] },
@@ -45,7 +47,7 @@ window.SCAF_CONTENT = {
             tags: ['Product', '3D', 'Motion'] }
     },
     {
-      id: 'form', img: 'assets/cases/form.jpg', url: 'https://scafus.github.io/form/',
+      id: 'form', type: 'landing', img: 'assets/cases/form.jpg', url: 'https://scafus.github.io/form/',
       ru: { cat: 'Архитектура', title: 'FORM',
             desc: 'Архитектурное бюро с кинематографичной подачей: тёплая бумага, крупные кадры и неторопливый ритм.',
             tags: ['Архитектура', 'Кино', 'Портфолио'] },
@@ -54,15 +56,27 @@ window.SCAF_CONTENT = {
             tags: ['Architecture', 'Cinema', 'Portfolio'] }
     },
     {
-      id: 'layer', img: 'assets/cases/layer.jpg', url: 'https://scafus.github.io/layer/',
+      id: 'layer', type: 'landing', img: 'assets/cases/layer.jpg', url: 'https://scafus.github.io/layer/',
       ru: { cat: '3D-принтер · концепт', title: 'LAYER',
             desc: 'Концепт лендинга 3D-принтера: электрический синий, инженерная сетка и подача слой за слоем.',
             tags: ['Hardware', 'Концепт', 'Tech'] },
       en: { cat: '3D printer · concept', title: 'LAYER',
             desc: 'A 3D printer landing concept: electric blue, an engineering grid and a layer-by-layer story.',
             tags: ['Hardware', 'Concept', 'Tech'] }
+    },
+    {
+      id: 'tish', type: 'multi', img: 'assets/cases/tish.jpg', url: 'https://aid07.github.io/coffetish/',
+      ru: { cat: 'Кофейня', title: 'ТИШЬ',
+            desc: 'Многостраничный сайт specialty-кофейни в Москве: меню с анимацией приготовления напитков, адреса на карте, журнал, отзывы и заказ в три шага.',
+            tags: ['Кофейня', '9 страниц', 'Заказ онлайн', 'RU / EN'] },
+      en: { cat: 'Coffee shop', title: 'TISH',
+            desc: 'A multi-page site for a Moscow specialty coffee shop: a menu with drink-making animation, locations on a map, a journal, reviews and three-step ordering.',
+            tags: ['Coffee shop', '9 pages', 'Online order', 'RU / EN'] }
     }
   ],
+
+  /* ---------- Какие кейсы показывать на главной (по id, в этом порядке) ---------- */
+  featured: ['orbi', 'se1', 'tish'],
 
   /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах.
      rubOld/usdOld — обычная цена (зачёркнутая), rub/usd — стартовая цена со скидкой.
@@ -125,6 +139,7 @@ window.SCAF_CONTENT = {
       'meta.title': 'SCAFUS. — студия лендингов с характером',
       'meta.desc': 'SCAFUS — двое ребят, которые делают лендинги с характером: уникальный дизайн, живые анимации, RU / EN.',
       'skip': 'Перейти к содержимому',
+      'nav.home': 'Главная',
       'nav.works': 'Работы',
       'nav.prices': 'Цены',
       'nav.process': 'Как работаем',
@@ -159,14 +174,38 @@ window.SCAF_CONTENT = {
       'why.4.switch': 'Язык этой карточки',
 
       'works.eyebrow': 'Работы',
-      'works.title': 'Пять сайтов — пять характеров',
-      'works.sub': 'Каждый лендинг звучит по-своему. Вот как выглядят наши кейсы.',
+      'works.title': 'Каждый сайт — свой характер',
+      'works.sub': 'Каждый проект звучит по-своему. Вот три из них, остальные — на странице «Работы».',
+      'works.all': 'Все работы →',
       'works.note': 'Это концепт-проекты: вымышленные бренды, на которых мы показываем, что умеем. Ваш сайт будет следующим настоящим.',
       'works.concept': 'Концепт',
       'works.case': 'Кейс',
       'works.view': 'Смотреть сайт →',
       'works.shotSoon': 'Скриншот скоро',
       'works.newTab': '(откроется в новой вкладке)',
+
+      /* Страница «Работы» (works/) */
+      'meta.works.title': 'Работы — SCAFUS.',
+      'meta.works.desc': 'Работы студии SCAFUS: лендинги и многостраничные сайты с уникальным дизайном и живыми анимациями.',
+      'wp.eyebrow': 'Портфолио',
+      'wp.title': 'Работы',
+      'wp.sub': 'Все наши проекты в одном месте: лендинги, многостраничные сайты, а скоро и логотипы. Выберите раздел.',
+      'wp.tabs': 'Разделы работ',
+      'wp.tab.landing': 'Лендинги',
+      'wp.tab.multi': 'Многостраничные сайты',
+      'wp.tab.logo': 'Логотипы',
+
+      /* Страница 404 */
+      'meta.404.title': 'Страница не найдена — SCAFUS.',
+      'meta.404.desc': 'Такой страницы нет на сайте SCAFUS.',
+      'nf.title': 'Такой страницы нет',
+      'nf.text': 'Похоже, ссылка устарела или в адресе опечатка. Скафус тоже не понял, куда она вела.',
+      'nf.home': 'На главную',
+      'nf.works': 'Работы',
+
+      /* Политика (privacy.html) */
+      'meta.privacy.title': 'Политика конфиденциальности — SCAFUS.',
+      'meta.privacy.desc': 'Как студия SCAFUS обращается с данными, которые вы нам передаёте.',
 
       'process.eyebrow': 'Как работаем',
       'process.title': 'Четыре шага от идеи до запуска',
@@ -185,6 +224,7 @@ window.SCAF_CONTENT = {
       'prices.popular': '★ Популярный',
       'prices.term': 'Срок',
       'prices.cta': 'Обсудить',
+      'prices.legal': 'Работаем официально: на каждую оплату — чек самозанятого',
       'prices.launch': 'Мы только начинаем — поэтому первые проекты делаем по стартовым ценам',
       'prices.oldLabel': 'Обычная цена',
       'prices.newLabel': 'Стартовая цена',
@@ -239,6 +279,7 @@ window.SCAF_CONTENT = {
       'meta.title': 'SCAFUS. — landing page studio with character',
       'meta.desc': 'SCAFUS is a duo building landing pages with character: unique design, lively animation, RU / EN.',
       'skip': 'Skip to content',
+      'nav.home': 'Home',
       'nav.works': 'Work',
       'nav.prices': 'Pricing',
       'nav.process': 'Process',
@@ -273,14 +314,35 @@ window.SCAF_CONTENT = {
       'why.4.switch': 'Language of this card',
 
       'works.eyebrow': 'Work',
-      'works.title': 'Five sites — five characters',
-      'works.sub': 'Every landing page has its own voice. Here is what our cases look like.',
+      'works.title': 'Every site, its own character',
+      'works.sub': 'Every project has its own voice. Here are three of them — the rest are on the Work page.',
+      'works.all': 'All work →',
       'works.note': 'These are concept projects: fictional brands we built to show what we can do. Yours could be the first real one.',
       'works.concept': 'Concept',
       'works.case': 'Case',
       'works.view': 'View site →',
       'works.shotSoon': 'Screenshot coming soon',
       'works.newTab': '(opens in a new tab)',
+
+      'meta.works.title': 'Work — SCAFUS.',
+      'meta.works.desc': 'SCAFUS portfolio: landing pages and multi-page websites with unique design and lively animation.',
+      'wp.eyebrow': 'Portfolio',
+      'wp.title': 'Work',
+      'wp.sub': 'All our projects in one place: landing pages, multi-page sites and, soon, logos. Pick a section.',
+      'wp.tabs': 'Work sections',
+      'wp.tab.landing': 'Landing pages',
+      'wp.tab.multi': 'Multi-page sites',
+      'wp.tab.logo': 'Logos',
+
+      'meta.404.title': 'Page not found — SCAFUS.',
+      'meta.404.desc': 'This page does not exist on the SCAFUS website.',
+      'nf.title': 'Page not found',
+      'nf.text': 'The link may be outdated or there’s a typo in the address. Scafus has no idea where it was going either.',
+      'nf.home': 'Home',
+      'nf.works': 'Work',
+
+      'meta.privacy.title': 'Privacy policy — SCAFUS.',
+      'meta.privacy.desc': 'How SCAFUS handles the data you share with us.',
 
       'process.eyebrow': 'Process',
       'process.title': 'Four steps from idea to launch',
@@ -299,6 +361,7 @@ window.SCAF_CONTENT = {
       'prices.popular': '★ Popular',
       'prices.term': 'Timeline',
       'prices.cta': 'Let’s talk',
+      'prices.legal': 'We work officially: every payment comes with an official tax receipt',
       'prices.launch': 'We’re just getting started — so our first projects get launch prices',
       'prices.oldLabel': 'Regular price',
       'prices.newLabel': 'Launch price',

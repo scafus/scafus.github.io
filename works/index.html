@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Работы — SCAFUS.</title>
+  <meta name="description" content="Работы студии SCAFUS: лендинги и многостраничные сайты с уникальным дизайном и живыми анимациями.">
+  <meta name="theme-color" content="#121316">
+  <link rel="canonical" href="https://scafus.github.io/works/">
+
+  <!-- Фавикон -->
+  <link rel="icon" href="../favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16.png">
+  <link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Превью ссылки (Telegram, WhatsApp, соцсети) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://scafus.github.io/works/">
+  <meta property="og:site_name" content="SCAFUS">
+  <meta property="og:title" content="Работы — SCAFUS.">
+  <meta property="og:description" content="Лендинги и многостраничные сайты студии SCAFUS: уникальный дизайн, живые анимации, RU / EN.">
+  <meta property="og:image" content="https://scafus.github.io/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SCAFUS — сайты, которые продают с первого экрана">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Работы — SCAFUS.">
+  <meta name="twitter:description" content="Лендинги и многостраничные сайты студии SCAFUS: уникальный дизайн, живые анимации, RU / EN.">
+  <meta name="twitter:image" content="https://scafus.github.io/og-image.jpg">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'intro-done'); /* интро с лесами — только на главной */
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!rm) d.classList.add('motion');
+      /* язык из прошлого визита — сразу, чтобы не мигал русский */
+      try { var l = localStorage.getItem('scaf-lang'); if (l === 'ru' || l === 'en') d.lang = l; } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="works" data-base="../">
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <!-- ============ Шапка ============ -->
+  <header class="hdr" id="hdr">
+    <div class="container hdr__in">
+      <a class="logo" href="../" aria-label="SCAFUS. — на главную">SCAFUS<span class="logo__dot">.</span></a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="../" data-i18n="nav.home"></a></li>
+          <li><a href="./" aria-current="page" data-i18n="nav.works"></a></li>
+          <li><a href="../#prices" data-i18n="nav.prices"></a></li>
+          <li><a href="../#contacts" data-i18n="nav.contacts"></a></li>
+        </ul>
+      </nav>
+
+      <div class="hdr__right">
+        <div class="lang" role="group" data-i18n-aria="nav.lang">
+          <button type="button" class="lang__btn" data-lang="ru" aria-pressed="true">RU</button>
+          <span class="lang__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--lav btn--sm hdr__cta" href="../#contacts" data-i18n="nav.cta"></a>
+        <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Заголовок и вкладки ============ -->
+    <section class="wpage dark" id="top" aria-labelledby="wp-title">
+      <div class="container">
+        <div class="wpage__head">
+          <p class="eyebrow" data-i18n="wp.eyebrow"></p>
+          <div class="wpage__titlerow">
+            <h1 class="h2 wpage__title reveal" id="wp-title" data-i18n="wp.title"></h1>
+            <!-- Скафус рядом с заголовком -->
+            <div class="scafus scafus--wpage" data-pose="hat-chill" data-eager></div>
+          </div>
+          <p class="lead reveal" data-i18n="wp.sub"></p>
+        </div>
+        <!-- Вкладки собираются из content.js (по type у кейсов); без работ — вкладки нет -->
+        <div class="wtabs" id="worksTabs" role="tablist" data-i18n-aria="wp.tabs"></div>
+      </div>
+    </section>
+
+    <!-- ============ Карточки ============ -->
+    <section class="works wpage__list light light--2" aria-labelledby="wp-title">
+      <div class="container">
+        <p class="works__note" data-i18n="works.note"></p>
+        <div class="wtabs__panels" id="worksPanels"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Футер ============ -->
+  <footer class="ftr dark">
+    <div class="container ftr__in">
+      <div class="ftr__brand">
+        <a class="logo logo--lg" href="#top" data-top aria-label="SCAFUS. — наверх">SCAFUS<span class="logo__dot">.</span></a>
+        <p class="ftr__rights" data-i18n="footer.rights"></p>
+        <a class="ftr__privacy" href="../privacy.html" data-i18n="footer.privacy"></a>
+      </div>
+      <ul class="ftr__contacts" id="footer-contacts"></ul>
+      <a class="ftr__top" href="#top" data-i18n="footer.top"></a>
+    </div>
+  </footer>
+
+  <script src="../js/vendor/gsap.min.js"></script>
+  <script src="../js/vendor/ScrollTrigger.min.js"></script>
+  <script src="../js/vendor/lenis.min.js"></script>
+
+  <script src="../js/content.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

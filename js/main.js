@@ -7,6 +7,11 @@
 
   var C = window.SCAF_CONTENT;
   var root = document.documentElement;
+  /* Какая это страница (data-page на <body>): home, works, privacy, 404.
+     Каждая часть сайта запускается, только если её блок есть на странице. */
+  var page = document.body.getAttribute('data-page') || 'home';
+  /* Путь до корня сайта для картинок: '' на главной, '../' в works/ */
+  var BASE = document.body.getAttribute('data-base') || '';
   var introSeen = root.classList.contains('intro-seen');
   var failsafeFired = root.classList.contains('intro-done') && !introSeen;
   clearTimeout(window.__scafFailsafe);
@@ -70,10 +75,17 @@
      Кейсы
      ------------------------------------------------------------------ */
   var caseRefs = [];
+  function casesById(ids) {
+    return ids.map(function (id) { return C.cases.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean);
+  }
+  /* Главная: 3 избранных кейса (C.featured) в #stack */
   function buildCases() {
     var stack = $('#stack');
     if (!stack) return;
-    C.cases.forEach(function (c, i) {
+    buildStack(stack, C.featured && C.featured.length ? casesById(C.featured) : C.cases);
+  }
+  function buildStack(stack, list) {
+    list.forEach(function (c, i) {
       var li = el('li', 'case case--' + c.id);
       li.style.setProperty('--i', i);
       li.innerHTML =
@@ -96,7 +108,7 @@
 
       var frame = $('.case__frame', li);
       var img = el('img');
-      img.src = c.img;
+      img.src = BASE + c.img;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.width = 1600; img.height = 900;
@@ -123,9 +135,110 @@
       }
 
       stack.appendChild(li);
-      caseRefs.push({ li: li, data: c, img: img, frame: frame, idx: i });
+      caseRefs.push({ li: li, data: c, img: img, frame: frame, idx: i, stack: stack });
     });
   }
+  /* ------------------------------------------------------------------
+     Страница «Работы»: вкладки по type из content.js.
+     Вкладка без работ не показывается. Выбор запоминается в адресе:
+     works/#landings, works/#multi, works/#logos
+     ------------------------------------------------------------------ */
+  var WORK_TYPES = [
+    { type: 'landing', hash: 'landings' },
+    { type: 'multi', hash: 'multi' },
+    { type: 'logo', hash: 'logos' }
+  ];
+  var tabRefs = [];
+  function buildWorksTabs() {
+    var bar = $('#worksTabs'), panels = $('#worksPanels');
+    if (!bar || !panels) return;
+    WORK_TYPES.forEach(function (w) {
+      var list = C.cases.filter(function (c) { return (c.type || 'landing') === w.type; });
+      if (!list.length) return;
+      var tab = el('button', 'wtabs__tab');
+      tab.type = 'button';
+      tab.id = 'tab-' + w.hash;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', 'panel-' + w.hash);
+      tab.setAttribute('aria-selected', 'false');
+      tab.tabIndex = -1;
+      var lbl = el('span', 'wtabs__label');
+      lbl.setAttribute('data-i18n', 'wp.tab.' + w.type);
+      tab.appendChild(lbl);
+      tab.appendChild(el('span', 'wtabs__count', '(' + list.length + ')'));
+      bar.appendChild(tab);
+
+      var panel = el('div', 'wtabs__panel');
+      panel.id = 'panel-' + w.hash;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.hidden = true;
+      var stack = el('ol', 'stack');
+      panel.appendChild(stack);
+      panels.appendChild(panel);
+      buildStack(stack, list);
+      tabRefs.push({ tab: tab, panel: panel, hash: w.hash });
+    });
+  }
+  function initWorksTabs() {
+    if (!tabRefs.length) return;
+    var current = null, swapT = 0;
+    function byHash(h) {
+      h = (h || '').replace(/^#/, '');
+      return tabRefs.filter(function (r) { return r.hash === h; })[0] || null;
+    }
+    function select(r, opts) {
+      opts = opts || {};
+      if (!r || r === current) return;
+      var prev = current;
+      current = r;
+      tabRefs.forEach(function (x) {
+        var on = x === r;
+        x.tab.setAttribute('aria-selected', String(on));
+        x.tab.tabIndex = on ? 0 : -1;
+        x.tab.classList.toggle('is-active', on);
+      });
+      if (opts.focus) r.tab.focus();
+      if (opts.hash && history.replaceState) history.replaceState(null, '', '#' + r.hash);
+
+      clearTimeout(swapT);
+      function showNew() {
+        tabRefs.forEach(function (x) { if (x !== r) { x.panel.hidden = true; x.panel.classList.remove('is-out', 'is-pre'); } });
+        r.panel.hidden = false;
+        if (prev && motion) {
+          r.panel.classList.add('is-pre');
+          void r.panel.offsetWidth; // зафиксировать стартовое состояние
+          r.panel.classList.remove('is-pre');
+        }
+        if (hasGSAP) ScrollTrigger.refresh();
+      }
+      if (prev && motion && !prev.panel.hidden) {
+        prev.panel.classList.add('is-out');
+        swapT = setTimeout(showNew, 220);
+      } else {
+        showNew();
+      }
+    }
+    tabRefs.forEach(function (r, i) {
+      r.tab.addEventListener('click', function () { select(r, { hash: true }); });
+      r.tab.addEventListener('keydown', function (e) {
+        var n = tabRefs.length, j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = n - 1;
+        if (j === null) return;
+        e.preventDefault();
+        select(tabRefs[j], { hash: true, focus: true });
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      var r = byHash(location.hash);
+      if (r) select(r);
+    });
+    select(byHash(location.hash) || tabRefs[0]);
+  }
+
   /* ------------------------------------------------------------------
      FAQ: аккордеон из ключей faq.N.q / faq.N.a, открыт максимум один
      ------------------------------------------------------------------ */
@@ -332,9 +445,10 @@
      ------------------------------------------------------------------ */
   function applyLang() {
     root.lang = lang;
-    document.title = t('meta.title');
+    var mp = page === 'home' ? 'meta.' : 'meta.' + page + '.';
+    document.title = t(mp + 'title');
     var md = $('meta[name="description"]');
-    if (md) md.setAttribute('content', t('meta.desc'));
+    if (md) md.setAttribute('content', t(mp + 'desc'));
 
     $$('[data-i18n]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
     $$('[data-i18n-aria]').forEach(function (n) { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
@@ -343,8 +457,8 @@
       img.alt = a ? (a[lang] || a.ru) : '';
     });
     $$('.lang__btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
-    var logoLabel = lang === 'ru' ? 'SCAFUS. — наверх' : 'SCAFUS. — back to top';
-    $$('a.logo').forEach(function (a) { a.setAttribute('aria-label', logoLabel); });
+    var logoLabel = page === 'home' ? (lang === 'ru' ? 'SCAFUS. — наверх' : 'SCAFUS. — back to top') : (lang === 'ru' ? 'SCAFUS. — на главную' : 'SCAFUS. — home');
+    $$('a.logo').forEach(function (a) { a.setAttribute('aria-label', a.hasAttribute('data-top') ? (lang === 'ru' ? 'SCAFUS. — наверх' : 'SCAFUS. — back to top') : logoLabel); });
     var nav = $('#nav');
     if (nav) nav.setAttribute('aria-label', lang === 'ru' ? 'Основная навигация' : 'Main navigation');
 
@@ -431,7 +545,7 @@
       var plop = el('div', 'scafus__plop');
       var hop = el('div', 'scafus__hop');
       var img = el('img', 'scafus__img');
-      img.src = 'assets/scafus/scafus-' + pose + '.png';
+      img.src = BASE + 'assets/scafus/scafus-' + pose + '.png';
       img.setAttribute('data-alt', pose);
       img.decoding = 'async';
       if (!s.hasAttribute('data-eager')) img.loading = 'lazy';
@@ -520,6 +634,7 @@
 
   function initHeader() {
     var hdr = $('#hdr'), burger = $('#burger');
+    if (!hdr || !burger) return;
     function onScroll() { hdr.classList.toggle('is-scrolled', window.scrollY > 12); }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -740,6 +855,7 @@
   }
 
   function initHero() {
+    if (!$('.hero')) { root.classList.add('intro-done'); return; } // интро с лесами — только на главной
     /* Лёгкий параллакс hero при скролле (только десктоп) */
     if (motion && hasGSAP && !isMobile) {
       gsap.to('.hero__inner', {
@@ -773,12 +889,13 @@
 
     /* стопка: предыдущая карточка уменьшается и темнеет.
        Десктоп — как было; телефон — облегчённо (sticky из CSS, отступы 12px + 10px на карточку) */
+    if (!caseRefs.length) return;
     if (motion && hasGSAP) {
-      var hdrH = $('#hdr').offsetHeight;
+      var hdrH = $('#hdr') ? $('#hdr').offsetHeight : 0;
       caseRefs.forEach(function (r, i) {
         var next = caseRefs[i + 1];
-        if (!next) return;
-        var stickTop = isMobile ? hdrH + 12 + (i + 1) * 10 : hdrH + 28 + (i + 1) * 18;
+        if (!next || next.stack !== r.stack) return;
+        var stickTop = isMobile ? hdrH + 12 + (r.idx + 1) * 10 : hdrH + 28 + (r.idx + 1) * 18;
         var tl = gsap.timeline({
           scrollTrigger: { trigger: next.li, start: 'top bottom', end: 'top ' + stickTop + 'px', scrub: true }
         });
@@ -827,6 +944,7 @@
     var line = $('#stepsLine');
     var wrap = $('.steps');
     var wide = window.matchMedia('(min-width: 961px)').matches;
+    if (!wrap || !line || !steps.length) return;
 
     /* Телефон: вертикальная линия слева, от центра первого кружка до центра последнего */
     if (mqMobile.matches && wrap && line) {
@@ -1267,9 +1385,35 @@
   }
 
   /* ------------------------------------------------------------------
+     Открыто двойным кликом (file://): браузер не открывает index.html
+     в папке сам, поэтому дописываем его к ссылкам вида «works/», «../#prices».
+     На GitHub Pages ссылки остаются красивыми: /works/, /#prices.
+     ------------------------------------------------------------------ */
+  function fixFileLinks() {
+    if (location.protocol !== 'file:') return;
+    $$('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (/^[a-z]+:/i.test(h) || h.charAt(0) === '#') return;
+      var m = /^([^#]*\/)(#.*)?$/.exec(h);
+      if (m) a.setAttribute('href', m[1] + 'index.html' + (m[2] || ''));
+    });
+  }
+
+  /* Сколько проектов в портфолио — считается из content.js */
+  function countProjects() {
+    $$('[data-count-projects]').forEach(function (n) {
+      n.setAttribute('data-count', C.cases.length);
+      n.textContent = String(C.cases.length);
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Старт
      ------------------------------------------------------------------ */
+  fixFileLinks();
+  countProjects();
   buildCases();
+  buildWorksTabs();
   buildPlans();
   buildFaq();
   applyLang();
@@ -1282,6 +1426,7 @@
   initDemoLang();
   initHero();
   initCases();
+  initWorksTabs();
   initSteps();
   initMeetScene();
   initNewYearSnow();

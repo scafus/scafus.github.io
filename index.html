@@ -42,6 +42,8 @@
       if (!rm) d.classList.add('motion');
       /* повторный заход в этой вкладке — логотип сразу готов */
       try { if (sessionStorage.getItem('scaf-intro-seen')) d.classList.add('intro-done', 'intro-seen'); } catch (e) {}
+      /* пришли по ссылке на раздел (например, /#prices со страницы «Работы») — без интро */
+      if (location.hash.length > 1 && location.hash !== '#top') d.classList.add('intro-done');
       /* Новогодний режим (снег, сугробы, ёлка в «Знакомьтесь, Скафус»): html.newyear.
          Включается сам с 1 декабря по 14 января по дате на устройстве посетителя.
          Выключить совсем: NEWYEAR = false. Включить всегда (для проверки): NEWYEAR = true. */
@@ -58,20 +60,19 @@
 
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
 
   <!-- ============ 1. Шапка ============ -->
   <header class="hdr" id="hdr">
     <div class="container hdr__in">
-      <a class="logo" href="#top" aria-label="SCAFUS. — наверх">SCAFUS<span class="logo__dot">.</span></a>
+      <a class="logo" href="#top" data-top aria-label="SCAFUS. — наверх">SCAFUS<span class="logo__dot">.</span></a>
 
       <nav class="nav" id="nav" aria-label="Основная навигация">
         <ul class="nav__list">
-          <li><a href="#works" data-i18n="nav.works"></a></li>
+          <li><a href="#top" aria-current="page" data-i18n="nav.home"></a></li>
+          <li><a href="works/" data-i18n="nav.works"></a></li>
           <li><a href="#prices" data-i18n="nav.prices"></a></li>
-          <li><a href="#process" data-i18n="nav.process"></a></li>
-          <li><a href="#faq" data-i18n="nav.faq"></a></li>
           <li><a href="#contacts" data-i18n="nav.contacts"></a></li>
         </ul>
       </nav>
@@ -123,7 +124,7 @@
 
           <ul class="stats">
             <li class="stat reveal">
-              <span class="stat__num"><span data-count="5">5</span></span>
+              <span class="stat__num"><span data-count="6" data-count-projects>6</span></span>
               <span class="stat__label" data-i18n="about.stat1"></span>
             </li>
             <li class="stat reveal">
@@ -204,8 +205,9 @@
         <!-- Карточки генерируются из content.js -->
         <ol class="stack" id="stack"></ol>
 
-        <!-- Под стопкой, после последней карточки -->
+        <!-- Под стопкой, после последней карточки: кнопка на страницу «Работы» -->
         <div class="works__tail">
+          <a class="btn btn--dark works__all" href="works/" data-i18n="works.all"></a>
           <div class="scafus scafus--works-lie" data-pose="laptop-lying"></div>
         </div>
       </div>
@@ -266,6 +268,7 @@
         <p class="prices__launch reveal"><span class="prices__launch-dot" aria-hidden="true"></span><span data-i18n="prices.launch"></span></p>
         <!-- Тарифы генерируются из content.js -->
         <ul class="plans" id="plans"></ul>
+        <p class="prices__legal reveal"><span class="prices__legal-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span data-i18n="prices.legal"></span></p>
         <p class="prices__note" data-i18n="prices.note"></p>
       </div>
     </section>
@@ -399,7 +402,7 @@
   <footer class="ftr dark">
     <div class="container ftr__in">
       <div class="ftr__brand">
-        <a class="logo logo--lg" href="#top" aria-label="SCAFUS. — наверх">SCAFUS<span class="logo__dot">.</span></a>
+        <a class="logo logo--lg" href="#top" data-top aria-label="SCAFUS. — наверх">SCAFUS<span class="logo__dot">.</span></a>
         <p class="ftr__rights" data-i18n="footer.rights"></p>
         <a class="ftr__privacy" href="privacy.html" data-i18n="footer.privacy"></a>
       </div>
