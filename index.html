@@ -71,7 +71,8 @@
       <nav class="nav" id="nav" aria-label="Основная навигация">
         <ul class="nav__list">
           <li><a href="#top" aria-current="page" data-i18n="nav.home"></a></li>
-          <li><a href="works/" data-i18n="nav.works"></a></li>
+          <li><a href="landings/" data-i18n="nav.landings"></a></li>
+          <li><a href="sites/" data-i18n="nav.sites"></a></li>
           <li><a href="#prices" data-i18n="nav.prices"></a></li>
           <li><a href="#contacts" data-i18n="nav.contacts"></a></li>
         </ul>
@@ -205,9 +206,12 @@
         <!-- Карточки генерируются из content.js -->
         <ol class="stack" id="stack"></ol>
 
-        <!-- Под стопкой, после последней карточки: кнопка на страницу «Работы» -->
+        <!-- Под стопкой, после последней карточки: кнопки на страницы «Лендинги» и «Многостраничные сайты» -->
         <div class="works__tail">
-          <a class="btn btn--dark works__all" href="works/" data-i18n="works.all"></a>
+          <div class="works__links">
+            <a class="btn btn--dark" href="landings/" data-i18n="works.allLandings"></a>
+            <a class="btn btn--ghost" href="sites/" data-i18n="works.allSites"></a>
+          </div>
           <div class="scafus scafus--works-lie" data-pose="laptop-lying"></div>
         </div>
       </div>
@@ -265,9 +269,19 @@
           </div>
           <p class="lead reveal" data-i18n="prices.sub"></p>
         </div>
+        <!-- Переключатель: пакеты лендингов / многостраничных сайтов (логика — initPriceTabs в main.js) -->
+        <div class="ptabs" id="priceTabs" role="tablist" data-i18n-aria="prices.tabs">
+          <button type="button" class="ptabs__tab" role="tab" id="ptab-landing" aria-controls="ppanel-landing" aria-selected="true" data-i18n="prices.tab.landing"></button>
+          <button type="button" class="ptabs__tab" role="tab" id="ptab-multi" aria-controls="ppanel-multi" aria-selected="false" data-i18n="prices.tab.multi"></button>
+        </div>
         <p class="prices__launch reveal"><span class="prices__launch-dot" aria-hidden="true"></span><span data-i18n="prices.launch"></span></p>
-        <!-- Тарифы генерируются из content.js -->
-        <ul class="plans" id="plans"></ul>
+        <!-- Тарифы генерируются из content.js: plans и plansMulti -->
+        <div class="ptabs__panel" id="ppanel-landing" role="tabpanel" aria-labelledby="ptab-landing">
+          <ul class="plans" data-plans="landing"></ul>
+        </div>
+        <div class="ptabs__panel" id="ppanel-multi" role="tabpanel" aria-labelledby="ptab-multi" hidden>
+          <ul class="plans" data-plans="multi"></ul>
+        </div>
         <p class="prices__legal reveal"><span class="prices__legal-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span data-i18n="prices.legal"></span></p>
         <p class="prices__note" data-i18n="prices.note"></p>
       </div>

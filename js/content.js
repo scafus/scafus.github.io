@@ -17,7 +17,7 @@ window.SCAF_CONTENT = {
 
   /* ---------- Кейсы. url — живой сайт, открывается в новой вкладке.
      type: 'landing' — лендинг, 'multi' — многостраничный сайт, 'logo' — логотип.
-     По type работы раскладываются по вкладкам на странице «Работы» (works/). ---------- */
+     По type работы попадают на свои страницы: landing → landings/, multi → sites/. ---------- */
   cases: [
     {
       id: 'se1', type: 'landing', img: 'assets/cases/se1.jpg', url: 'https://scafus.github.io/se1/',
@@ -111,6 +111,38 @@ window.SCAF_CONTENT = {
     }
   ],
 
+  /* ---------- Цены многостраничных сайтов (страница sites/ и вкладка на главной).
+     Устроены так же, как plans выше. ---------- */
+  plansMulti: [
+    {
+      id: 'm-card', pose: 'phone', rub: '35 000 ₽', usd: '$430', rubOld: '45 000 ₽', usdOld: '$555', rubSave: '−10 000 ₽', usdSave: '−$125', popular: false,
+      ru: { name: 'Визитка', note: 'Компактный сайт о вас и ваших услугах',
+            features: ['До 5 страниц', 'Адаптив под телефон', 'Анимации появления', 'Форма заявки', '1 круг правок'],
+            term: '~10 дней' },
+      en: { name: 'Showcase', note: 'A compact site about you and your services',
+            features: ['Up to 5 pages', 'Mobile-ready layout', 'Reveal animations', 'Lead form', '1 round of revisions'],
+            term: '~10 days' }
+    },
+    {
+      id: 'm-business', pose: 'hat-laptop', rub: '65 000 ₽', usd: '$800', rubOld: '75 000 ₽', usdOld: '$925', rubSave: '−10 000 ₽', usdSave: '−$125', popular: true,
+      ru: { name: 'Бизнес', note: 'Полноценный сайт для растущего бизнеса',
+            features: ['До 10 страниц', 'Уникальный дизайн', 'Анимации при скролле', 'RU / EN', 'Базовое SEO', '2 круга правок'],
+            term: '~20 дней' },
+      en: { name: 'Business', note: 'A full website for a growing business',
+            features: ['Up to 10 pages', 'Unique design', 'Scroll animations', 'RU / EN', 'SEO basics', '2 rounds of revisions'],
+            term: '~20 days' }
+    },
+    {
+      id: 'm-premium', pose: 'cube-glasses', rub: '100 000 ₽', usd: '$1,235', rubOld: '110 000 ₽', usdOld: '$1,360', rubSave: '−10 000 ₽', usdSave: '−$125', popular: false,
+      ru: { name: 'Премиум', note: 'Большой сайт с вау-эффектом',
+            features: ['До 15 страниц', 'Wow-интро или 3D', 'Каталог или блог', 'Скорость и SEO', '3 круга правок', 'Помощь с запуском'],
+            term: '~30 дней' },
+      en: { name: 'Premium', note: 'A large website with a wow effect',
+            features: ['Up to 15 pages', 'Wow intro or 3D', 'Catalogue or blog', 'Speed & SEO', '3 rounds of revisions', 'Launch support'],
+            term: '~30 days' }
+    }
+  ],
+
   /* ---------- Подписи (alt) к позам Скафуса ---------- */
   alts: {
     'hi':            { ru: 'Скафус машет рукой',               en: 'Scafus waving hello' },
@@ -141,6 +173,8 @@ window.SCAF_CONTENT = {
       'skip': 'Перейти к содержимому',
       'nav.home': 'Главная',
       'nav.works': 'Работы',
+      'nav.landings': 'Лендинги',
+      'nav.sites': 'Многостраничные сайты',
       'nav.prices': 'Цены',
       'nav.process': 'Как работаем',
       'nav.faq': 'FAQ',
@@ -175,8 +209,9 @@ window.SCAF_CONTENT = {
 
       'works.eyebrow': 'Работы',
       'works.title': 'Каждый сайт — свой характер',
-      'works.sub': 'Каждый проект звучит по-своему. Вот три из них, остальные — на странице «Работы».',
-      'works.all': 'Все работы →',
+      'works.sub': 'Каждый проект звучит по-своему. Вот три из них, остальные — в разделах «Лендинги» и «Многостраничные сайты».',
+      'works.allLandings': 'Все лендинги →',
+      'works.allSites': 'Многостраничные сайты →',
       'works.note': 'Это концепт-проекты: вымышленные бренды, на которых мы показываем, что умеем. Ваш сайт будет следующим настоящим.',
       'works.concept': 'Концепт',
       'works.case': 'Кейс',
@@ -184,16 +219,20 @@ window.SCAF_CONTENT = {
       'works.shotSoon': 'Скриншот скоро',
       'works.newTab': '(откроется в новой вкладке)',
 
-      /* Страница «Работы» (works/) */
-      'meta.works.title': 'Работы — SCAFUS.',
-      'meta.works.desc': 'Работы студии SCAFUS: лендинги и многостраничные сайты с уникальным дизайном и живыми анимациями.',
-      'wp.eyebrow': 'Портфолио',
-      'wp.title': 'Работы',
-      'wp.sub': 'Все наши проекты в одном месте: лендинги, многостраничные сайты, а скоро и логотипы. Выберите раздел.',
-      'wp.tabs': 'Разделы работ',
-      'wp.tab.landing': 'Лендинги',
-      'wp.tab.multi': 'Многостраничные сайты',
-      'wp.tab.logo': 'Логотипы',
+      /* Страницы «Лендинги» (landings/) и «Многостраничные сайты» (sites/) */
+      'meta.landings.title': 'Лендинги — SCAFUS.',
+      'meta.landings.desc': 'Лендинги студии SCAFUS: работы и цены. Уникальный дизайн, живые анимации, RU / EN.',
+      'meta.sites.title': 'Многостраничные сайты — SCAFUS.',
+      'meta.sites.desc': 'Многостраничные сайты студии SCAFUS: работы и цены. Меню, каталог, блог, заказ — с характером и анимациями.',
+      'lp.eyebrow': 'Работы',
+      'lp.title': 'Лендинги',
+      'lp.sub': 'Одна страница, которая продаёт: яркий первый экран, живые анимации и понятный путь к заявке. Ниже — наши лендинги и сколько стоит такой же.',
+      'sp.eyebrow': 'Работы',
+      'sp.title': 'Многостраничные сайты',
+      'sp.sub': 'Когда одного экрана мало: меню, каталог, блог, адреса и заказ — на нескольких страницах, но в одном характере. Ниже — наши работы и пакеты.',
+      'prices.tabs': 'Тип сайта',
+      'prices.tab.landing': 'Лендинги',
+      'prices.tab.multi': 'Многостраничные сайты',
 
       /* Страница 404 */
       'meta.404.title': 'Страница не найдена — SCAFUS.',
@@ -201,7 +240,8 @@ window.SCAF_CONTENT = {
       'nf.title': 'Такой страницы нет',
       'nf.text': 'Похоже, ссылка устарела или в адресе опечатка. Скафус тоже не понял, куда она вела.',
       'nf.home': 'На главную',
-      'nf.works': 'Работы',
+      'nf.landings': 'Лендинги',
+      'nf.sites': 'Многостраничные сайты',
 
       /* Политика (privacy.html) */
       'meta.privacy.title': 'Политика конфиденциальности — SCAFUS.',
@@ -281,6 +321,8 @@ window.SCAF_CONTENT = {
       'skip': 'Skip to content',
       'nav.home': 'Home',
       'nav.works': 'Work',
+      'nav.landings': 'Landing pages',
+      'nav.sites': 'Websites',
       'nav.prices': 'Pricing',
       'nav.process': 'Process',
       'nav.faq': 'FAQ',
@@ -315,8 +357,9 @@ window.SCAF_CONTENT = {
 
       'works.eyebrow': 'Work',
       'works.title': 'Every site, its own character',
-      'works.sub': 'Every project has its own voice. Here are three of them — the rest are on the Work page.',
-      'works.all': 'All work →',
+      'works.sub': 'Every project has its own voice. Here are three of them — the rest are under Landing pages and Websites.',
+      'works.allLandings': 'All landing pages →',
+      'works.allSites': 'Websites →',
       'works.note': 'These are concept projects: fictional brands we built to show what we can do. Yours could be the first real one.',
       'works.concept': 'Concept',
       'works.case': 'Case',
@@ -324,22 +367,27 @@ window.SCAF_CONTENT = {
       'works.shotSoon': 'Screenshot coming soon',
       'works.newTab': '(opens in a new tab)',
 
-      'meta.works.title': 'Work — SCAFUS.',
-      'meta.works.desc': 'SCAFUS portfolio: landing pages and multi-page websites with unique design and lively animation.',
-      'wp.eyebrow': 'Portfolio',
-      'wp.title': 'Work',
-      'wp.sub': 'All our projects in one place: landing pages, multi-page sites and, soon, logos. Pick a section.',
-      'wp.tabs': 'Work sections',
-      'wp.tab.landing': 'Landing pages',
-      'wp.tab.multi': 'Multi-page sites',
-      'wp.tab.logo': 'Logos',
+      'meta.landings.title': 'Landing pages — SCAFUS.',
+      'meta.landings.desc': 'SCAFUS landing pages: work and pricing. Unique design, lively animation, RU / EN.',
+      'meta.sites.title': 'Websites — SCAFUS.',
+      'meta.sites.desc': 'SCAFUS multi-page websites: work and pricing. Menus, catalogues, blogs, ordering — with character and motion.',
+      'lp.eyebrow': 'Work',
+      'lp.title': 'Landing pages',
+      'lp.sub': 'One page that sells: a bold first screen, lively motion and a clear path to the enquiry. Below are our landing pages and what one like them costs.',
+      'sp.eyebrow': 'Work',
+      'sp.title': 'Websites',
+      'sp.sub': 'When one screen isn’t enough: menus, catalogues, blogs, locations and ordering — across several pages, in one character. Below are our projects and packages.',
+      'prices.tabs': 'Site type',
+      'prices.tab.landing': 'Landing pages',
+      'prices.tab.multi': 'Websites',
 
       'meta.404.title': 'Page not found — SCAFUS.',
       'meta.404.desc': 'This page does not exist on the SCAFUS website.',
       'nf.title': 'Page not found',
       'nf.text': 'The link may be outdated or there’s a typo in the address. Scafus has no idea where it was going either.',
       'nf.home': 'Home',
-      'nf.works': 'Work',
+      'nf.landings': 'Landing pages',
+      'nf.sites': 'Websites',
 
       'meta.privacy.title': 'Privacy policy — SCAFUS.',
       'meta.privacy.desc': 'How SCAFUS handles the data you share with us.',

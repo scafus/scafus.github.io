@@ -10,7 +10,7 @@
   /* Какая это страница (data-page на <body>): home, works, privacy, 404.
      Каждая часть сайта запускается, только если её блок есть на странице. */
   var page = document.body.getAttribute('data-page') || 'home';
-  /* Путь до корня сайта для картинок: '' на главной, '../' в works/ */
+  /* Путь до корня сайта для картинок: '' на главной, '../' в landings/ и sites/ */
   var BASE = document.body.getAttribute('data-base') || '';
   var introSeen = root.classList.contains('intro-seen');
   var failsafeFired = root.classList.contains('intro-done') && !introSeen;
@@ -84,9 +84,9 @@
     if (!stack) return;
     buildStack(stack, C.featured && C.featured.length ? casesById(C.featured) : C.cases);
   }
-  function buildStack(stack, list) {
+  function buildStack(stack, list, grid) {
     list.forEach(function (c, i) {
-      var li = el('li', 'case case--' + c.id);
+      var li = el('li', 'case case--' + c.id + (grid ? ' case--grid reveal' : ''));
       li.style.setProperty('--i', i);
       li.innerHTML =
         '<div class="case__scale">' +
@@ -135,108 +135,18 @@
       }
 
       stack.appendChild(li);
-      caseRefs.push({ li: li, data: c, img: img, frame: frame, idx: i, stack: stack });
+      caseRefs.push({ li: li, data: c, img: img, frame: frame, idx: i, stack: stack, grid: !!grid });
     });
   }
   /* ------------------------------------------------------------------
-     Страница «Работы»: вкладки по type из content.js.
-     Вкладка без работ не показывается. Выбор запоминается в адресе:
-     works/#landings, works/#multi, works/#logos
+     Страницы «Лендинги» и «Многостраничные сайты»: обычная сетка карточек
+     (без стопки). Какие работы — по data-cases="landing|multi" и type в content.js
      ------------------------------------------------------------------ */
-  var WORK_TYPES = [
-    { type: 'landing', hash: 'landings' },
-    { type: 'multi', hash: 'multi' },
-    { type: 'logo', hash: 'logos' }
-  ];
-  var tabRefs = [];
-  function buildWorksTabs() {
-    var bar = $('#worksTabs'), panels = $('#worksPanels');
-    if (!bar || !panels) return;
-    WORK_TYPES.forEach(function (w) {
-      var list = C.cases.filter(function (c) { return (c.type || 'landing') === w.type; });
-      if (!list.length) return;
-      var tab = el('button', 'wtabs__tab');
-      tab.type = 'button';
-      tab.id = 'tab-' + w.hash;
-      tab.setAttribute('role', 'tab');
-      tab.setAttribute('aria-controls', 'panel-' + w.hash);
-      tab.setAttribute('aria-selected', 'false');
-      tab.tabIndex = -1;
-      var lbl = el('span', 'wtabs__label');
-      lbl.setAttribute('data-i18n', 'wp.tab.' + w.type);
-      tab.appendChild(lbl);
-      tab.appendChild(el('span', 'wtabs__count', '(' + list.length + ')'));
-      bar.appendChild(tab);
-
-      var panel = el('div', 'wtabs__panel');
-      panel.id = 'panel-' + w.hash;
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', tab.id);
-      panel.hidden = true;
-      var stack = el('ol', 'stack');
-      panel.appendChild(stack);
-      panels.appendChild(panel);
-      buildStack(stack, list);
-      tabRefs.push({ tab: tab, panel: panel, hash: w.hash });
+  function buildCaseGrid() {
+    $$('[data-cases]').forEach(function (grid) {
+      var type = grid.getAttribute('data-cases');
+      buildStack(grid, C.cases.filter(function (c) { return (c.type || 'landing') === type; }), true);
     });
-  }
-  function initWorksTabs() {
-    if (!tabRefs.length) return;
-    var current = null, swapT = 0;
-    function byHash(h) {
-      h = (h || '').replace(/^#/, '');
-      return tabRefs.filter(function (r) { return r.hash === h; })[0] || null;
-    }
-    function select(r, opts) {
-      opts = opts || {};
-      if (!r || r === current) return;
-      var prev = current;
-      current = r;
-      tabRefs.forEach(function (x) {
-        var on = x === r;
-        x.tab.setAttribute('aria-selected', String(on));
-        x.tab.tabIndex = on ? 0 : -1;
-        x.tab.classList.toggle('is-active', on);
-      });
-      if (opts.focus) r.tab.focus();
-      if (opts.hash && history.replaceState) history.replaceState(null, '', '#' + r.hash);
-
-      clearTimeout(swapT);
-      function showNew() {
-        tabRefs.forEach(function (x) { if (x !== r) { x.panel.hidden = true; x.panel.classList.remove('is-out', 'is-pre'); } });
-        r.panel.hidden = false;
-        if (prev && motion) {
-          r.panel.classList.add('is-pre');
-          void r.panel.offsetWidth; // зафиксировать стартовое состояние
-          r.panel.classList.remove('is-pre');
-        }
-        if (hasGSAP) ScrollTrigger.refresh();
-      }
-      if (prev && motion && !prev.panel.hidden) {
-        prev.panel.classList.add('is-out');
-        swapT = setTimeout(showNew, 220);
-      } else {
-        showNew();
-      }
-    }
-    tabRefs.forEach(function (r, i) {
-      r.tab.addEventListener('click', function () { select(r, { hash: true }); });
-      r.tab.addEventListener('keydown', function (e) {
-        var n = tabRefs.length, j = null;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
-        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
-        else if (e.key === 'Home') j = 0;
-        else if (e.key === 'End') j = n - 1;
-        if (j === null) return;
-        e.preventDefault();
-        select(tabRefs[j], { hash: true, focus: true });
-      });
-    });
-    window.addEventListener('hashchange', function () {
-      var r = byHash(location.hash);
-      if (r) select(r);
-    });
-    select(byHash(location.hash) || tabRefs[0]);
   }
 
   /* ------------------------------------------------------------------
@@ -334,10 +244,16 @@
      Цены
      ------------------------------------------------------------------ */
   var planRefs = [];
+  /* <ul class="plans" data-plans="landing"> — пакеты лендингов (C.plans),
+     data-plans="multi" — многостраничных сайтов (C.plansMulti) */
   function buildPlans() {
-    var list = $('#plans');
-    if (!list) return;
-    C.plans.forEach(function (p) {
+    $$('[data-plans]').forEach(function (list) {
+      var src = list.getAttribute('data-plans') === 'multi' ? C.plansMulti : C.plans;
+      (src || []).forEach(function (p) { buildPlan(list, p); });
+    });
+  }
+  function buildPlan(list, p) {
+    (function () {
       var li = el('li', 'plan reveal' + (p.popular ? ' plan--pop' : ''));
       li.innerHTML =
         (p.popular ? '<span class="plan__badge"></span>' : '') +
@@ -346,8 +262,8 @@
         '<p class="plan__price"><span class="plan__was"><s class="plan__old"></s><span class="plan__save"></span></span><span class="plan__main"></span></p>' +
         '<ul class="plan__list"></ul>' +
         '<p class="plan__term"><span class="plan__term-l"></span><b class="plan__term-v"></b></p>' +
-        '<a class="btn" href="#contacts"></a>';
-      var big = p.id === 'premium';
+        '<a class="btn" href="' + (page === 'home' ? '' : BASE) + '#contacts"></a>';
+      var big = /premium/.test(p.id);
       li.appendChild(scafusEl(p.pose, 'scafus--price' + (big ? ' scafus--price-lg' : '')));
       list.appendChild(li);
 
@@ -365,6 +281,57 @@
         });
       }
       planRefs.push({ li: li, data: p });
+    })();
+  }
+
+  /* Главная: переключатель «Лендинги / Многостраничные сайты» над тарифами.
+     Доступные вкладки (стрелки, Home/End), плавная смена. */
+  function initPriceTabs() {
+    var bar = $('#priceTabs');
+    if (!bar) return;
+    var tabs = $$('[role="tab"]', bar);
+    var cur = tabs.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    var swapT = 0;
+    function panelOf(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
+    function select(tab, focus) {
+      if (focus) tab.focus();
+      if (tab === cur) return;
+      var prev = cur; cur = tab;
+      tabs.forEach(function (x) {
+        var on = x === tab;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+      });
+      var from = panelOf(prev), to = panelOf(tab);
+      clearTimeout(swapT);
+      function show() {
+        tabs.forEach(function (x) { if (x !== tab) { var p = panelOf(x); p.hidden = true; p.classList.toggle('is-out', false); } });
+        to.hidden = false;
+        if (motion) {
+          to.classList.add('is-pre');
+          void to.offsetWidth; // зафиксировать стартовое состояние
+          to.classList.toggle('is-pre', false);
+        }
+        /* карточки в скрытой панели ещё не «появились» — показываем сразу */
+        $$('.reveal', to).forEach(function (n) { n.classList.add('is-in'); });
+        if (hasGSAP) ScrollTrigger.refresh();
+      }
+      if (motion && !from.hidden) { from.classList.add('is-out'); swapT = setTimeout(show, 200); }
+      else show();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.tabIndex = tab === cur ? 0 : -1;
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var n = tabs.length, j = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = n - 1;
+        if (j === null) return;
+        e.preventDefault();
+        select(tabs[j], true);
+      });
     });
   }
   function fillPlans() {
@@ -894,7 +861,7 @@
       var hdrH = $('#hdr') ? $('#hdr').offsetHeight : 0;
       caseRefs.forEach(function (r, i) {
         var next = caseRefs[i + 1];
-        if (!next || next.stack !== r.stack) return;
+        if (r.grid || !next || next.stack !== r.stack) return;
         var stickTop = isMobile ? hdrH + 12 + (r.idx + 1) * 10 : hdrH + 28 + (r.idx + 1) * 18;
         var tl = gsap.timeline({
           scrollTrigger: { trigger: next.li, start: 'top bottom', end: 'top ' + stickTop + 'px', scrub: true }
@@ -907,6 +874,7 @@
     if (!desktop || !canHover) return;
 
     caseRefs.forEach(function (r) {
+      if (r.grid) return; // в сетке — только лёгкий подъём из CSS
       var card = $('.case__card', r.li);
       var raf = 0, mx = 0, my = 0;
       function apply() {
@@ -1386,8 +1354,8 @@
 
   /* ------------------------------------------------------------------
      Открыто двойным кликом (file://): браузер не открывает index.html
-     в папке сам, поэтому дописываем его к ссылкам вида «works/», «../#prices».
-     На GitHub Pages ссылки остаются красивыми: /works/, /#prices.
+     в папке сам, поэтому дописываем его к ссылкам вида «landings/», «../#contacts».
+     На GitHub Pages ссылки остаются красивыми: /landings/, /#contacts.
      ------------------------------------------------------------------ */
   function fixFileLinks() {
     if (location.protocol !== 'file:') return;
@@ -1413,7 +1381,7 @@
   fixFileLinks();
   countProjects();
   buildCases();
-  buildWorksTabs();
+  buildCaseGrid();
   buildPlans();
   buildFaq();
   applyLang();
@@ -1426,7 +1394,7 @@
   initDemoLang();
   initHero();
   initCases();
-  initWorksTabs();
+  initPriceTabs();
   initSteps();
   initMeetScene();
   initNewYearSnow();
