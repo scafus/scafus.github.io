@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SCAFUS. — студия лендингов с характером</title>
+  <title>SCAFUS. — студия сайтов с характером</title>
   <meta name="description" content="Сайты, которые продают с первого экрана. Уникальный дизайн, живые анимации, RU / EN.">
   <meta name="theme-color" content="#121316">
   <link rel="canonical" href="https://scafus.github.io/">
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://scafus.github.io/">
   <meta property="og:site_name" content="SCAFUS">
-  <meta property="og:title" content="SCAFUS. — студия лендингов с характером">
+  <meta property="og:title" content="SCAFUS. — студия сайтов с характером">
   <meta property="og:description" content="Сайты, которые продают с первого экрана. Уникальный дизайн, живые анимации, RU / EN.">
   <meta property="og:image" content="https://scafus.github.io/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -29,7 +29,7 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SCAFUS. — студия лендингов с характером">
+  <meta name="twitter:title" content="SCAFUS. — студия сайтов с характером">
   <meta name="twitter:description" content="Сайты, которые продают с первого экрана. Уникальный дизайн, живые анимации, RU / EN.">
   <meta name="twitter:image" content="https://scafus.github.io/og-image.jpg">
 
@@ -66,7 +66,7 @@
   <!-- ============ 1. Шапка ============ -->
   <header class="hdr" id="hdr">
     <div class="container hdr__in">
-      <a class="logo" href="#top" data-top aria-label="SCAFUS. — наверх">SCAFUS<span class="logo__dot">.</span></a>
+      <a class="logo" href="#top" data-top aria-label="SCAFUS. — наверх"><img class="logo__scafus" src="assets/scafus/scafus-hi.png" width="222" height="262" alt="" draggable="false">SCAFUS<span class="logo__dot">.</span></a>
 
       <nav class="nav" id="nav" aria-label="Основная навигация">
         <ul class="nav__list">
@@ -203,16 +203,19 @@
           <p class="lead works__sub reveal" data-i18n="works.sub"></p>
         </div>
 
-        <!-- Карточки генерируются из content.js -->
-        <ol class="stack" id="stack"></ol>
-
-        <!-- Под стопкой, после последней карточки: кнопки на страницы «Лендинги» и «Многостраничные сайты» -->
-        <div class="works__tail">
-          <div class="works__links">
-            <a class="btn btn--dark" href="landings/" data-i18n="works.allLandings"></a>
-            <a class="btn btn--ghost" href="sites/" data-i18n="works.allSites"></a>
+        <!-- Две колонки (на телефоне — одна под другой). Карточки генерируются
+             из content.js: какие работы показать — featured.landing и featured.multi -->
+        <div class="wcols">
+          <div class="wcol">
+            <h3 class="wcol__title reveal" data-i18n="works.colLandings"></h3>
+            <ul class="cgrid" data-featured="landing"></ul>
+            <a class="btn btn--dark wcol__all" href="landings/" data-i18n="works.allLandings"></a>
           </div>
-          <div class="scafus scafus--works-lie" data-pose="laptop-lying"></div>
+          <div class="wcol">
+            <h3 class="wcol__title reveal" data-i18n="works.colSites"></h3>
+            <ul class="cgrid" data-featured="multi"></ul>
+            <a class="btn btn--dark wcol__all" href="sites/" data-i18n="works.allSites"></a>
+          </div>
         </div>
       </div>
     </section>

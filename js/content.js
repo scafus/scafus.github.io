@@ -75,8 +75,10 @@ window.SCAF_CONTENT = {
     }
   ],
 
-  /* ---------- Какие кейсы показывать на главной (по id, в этом порядке) ---------- */
-  featured: ['orbi', 'se1', 'tish'],
+  /* ---------- Какие кейсы показывать на главной (по id, в этом порядке):
+     landing — левая колонка (до 3 работ), multi — правая.
+     Пока в multi одна работа, под ней стоит карточка «Следующий проект — ваш». ---------- */
+  featured: { landing: ['orbi', 'se1', 'form'], multi: ['tish'] },
 
   /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах.
      rubOld/usdOld — обычная цена (зачёркнутая), rub/usd — стартовая цена со скидкой.
@@ -115,7 +117,7 @@ window.SCAF_CONTENT = {
      Устроены так же, как plans выше. ---------- */
   plansMulti: [
     {
-      id: 'm-card', pose: 'phone', rub: '35 000 ₽', usd: '$430', rubOld: '45 000 ₽', usdOld: '$555', rubSave: '−10 000 ₽', usdSave: '−$125', popular: false,
+      id: 'm-card', pose: 'phone', rub: '35 000 ₽', usd: '$430', rubOld: '40 000 ₽', usdOld: '$490', rubSave: '−5 000 ₽', usdSave: '−$60', popular: false,
       ru: { name: 'Визитка', note: 'Компактный сайт о вас и ваших услугах',
             features: ['До 5 страниц', 'Адаптив под телефон', 'Анимации появления', 'Форма заявки', '1 круг правок'],
             term: '~10 дней' },
@@ -124,7 +126,7 @@ window.SCAF_CONTENT = {
             term: '~10 days' }
     },
     {
-      id: 'm-business', pose: 'hat-laptop', rub: '65 000 ₽', usd: '$800', rubOld: '75 000 ₽', usdOld: '$925', rubSave: '−10 000 ₽', usdSave: '−$125', popular: true,
+      id: 'm-business', pose: 'hat-laptop', rub: '65 000 ₽', usd: '$800', rubOld: '70 000 ₽', usdOld: '$860', rubSave: '−5 000 ₽', usdSave: '−$60', popular: true,
       ru: { name: 'Бизнес', note: 'Полноценный сайт для растущего бизнеса',
             features: ['До 10 страниц', 'Уникальный дизайн', 'Анимации при скролле', 'RU / EN', 'Базовое SEO', '2 круга правок'],
             term: '~20 дней' },
@@ -133,7 +135,7 @@ window.SCAF_CONTENT = {
             term: '~20 days' }
     },
     {
-      id: 'm-premium', pose: 'cube-glasses', rub: '100 000 ₽', usd: '$1,235', rubOld: '110 000 ₽', usdOld: '$1,360', rubSave: '−10 000 ₽', usdSave: '−$125', popular: false,
+      id: 'm-premium', pose: 'cube-glasses', rub: '100 000 ₽', usd: '$1,235', rubOld: '105 000 ₽', usdOld: '$1,295', rubSave: '−5 000 ₽', usdSave: '−$60', popular: false,
       ru: { name: 'Премиум', note: 'Большой сайт с вау-эффектом',
             features: ['До 15 страниц', 'Wow-интро или 3D', 'Каталог или блог', 'Скорость и SEO', '3 круга правок', 'Помощь с запуском'],
             term: '~30 дней' },
@@ -168,8 +170,8 @@ window.SCAF_CONTENT = {
   /* ---------- Все остальные тексты ---------- */
   i18n: {
     ru: {
-      'meta.title': 'SCAFUS. — студия лендингов с характером',
-      'meta.desc': 'SCAFUS — двое ребят, которые делают лендинги с характером: уникальный дизайн, живые анимации, RU / EN.',
+      'meta.title': 'SCAFUS. — студия сайтов с характером',
+      'meta.desc': 'SCAFUS — двое ребят, которые делают сайты с характером: уникальный дизайн, живые анимации, RU / EN.',
       'skip': 'Перейти к содержимому',
       'nav.home': 'Главная',
       'nav.works': 'Работы',
@@ -196,7 +198,7 @@ window.SCAF_CONTENT = {
       'about.stat3': 'уникальный дизайн, без шаблонов',
 
       'why.eyebrow': 'Почему с нами',
-      'why.title': 'Лендинг, который запоминают',
+      'why.title': 'Сайт, который запоминают',
       'why.1.t': 'Свой характер',
       'why.1.d': 'Никаких шаблонов: под каждый проект придумываем свой визуальный язык, шрифты и настроение.',
       'why.2.t': 'Живые анимации',
@@ -209,9 +211,12 @@ window.SCAF_CONTENT = {
 
       'works.eyebrow': 'Работы',
       'works.title': 'Каждый сайт — свой характер',
-      'works.sub': 'Каждый проект звучит по-своему. Вот три из них, остальные — в разделах «Лендинги» и «Многостраничные сайты».',
+      'works.sub': 'Каждый проект звучит по-своему. Здесь — часть работ, все остальные — в разделах «Лендинги» и «Многостраничные сайты».',
       'works.allLandings': 'Все лендинги →',
-      'works.allSites': 'Многостраничные сайты →',
+      'works.allSites': 'Все многостраничные →',
+      'works.colLandings': 'Лендинги',
+      'works.colSites': 'Многостраничные сайты',
+      'works.next': 'Следующий проект — ваш',
       'works.note': 'Это концепт-проекты: вымышленные бренды, на которых мы показываем, что умеем. Ваш сайт будет следующим настоящим.',
       'works.concept': 'Концепт',
       'works.case': 'Кейс',
@@ -316,8 +321,8 @@ window.SCAF_CONTENT = {
     },
 
     en: {
-      'meta.title': 'SCAFUS. — landing page studio with character',
-      'meta.desc': 'SCAFUS is a duo building landing pages with character: unique design, lively animation, RU / EN.',
+      'meta.title': 'SCAFUS. — website studio with character',
+      'meta.desc': 'SCAFUS is a duo building websites with character: unique design, lively animation, RU / EN.',
       'skip': 'Skip to content',
       'nav.home': 'Home',
       'nav.works': 'Work',
@@ -344,7 +349,7 @@ window.SCAF_CONTENT = {
       'about.stat3': 'unique design, no templates',
 
       'why.eyebrow': 'Why us',
-      'why.title': 'A landing page people remember',
+      'why.title': 'A website people remember',
       'why.1.t': 'Its own character',
       'why.1.d': 'No templates: every project gets its own visual language, typefaces and mood.',
       'why.2.t': 'Lively motion',
@@ -357,9 +362,12 @@ window.SCAF_CONTENT = {
 
       'works.eyebrow': 'Work',
       'works.title': 'Every site, its own character',
-      'works.sub': 'Every project has its own voice. Here are three of them — the rest are under Landing pages and Websites.',
+      'works.sub': 'Every project has its own voice. Here are a few of them — the rest are under Landing pages and Websites.',
       'works.allLandings': 'All landing pages →',
-      'works.allSites': 'Websites →',
+      'works.allSites': 'All websites →',
+      'works.colLandings': 'Landing pages',
+      'works.colSites': 'Websites',
+      'works.next': 'The next project is yours',
       'works.note': 'These are concept projects: fictional brands we built to show what we can do. Yours could be the first real one.',
       'works.concept': 'Concept',
       'works.case': 'Case',
@@ -395,7 +403,7 @@ window.SCAF_CONTENT = {
       'process.eyebrow': 'Process',
       'process.title': 'Four steps from idea to launch',
       'process.1.t': 'Brief',
-      'process.1.d': 'We call or chat to learn the goal, the audience and what the page needs to sell.',
+      'process.1.d': 'We call or chat to learn the goal, the audience and what the site needs to sell.',
       'process.2.t': 'Concept',
       'process.2.d': 'We show the site’s character: first screen, type, colours and how things will move.',
       'process.3.t': 'Build',

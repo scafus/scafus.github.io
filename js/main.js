@@ -78,23 +78,42 @@
   function casesById(ids) {
     return ids.map(function (id) { return C.cases.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean);
   }
-  /* Главная: 3 избранных кейса (C.featured) в #stack */
-  function buildCases() {
-    var stack = $('#stack');
-    if (!stack) return;
-    buildStack(stack, C.featured && C.featured.length ? casesById(C.featured) : C.cases);
+  /* Главная: две колонки — C.featured.landing и C.featured.multi */
+  function buildFeatured() {
+    $$('[data-featured]').forEach(function (grid) {
+      var type = grid.getAttribute('data-featured');
+      var list = casesById((C.featured && C.featured[type]) || []);
+      buildCards(grid, list);
+      if (type === 'multi' && list.length < 2) grid.appendChild(inviteCard());
+    });
   }
-  function buildStack(stack, list, grid) {
+  /* Карточка-приглашение: место следующей многостраничной работы */
+  function inviteCard() {
+    var li = el('li', 'case case--next reveal');
+    li.innerHTML =
+      '<div class="case__scale"><article class="case__card">' +
+        '<div class="case__body">' +
+          '<h4 class="case__title" data-i18n="works.next"></h4>' +
+          '<a class="case__btn" href="#contacts" data-i18n="nav.cta"></a>' +
+        '</div>' +
+        '<div class="case__shot">' +
+          '<div class="case__bar" aria-hidden="true"><i></i><i></i><i></i></div>' +
+          '<div class="case__frame"></div>' +
+        '</div>' +
+      '</article></div>';
+    $('.case__frame', li).appendChild(scafusEl('hug-knees', 'scafus--next'));
+    return li;
+  }
+  function buildCards(grid, list) {
+    var H = grid.hasAttribute('data-featured') ? 'h4' : 'h3'; // на главной над карточками есть заголовок колонки
     list.forEach(function (c, i) {
-      var li = el('li', 'case case--' + c.id + (grid ? ' case--grid reveal' : ''));
-      li.style.setProperty('--i', i);
+      var li = el('li', 'case case--' + c.id + ' reveal');
       li.innerHTML =
         '<div class="case__scale">' +
           '<article class="case__card">' +
-            '<div class="case__dim" aria-hidden="true"></div>' +
             '<div class="case__body">' +
               '<div class="case__top"><span class="case__badge" data-i18n="works.concept"></span><p class="case__cat"></p></div>' +
-              '<h3 class="case__title"></h3>' +
+              '<' + H + ' class="case__title"></' + H + '>' +
               '<p class="case__desc"></p>' +
               '<ul class="case__tags"></ul>' +
               '<div class="case__action"></div>' +
@@ -134,18 +153,17 @@
         });
       }
 
-      stack.appendChild(li);
-      caseRefs.push({ li: li, data: c, img: img, frame: frame, idx: i, stack: stack, grid: !!grid });
+      grid.appendChild(li);
+      caseRefs.push({ li: li, data: c, img: img, idx: i });
     });
   }
   /* ------------------------------------------------------------------
-     Страницы «Лендинги» и «Многостраничные сайты»: обычная сетка карточек
-     (без стопки). Какие работы — по data-cases="landing|multi" и type в content.js
+     Страницы «Лендинги» и «Многостраничные сайты»: сетка карточек. Какие работы — по data-cases="landing|multi" и type в content.js
      ------------------------------------------------------------------ */
   function buildCaseGrid() {
     $$('[data-cases]').forEach(function (grid) {
       var type = grid.getAttribute('data-cases');
-      buildStack(grid, C.cases.filter(function (c) { return (c.type || 'landing') === type; }), true);
+      buildCards(grid, C.cases.filter(function (c) { return (c.type || 'landing') === type; }));
     });
   }
 
@@ -606,6 +624,15 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    /* Маленький Скафус у логотипа: машет при наведении и фокусе с клавиатуры */
+    var logoA = $('.logo', hdr), mini = $('.logo__scafus', hdr);
+    if (motion && mini) {
+      var wave = function () { mini.classList.add('is-hi'); };
+      if (canHover) logoA.addEventListener('mouseenter', wave);
+      logoA.addEventListener('focus', function () { if (logoA.matches(':focus-visible')) wave(); });
+      mini.addEventListener('animationend', function () { mini.classList.remove('is-hi'); });
+    }
+
     function closeMenu() {
       hdr.classList.remove('is-open');
       burger.setAttribute('aria-expanded', 'false');
@@ -733,7 +760,7 @@
 
   function runIntro() {
     var hero = $('.hero');
-    var hdr = $('#hdr');
+    var logo = $('.hero__logo');
     var fills = $$('.hero__logo .hl__fill');
     var ins = $$('.hero__logo .hl__in');
     var ghosts = $$('.hero__logo .hl__ghost');
@@ -757,9 +784,10 @@
     gsap.set(ghosts, { opacity: 0 });
     gsap.set(dot, { opacity: 0 });
     gsap.set(masks, { y: 0, yPercent: 110 });
-    gsap.set([hdr, cue], { opacity: 0 });
+    gsap.set(cue, { opacity: 0 });
     var off = sHero ? (window.innerWidth - sHero.getBoundingClientRect().left + 30) : 0;
     if (sHero) gsap.set(sHero, { x: off, rotation: 28, opacity: 1, transformOrigin: '50% 100%' });
+    logo.classList.add('is-building'); // слои «контур + заливка с маской» нужны только на время интро
     root.classList.add('intro-done');
 
     try { sessionStorage.setItem('scaf-intro-seen', '1'); } catch (e) { /* ignore */ }
@@ -794,9 +822,13 @@
       .to(dot, { y: 0, duration: 0.6, ease: 'bounce.out' }, end - 0.1)
       .to(ghosts, { opacity: 0, duration: 0.3 }, end + 0.1)
       .to(lines, { opacity: 0, y: -10, duration: 0.4, ease: 'power2.in', stagger: { each: 0.004, from: 'random' } }, end + 0.15)
+      /* буквы собраны: убираем маску, сдвиги и контур — остаётся один чистый текст */
+      .call(function () {
+        logo.classList.remove('is-building');
+        gsap.set(fills.concat(ins, ghosts), { clearProps: 'all' });
+      }, null, end + 0.45)
       .set('#scaf', { display: 'none' })
       .to(masks, { yPercent: 0, duration: 0.7, ease: 'power4.out', stagger: 0.1 }, end + 0.2)
-      .to(hdr, { opacity: 1, duration: 0.5, clearProps: 'opacity' }, end + 0.3)
       .to(cue, { opacity: 1, duration: 0.5 }, end + 0.5);
 
     if (sHero) {
@@ -846,62 +878,6 @@
     } else {
       go();
     }
-  }
-
-  /* ------------------------------------------------------------------
-     Работы: стопка, наклон, прокрутка скриншота
-     ------------------------------------------------------------------ */
-  function initCases() {
-    var desktop = !isMobile && motion;
-
-    /* стопка: предыдущая карточка уменьшается и темнеет.
-       Десктоп — как было; телефон — облегчённо (sticky из CSS, отступы 12px + 10px на карточку) */
-    if (!caseRefs.length) return;
-    if (motion && hasGSAP) {
-      var hdrH = $('#hdr') ? $('#hdr').offsetHeight : 0;
-      caseRefs.forEach(function (r, i) {
-        var next = caseRefs[i + 1];
-        if (r.grid || !next || next.stack !== r.stack) return;
-        var stickTop = isMobile ? hdrH + 12 + (r.idx + 1) * 10 : hdrH + 28 + (r.idx + 1) * 18;
-        var tl = gsap.timeline({
-          scrollTrigger: { trigger: next.li, start: 'top bottom', end: 'top ' + stickTop + 'px', scrub: true }
-        });
-        tl.to($('.case__scale', r.li), { scale: 0.94, ease: 'none' }, 0)
-          .to($('.case__dim', r.li), { opacity: 0.38, ease: 'none' }, 0);
-      });
-    }
-
-    if (!desktop || !canHover) return;
-
-    caseRefs.forEach(function (r) {
-      if (r.grid) return; // в сетке — только лёгкий подъём из CSS
-      var card = $('.case__card', r.li);
-      var raf = 0, mx = 0, my = 0;
-      function apply() {
-        raf = 0;
-        var rect = card.getBoundingClientRect();
-        var px = (mx - rect.left) / rect.width - 0.5;
-        var py = (my - rect.top) / rect.height - 0.5;
-        card.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', (-py * 5).toFixed(2) + 'deg');
-        /* скриншот: лёгкое смещение за курсором (в пределах запаса от scale 1.05) */
-        var fw = r.frame.clientWidth, fh = r.frame.clientHeight;
-        card.style.setProperty('--sx', (-px * fw * 0.045).toFixed(1) + 'px');
-        card.style.setProperty('--sy', (-py * fh * 0.045).toFixed(1) + 'px');
-      }
-      card.addEventListener('mouseenter', function () { card.classList.add('is-tilting'); });
-      card.addEventListener('mousemove', function (e) {
-        mx = e.clientX; my = e.clientY;
-        if (!raf) raf = requestAnimationFrame(apply);
-      });
-      card.addEventListener('mouseleave', function () {
-        card.classList.remove('is-tilting');
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-        card.style.setProperty('--sx', '0px');
-        card.style.setProperty('--sy', '0px');
-      });
-    });
   }
 
   /* ------------------------------------------------------------------
@@ -1380,7 +1356,7 @@
      ------------------------------------------------------------------ */
   fixFileLinks();
   countProjects();
-  buildCases();
+  buildFeatured();
   buildCaseGrid();
   buildPlans();
   buildFaq();
@@ -1393,7 +1369,6 @@
   initHeader();
   initDemoLang();
   initHero();
-  initCases();
   initPriceTabs();
   initSteps();
   initMeetScene();
