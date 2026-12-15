@@ -176,7 +176,7 @@ window.SCAF_CONTENT = {
       'nav.home': 'Главная',
       'nav.works': 'Работы',
       'nav.landings': 'Лендинги',
-      'nav.sites': 'Многостраничные сайты',
+      'nav.sites': 'Сайты',
       'nav.prices': 'Цены',
       'nav.process': 'Как работаем',
       'nav.faq': 'FAQ',

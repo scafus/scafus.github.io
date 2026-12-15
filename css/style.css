@@ -158,7 +158,7 @@ section { position: relative; }
 }
 .hdr::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: rgba(18, 19, 22, .72);
+  background: rgba(18, 19, 22, .94); /* плотный: одинаковый над тёмными и светлыми блоками */
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
   border-bottom: 1px solid rgba(241, 238, 232, .07);
   opacity: 0; transition: opacity .4s;
@@ -1012,8 +1012,8 @@ section { position: relative; }
   .why__item.has-mascot h3, .why__item.has-mascot p { max-width: calc(100% - 120px); }
 }
 
-/* Меню в бургере: ниже 1200px пять пунктов уже не помещаются по центру */
-@media (max-width: 1200px) {
+/* Меню в бургере — только ниже 1024px (.98 — для дробных ширин при масштабе Windows) */
+@media (max-width: 1023.98px) {
   .burger { display: block; }
   .nav {
     position: fixed; left: 0; right: 0; top: var(--hdr); margin: 0;
@@ -1030,12 +1030,15 @@ section { position: relative; }
   .nav__list a[aria-current="page"] { color: var(--lav); }
 }
 /* средние экраны: чуть плотнее пункты, чтобы меню осталось строго по центру */
-@media (max-width: 1366px) and (min-width: 1201px) {
-  .nav__list { gap: 22px; }
+@media (max-width: 1280px) and (min-width: 1024px) {
+  .hdr__in { gap: 20px; }
+  .nav__list { gap: 20px; }
 }
-@media (max-width: 1279px) and (min-width: 1201px) {
-  .hdr__in { gap: 18px; }
-  .nav__list { gap: 16px; }
+@media (max-width: 1099.98px) and (min-width: 1024px) {
+  .hdr__in { gap: 14px; }
+  .nav__list { gap: 14px; }
+  .hdr__right { gap: 12px; }
+  .hdr__cta { padding-left: 15px; padding-right: 15px; }
 }
 
 @media (max-width: 960px) {
