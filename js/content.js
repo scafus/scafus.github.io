@@ -308,7 +308,7 @@ window.SCAF_CONTENT = {
       'faq.6.q': 'А если не понравится?',
       'faq.6.a': 'Перед разработкой показываем концепт первого экрана и согласуем стиль. Не попали — переделываем до старта, поэтому сюрпризов в конце не бывает.',
       'faq.7.q': 'Сколько это займёт?',
-      'faq.7.a': 'От 5 до 20 дней в зависимости от пакета. Точный срок назовём после брифа.',
+      'faq.7.a': 'От 5 до 30 дней в зависимости от пакета. Точный срок назовём после брифа.',
 
       'cta.title': 'Напишите нам — обсудим проект бесплатно',
       'cta.sub': 'Расскажите, что за проект, а мы предложим характер, сроки и цену. Отвечаем в течение дня.',
@@ -456,7 +456,7 @@ window.SCAF_CONTENT = {
       'faq.6.q': 'What if I don’t like it?',
       'faq.6.a': 'Before we build anything, we show you a concept of the first screen and agree on the style. If it misses the mark, we redo it before development starts, so there are no surprises at the end.',
       'faq.7.q': 'How long does it take?',
-      'faq.7.a': '5 to 20 days, depending on the package. We’ll give you an exact timeline after the brief.',
+      'faq.7.a': '5 to 30 days, depending on the package. We’ll give you an exact timeline after the brief.',
 
       'cta.title': 'Write to us — let’s discuss your project for free',
       'cta.sub': 'Tell us about the project and we’ll suggest a character, timeline and price. We reply within a day.',
