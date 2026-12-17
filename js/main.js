@@ -87,14 +87,17 @@
       if (type === 'multi' && list.length < 2) grid.appendChild(inviteCard());
     });
   }
-  /* Карточка-приглашение: место следующей многостраничной работы */
-  function inviteCard() {
-    var li = el('li', 'case case--next reveal');
+  /* Карточка-приглашение: место следующей многостраничной работы.
+     stack — вариант для стопки на странице sites/: крупная, с коротким текстом */
+  function inviteCard(stack) {
+    var li = el('li', 'case case--next' + (stack ? '' : ' reveal'));
     li.innerHTML =
       '<div class="case__scale"><article class="case__card">' +
         '<div class="case__body">' +
-          '<h4 class="case__title" data-i18n="works.next"></h4>' +
-          '<a class="case__btn" href="#contacts" data-i18n="nav.cta"></a>' +
+          (stack
+            ? '<h3 class="case__title" data-i18n="works.inviteTitle"></h3><p class="case__desc" data-i18n="works.inviteText"></p>'
+            : '<h4 class="case__title" data-i18n="works.next"></h4>') +
+          '<a class="case__btn" href="' + (page === 'home' ? '' : BASE) + '#contacts" data-i18n="nav.cta"></a>' +
         '</div>' +
         '<div class="case__shot">' +
           '<div class="case__bar" aria-hidden="true"><i></i><i></i><i></i></div>' +
@@ -104,10 +107,10 @@
     $('.case__frame', li).appendChild(scafusEl('hug-knees', 'scafus--next'));
     return li;
   }
-  function buildCards(grid, list) {
+  function buildCards(grid, list, stack) {
     var H = grid.hasAttribute('data-featured') ? 'h4' : 'h3'; // на главной над карточками есть заголовок колонки
     list.forEach(function (c, i) {
-      var li = el('li', 'case case--' + c.id + ' reveal');
+      var li = el('li', 'case case--' + c.id + (stack ? '' : ' reveal')); // в стопке карточки двигает скролл
       li.innerHTML =
         '<div class="case__scale">' +
           '<article class="case__card">' +
@@ -158,12 +161,21 @@
     });
   }
   /* ------------------------------------------------------------------
-     Страницы «Лендинги» и «Многостраничные сайты»: сетка карточек. Какие работы — по data-cases="landing|multi" и type в content.js
+     Страницы «Лендинги» и «Многостраничные сайты»: стопка крупных карточек.
+     Какие работы — по data-cases="landing|multi" и type в content.js
      ------------------------------------------------------------------ */
-  function buildCaseGrid() {
-    $$('[data-cases]').forEach(function (grid) {
-      var type = grid.getAttribute('data-cases');
-      buildCards(grid, C.cases.filter(function (c) { return (c.type || 'landing') === type; }));
+  function buildStacks() {
+    $$('[data-cases]').forEach(function (stack) {
+      var type = stack.getAttribute('data-cases');
+      var list = C.cases.filter(function (c) { return (c.type || 'landing') === type; });
+      buildCards(stack, list, true);
+      if (type === 'multi' && list.length < 2) stack.appendChild(inviteCard(true));
+      $$('.case', stack).forEach(function (li, i) {
+        li.style.setProperty('--i', i); // номер в стопке: отступ от шапки
+        var dim = el('div', 'case__dim');
+        dim.setAttribute('aria-hidden', 'true');
+        $('.case__card', li).appendChild(dim);
+      });
     });
   }
 
@@ -498,6 +510,7 @@
     lang = l;
     try { localStorage.setItem(STORE_KEY, l); } catch (e) { /* ignore */ }
     applyLang();
+    sizeInvite();
     if (hasGSAP) ScrollTrigger.refresh();
   }
 
@@ -878,6 +891,74 @@
     } else {
       go();
     }
+  }
+
+  /* ------------------------------------------------------------------
+     Стопка работ (landings/ и sites/): наезд, наклон, параллакс скриншота
+     ------------------------------------------------------------------ */
+  /* карточка-приглашение — того же размера, что и карточка работы перед ней
+     (на телефоне текста в ней меньше, и работа выглядывала бы снизу) */
+  function sizeInvite() {
+    $$('.stack .case--next').forEach(function (li) {
+      var prev = li.previousElementSibling;
+      if (prev) $('.case__card', li).style.minHeight = $('.case__card', prev).offsetHeight + 'px';
+    });
+  }
+  function initStacks() {
+    sizeInvite();
+    window.addEventListener('resize', sizeInvite);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeInvite);
+    $$('.stack').forEach(function (stack) {
+      var items = $$('.case', stack);
+
+      /* предыдущая карточка уменьшается и темнеет, пока следующая наезжает.
+         Телефон — облегчённо (sticky из CSS, отступы 12px + 10px на карточку) */
+      if (motion && hasGSAP) {
+        var hdrH = $('#hdr') ? $('#hdr').offsetHeight : 0;
+        items.forEach(function (li, i) {
+          var next = items[i + 1];
+          if (!next) return;
+          var stickTop = isMobile ? hdrH + 12 + (i + 1) * 10 : hdrH + 28 + (i + 1) * 18;
+          var tl = gsap.timeline({
+            scrollTrigger: { trigger: next, start: 'top bottom', end: 'top ' + stickTop + 'px', scrub: true }
+          });
+          tl.to($('.case__scale', li), { scale: 0.94, ease: 'none' }, 0)
+            .to($('.case__dim', li), { opacity: 0.38, ease: 'none' }, 0);
+        });
+      }
+
+      if (isMobile || !motion || !canHover) return;
+
+      items.forEach(function (li) {
+        var card = $('.case__card', li), frame = $('.case__frame', li);
+        var raf = 0, mx = 0, my = 0;
+        function apply() {
+          raf = 0;
+          var rect = card.getBoundingClientRect();
+          var px = (mx - rect.left) / rect.width - 0.5;
+          var py = (my - rect.top) / rect.height - 0.5;
+          card.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', (-py * 5).toFixed(2) + 'deg');
+          /* скриншот: лёгкое смещение за курсором (в пределах запаса от scale 1.05) */
+          var fw = frame.clientWidth, fh = frame.clientHeight;
+          card.style.setProperty('--sx', (-px * fw * 0.045).toFixed(1) + 'px');
+          card.style.setProperty('--sy', (-py * fh * 0.045).toFixed(1) + 'px');
+        }
+        card.addEventListener('mouseenter', function () { card.classList.add('is-tilting'); });
+        card.addEventListener('mousemove', function (e) {
+          mx = e.clientX; my = e.clientY;
+          if (!raf) raf = requestAnimationFrame(apply);
+        });
+        card.addEventListener('mouseleave', function () {
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+          card.style.setProperty('--sx', '0px');
+          card.style.setProperty('--sy', '0px');
+        });
+      });
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -1357,7 +1438,7 @@
   fixFileLinks();
   countProjects();
   buildFeatured();
-  buildCaseGrid();
+  buildStacks();
   buildPlans();
   buildFaq();
   applyLang();
@@ -1369,6 +1450,7 @@
   initHeader();
   initDemoLang();
   initHero();
+  initStacks();
   initPriceTabs();
   initSteps();
   initMeetScene();

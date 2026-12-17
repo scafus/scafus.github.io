@@ -217,6 +217,9 @@ window.SCAF_CONTENT = {
       'works.colLandings': 'Лендинги',
       'works.colSites': 'Многостраничные сайты',
       'works.next': 'Следующий проект — ваш',
+      /* карточка-приглашение в стопке на странице sites/ */
+      'works.inviteTitle': 'Следующий проект — ваш',
+      'works.inviteText': 'Расскажите о задаче — предложим характер, сроки и цену. Здесь появится ваш сайт.',
       'works.note': 'Это концепт-проекты: вымышленные бренды, на которых мы показываем, что умеем. Ваш сайт будет следующим настоящим.',
       'works.concept': 'Концепт',
       'works.case': 'Кейс',
@@ -368,6 +371,8 @@ window.SCAF_CONTENT = {
       'works.colLandings': 'Landing pages',
       'works.colSites': 'Websites',
       'works.next': 'The next project is yours',
+      'works.inviteTitle': 'Your project is next',
+      'works.inviteText': 'Tell us what you need — we’ll suggest a character, timeline and price. Your website will appear here.',
       'works.note': 'These are concept projects: fictional brands we built to show what we can do. Yours could be the first real one.',
       'works.concept': 'Concept',
       'works.case': 'Case',

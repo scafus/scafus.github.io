@@ -1151,11 +1151,9 @@ section { position: relative; }
 }
 
 /* ==========================================================================
-   Сетка карточек на страницах «Лендинги» и «Многостраничные сайты»:
-   2 колонки от 1024px, ниже — 1. Скриншот сверху.
+   Компактные карточки работ (колонки на главной). Скриншот сверху.
    ========================================================================== */
 .cgrid { display: grid; grid-template-columns: 1fr; gap: clamp(20px, 2.4vw, 32px); }
-@media (min-width: 1024px) { .cgrid { grid-template-columns: 1fr 1fr; } }
 .cgrid .case__scale { height: 100%; }
 .cgrid .case__card {
   height: 100%; grid-template-columns: 1fr; align-items: start; align-content: start; gap: 24px;
@@ -1228,3 +1226,46 @@ section { position: relative; }
 .case--next .scafus__img { filter: var(--sticker); }
 .case--next .scafus__shadow { display: none; }
 .wcol .cgrid .case--next .case__title { margin-bottom: 18px; }
+
+/* ==========================================================================
+   Стопка работ на страницах «Лендинги» и «Многостраничные сайты»:
+   крупная карточка на всю ширину, следующая наезжает на предыдущую.
+   Без .motion (reduced motion) — обычный список.
+   ========================================================================== */
+.stack { position: relative; }
+.stack .case { margin-bottom: 40px; }
+.stack .case:last-child { margin-bottom: 0; }
+.stack .case__scale { transform-origin: 50% 0; }
+.case__dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 5; }
+@media (min-width: 768px) {
+  .motion .stack .case { position: sticky; top: calc(var(--hdr) + 28px + var(--i) * 18px); margin-bottom: 14vh; }
+  .motion .stack .case:last-child { margin-bottom: 0; }
+}
+@media (max-width: 767px) {
+  /* карточки прилипают под шапкой, каждая следующая на 10px ниже */
+  .motion .stack .case { position: sticky; top: calc(var(--hdr) + 12px + var(--i) * 10px); margin-bottom: 8vh; }
+  .motion .stack .case:last-child { margin-bottom: 0; }
+  .motion .stack .case__card { gap: 16px; }
+  .motion .stack .case__top { margin-bottom: 12px; }
+  .motion .stack .case__title { margin-bottom: 12px; }
+  .motion .stack .case__desc { margin-bottom: 16px; }
+  .motion .stack .case__tags { margin-bottom: 18px; }
+}
+/* низкие экраны (375×667 и т.п.): прячем строку тегов, чтобы карточка целиком помещалась */
+@media (max-width: 767px) and (max-height: 760px) {
+  .motion .stack .case__tags { display: none; }
+  .motion .stack .case__desc { margin-bottom: 18px; }
+}
+/* карточка-приглашение в стопке: вместо скриншота за курсором двигается Скафус */
+.stack .case--next .case__title { font-size: clamp(32px, 3.8vw, 56px); line-height: 1.02; }
+.stack .case--next .scafus--next { --zoom: 1.7; transition: transform .9s var(--ease-out); }
+.stack .case--next .case__card:hover .case__frame img { transform: none; }
+@media (max-width: 960px) {
+  /* одна колонка: окно со Скафусом добирает высоту до карточки работы */
+  .stack .case--next .case__card { grid-template-rows: 1fr auto; align-items: stretch; }
+  .stack .case--next .case__shot { display: flex; flex-direction: column; }
+  .stack .case--next .case__frame { flex: 1; }
+}
+@media (hover: hover) and (min-width: 768px) {
+  .motion .stack .case--next .case__card:hover .scafus--next { transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1.05); }
+}
