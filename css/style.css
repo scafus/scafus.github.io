@@ -581,6 +581,15 @@ section { position: relative; }
 .case--tish .case__bar { background: rgba(58, 36, 24, .08); }
 .case--tish .case__bar i { background: rgba(58, 36, 24, .22); }
 
+.case--emal {
+  --c-bg: #9DEBDC; --c-fg: #1A1F23; --c-acc: #1A1F23; --c-muted: rgba(26, 31, 35, .8); --c-line: rgba(26, 31, 35, .32);
+  --c-font: 'Sofia Sans Condensed', 'Fira Sans Extra Condensed', sans-serif; --c-w: 800; --c-ls: -.015em; --c-btn-fg: #fff;
+}
+.case--emal .case__title { font-size: clamp(56px, 6.8vw, 104px); line-height: .88; }
+.case--emal .case__shot { background: rgba(26, 31, 35, .08); }
+.case--emal .case__bar { background: rgba(26, 31, 35, .1); }
+.case--emal .case__bar i { background: rgba(26, 31, 35, .3); }
+
 /* Скафус у заголовка «Работы» */
 .works__title { display: flex; align-items: flex-end; gap: clamp(12px, 2vw, 32px); }
 .scafus--works-jump { position: relative; flex: none; margin-bottom: 4px; }

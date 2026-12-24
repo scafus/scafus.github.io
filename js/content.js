@@ -72,13 +72,22 @@ window.SCAF_CONTENT = {
       en: { cat: 'Coffee shop', title: 'TISH',
             desc: 'A multi-page site for a Moscow specialty coffee shop: a menu with drink-making animation, locations on a map, a journal, reviews and three-step ordering.',
             tags: ['Coffee shop', '9 pages', 'Online order', 'RU / EN'] }
+    },
+    {
+      id: 'emal', type: 'multi', img: 'assets/cases/emal.jpg', url: 'https://scafus.github.io/emal/',
+      ru: { cat: 'Стоматология', title: 'Эмаль',
+            desc: 'Сайт вымышленной стоматологии: мятный, серый металлик и крупный шрифт. Можно посчитать план лечения и записаться к врачу в три шага.',
+            tags: ['Стоматология', '6 страниц', 'Расчёт цены', 'Запись онлайн'] },
+      en: { cat: 'Dental clinic', title: 'Emal',
+            desc: 'A site for a fictional dental clinic: mint, metallic grey and big type. Visitors can price a treatment plan and book a doctor in three steps.',
+            tags: ['Dentistry', '6 pages', 'Price planner', 'Online booking'] }
     }
   ],
 
   /* ---------- Какие кейсы показывать на главной (по id, в этом порядке):
      landing — левая колонка (до 3 работ), multi — правая.
-     Пока в multi одна работа, под ней стоит карточка «Следующий проект — ваш». ---------- */
-  featured: { landing: ['orbi', 'se1', 'form'], multi: ['tish'] },
+     Если в multi одна работа, под ней стоит карточка «Следующий проект — ваш». ---------- */
+  featured: { landing: ['orbi', 'se1', 'form'], multi: ['tish', 'emal'] },
 
   /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах.
      rubOld/usdOld — обычная цена (зачёркнутая), rub/usd — стартовая цена со скидкой.
