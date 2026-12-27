@@ -65,6 +65,15 @@ window.SCAF_CONTENT = {
             tags: ['Hardware', 'Concept', 'Tech'] }
     },
     {
+      id: 'vamo', type: 'multi', img: 'assets/cases/vamo.jpg', url: 'https://scafus.github.io/vamo/',
+      ru: { cat: 'Уличный спорт', title: 'VAMO',
+            desc: 'Магазин для уличного спорта. Вместо меню карта района: нажимаешь на площадку и ныряешь в её мир. Пять рисованных входов, пять мини-игр, а цены считаются в обедах.',
+            tags: ['Магазин', '6 страниц', '5 мини-игр', 'RU / EN'] },
+      en: { cat: 'Street sports', title: 'VAMO',
+            desc: 'A street sports shop. Instead of a menu, a map of the neighbourhood: tap a court and dive into its world. Five hand-drawn intros, five mini-games, and prices counted in school lunches.',
+            tags: ['Shop', '6 pages', '5 mini-games', 'RU / EN'] }
+    },
+    {
       id: 'tish', type: 'multi', img: 'assets/cases/tish.jpg', url: 'https://aid07.github.io/coffetish/',
       ru: { cat: 'Кофейня', title: 'ТИШЬ',
             desc: 'Многостраничный сайт specialty-кофейни в Москве: меню с анимацией приготовления напитков, адреса на карте, журнал, отзывы и заказ в три шага.',
@@ -87,7 +96,7 @@ window.SCAF_CONTENT = {
   /* ---------- Какие кейсы показывать на главной (по id, в этом порядке):
      landing — левая колонка (до 3 работ), multi — правая.
      Если в multi одна работа, под ней стоит карточка «Следующий проект — ваш». ---------- */
-  featured: { landing: ['orbi', 'se1', 'form'], multi: ['tish', 'emal'] },
+  featured: { landing: ['orbi', 'se1', 'form'], multi: ['vamo', 'tish', 'emal'] },
 
   /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах.
      rubOld/usdOld — обычная цена (зачёркнутая), rub/usd — стартовая цена со скидкой.

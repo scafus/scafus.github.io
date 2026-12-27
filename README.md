@@ -2,7 +2,7 @@
 
 Студия лендингов с характером — сайт студии: https://scafus.github.io/
 
-Landing page studio with character. Portfolio: SE1, Pinch, ORBI, FORM, LAYER, EMAL.
+Landing page studio with character. Portfolio: SE1, Pinch, ORBI, FORM, LAYER, EMAL, VAMO.
 
 ## Контакты
 
