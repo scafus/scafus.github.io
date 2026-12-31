@@ -63,6 +63,7 @@
   }
   function pick(v) { return (v && typeof v === 'object') ? (v[lang] || v.ru) : v; }
   function isLive(url) { return url && url !== '#'; }
+  function caseUrl(c) { return (lang === 'en' && c.urlEn) || c.url; } // у работы может быть свой английский адрес
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -151,7 +152,7 @@
         card.addEventListener('click', function (e) {
           if (e.target.closest('a')) return;              // кнопка сама откроет ссылку
           if (window.getSelection && String(window.getSelection())) return; // выделяли текст
-          var w = window.open(c.url, '_blank', 'noopener');
+          var w = window.open(caseUrl(c), '_blank', 'noopener');
           if (w) w.opener = null;
         });
       }
@@ -259,7 +260,7 @@
       act.innerHTML = '';
       if (isLive(r.data.url)) {
         var a = el('a', 'case__btn');
-        a.href = r.data.url; a.target = '_blank'; a.rel = 'noopener';
+        a.href = caseUrl(r.data); a.target = '_blank'; a.rel = 'noopener';
         a.appendChild(document.createTextNode(t('works.view') + ' '));
         a.appendChild(el('span', 'visually-hidden', d.title + ' ' + t('works.newTab')));
         act.appendChild(a);

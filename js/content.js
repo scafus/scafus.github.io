@@ -16,6 +16,7 @@ window.SCAF_CONTENT = {
   ],
 
   /* ---------- Кейсы. url — живой сайт, открывается в новой вкладке.
+     urlEn — если у работы есть отдельный английский адрес, он откроется с английской версии сайта.
      type: 'landing' — лендинг, 'multi' — многостраничный сайт, 'logo' — логотип.
      По type работы попадают на свои страницы: landing → landings/, multi → sites/. ---------- */
   cases: [
@@ -74,6 +75,15 @@ window.SCAF_CONTENT = {
             tags: ['Shop', '6 pages', '5 mini-games', 'RU / EN'] }
     },
     {
+      id: 'blush', type: 'multi', img: 'assets/cases/blush.jpg', url: 'https://scafus.github.io/blush/', urlEn: 'https://scafus.github.io/blush/en/',
+      ru: { cat: 'Салон красоты', title: 'BLUSH',
+            desc: 'Концепт салона красоты: 3D-прядь и пять оттенков, которые перекрашивают весь сайт. Запись собирается одной фразой: услуга, мастер, день и час.',
+            tags: ['Красота', '5 страниц', '3D-прядь', 'RU / EN'] },
+      en: { cat: 'Beauty salon', title: 'BLUSH',
+            desc: 'A beauty salon concept: a 3D lock of hair and five shades that recolour the whole site. Booking is one sentence you fill in: service, stylist, day and time.',
+            tags: ['Beauty salon', '5 pages', '3D hair', 'RU / EN'] }
+    },
+    {
       id: 'tish', type: 'multi', img: 'assets/cases/tish.jpg', url: 'https://aid07.github.io/coffetish/',
       ru: { cat: 'Кофейня', title: 'ТИШЬ',
             desc: 'Многостраничный сайт specialty-кофейни в Москве: меню с анимацией приготовления напитков, адреса на карте, журнал, отзывы и заказ в три шага.',
@@ -96,7 +106,7 @@ window.SCAF_CONTENT = {
   /* ---------- Какие кейсы показывать на главной (по id, в этом порядке):
      landing — левая колонка (до 3 работ), multi — правая.
      Если в multi одна работа, под ней стоит карточка «Следующий проект — ваш». ---------- */
-  featured: { landing: ['orbi', 'se1', 'form'], multi: ['vamo', 'tish', 'emal'] },
+  featured: { landing: ['orbi', 'se1', 'form'], multi: ['vamo', 'blush', 'tish', 'emal'] },
 
   /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах.
      rubOld/usdOld — обычная цена (зачёркнутая), rub/usd — стартовая цена со скидкой.

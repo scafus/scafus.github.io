@@ -598,6 +598,14 @@ section { position: relative; }
 .case--vamo .case__bar { background: rgba(43, 36, 32, .1); }
 .case--vamo .case__bar i { background: rgba(43, 36, 32, .28); }
 
+.case--blush {
+  --c-bg: #B23C0C; --c-fg: #fff; --c-acc: #FFE4D1; --c-muted: rgba(255, 255, 255, .92); --c-line: rgba(255, 217, 189, .5);
+  --c-font: 'Montserrat Alternates', 'Unbounded', sans-serif; --c-w: 800; --c-ls: -.03em; --c-btn-fg: #2B1006;
+}
+.case--blush .case__shot { background: #B23C0C; }
+.case--blush .case__bar { background: #7A2106; }
+.case--blush .case__bar i { background: rgba(255, 217, 189, .5); }
+
 /* Скафус у заголовка «Работы» */
 .works__title { display: flex; align-items: flex-end; gap: clamp(12px, 2vw, 32px); }
 .scafus--works-jump { position: relative; flex: none; margin-bottom: 4px; }
@@ -1225,6 +1233,9 @@ section { position: relative; }
   .wcols:has([data-featured="multi"] .case:nth-child(3)) .cgrid[data-featured="landing"] .case { grid-column: 1 / -1; }
   .wcols:has([data-featured="multi"] .case:nth-child(3)) .cgrid[data-featured="landing"] .case .case__title { font-size: clamp(30px, 2.7vw, 40px); }
   .wcols:has([data-featured="multi"] .case:nth-child(3)) .cgrid[data-featured="landing"] .case:not(:first-child) .case__frame { aspect-ratio: 5 / 2; }
+  /* справа четыре сайта: снимки лендингов выше, почти целиком, и пустоты над кнопками нет */
+  .wcols:has([data-featured="multi"] .case:nth-child(4)) .cgrid[data-featured="landing"] .case:first-child .case__frame { aspect-ratio: 3 / 2; }
+  .wcols:has([data-featured="multi"] .case:nth-child(4)) .cgrid[data-featured="landing"] .case:not(:first-child) .case__frame { aspect-ratio: 5 / 3; }
   /* кнопки соседних карточек — на одной линии */
   .wcol .cgrid .case__card { grid-template-rows: auto 1fr; align-content: stretch; }
   .wcol .case__body { height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
