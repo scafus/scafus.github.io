@@ -60,8 +60,8 @@
           <li><a href="../" data-i18n="nav.home"></a></li>
           <li><a href="./" aria-current="page" data-i18n="nav.landings"></a></li>
           <li><a href="../sites/" data-i18n="nav.sites"></a></li>
-          <li><a href="#prices" data-i18n="nav.prices"></a></li>
-          <li><a href="../#contacts" data-i18n="nav.contacts"></a></li>
+          <li><a href="../prices/" data-i18n="nav.prices"></a></li>
+          <li><a href="../contacts/" data-i18n="nav.contacts"></a></li>
         </ul>
       </nav>
 
@@ -71,7 +71,7 @@
           <span class="lang__sep" aria-hidden="true">/</span>
           <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn--lav btn--sm hdr__cta" href="../#contacts" data-i18n="nav.cta"></a>
+        <a class="btn btn--lav btn--sm hdr__cta" href="../contacts/" data-i18n="nav.cta"></a>
         <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">
           <span></span><span></span>
         </button>
@@ -101,23 +101,18 @@
       </div>
     </section>
 
-    <!-- ============ Цены лендингов ============ -->
-    <section class="prices dark" id="prices" aria-labelledby="prices-title">
-      <div class="container">
-        <div class="prices__head">
-          <div>
-            <p class="eyebrow" data-i18n="prices.eyebrow"></p>
-            <h2 class="h2 reveal" id="prices-title" data-i18n="prices.title"></h2>
-          </div>
-          <p class="lead reveal" data-i18n="prices.sub"></p>
+    <!-- ============ Переход к прайсу ============ -->
+    <section class="band" id="prices" aria-labelledby="band-title">
+      <div class="container band__in">
+        <div>
+          <h2 class="h2" id="band-title" data-i18n="band.landings.t"></h2>
+          <p class="band__d" data-i18n="band.d"></p>
+          <a class="btn btn--dark btn--lg" href="../prices/#landing"><span data-i18n="band.a"></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
         </div>
-        <p class="prices__launch reveal"><span class="prices__launch-dot" aria-hidden="true"></span><span data-i18n="prices.launch"></span></p>
-        <!-- Тарифы генерируются из content.js (plans) -->
-        <ul class="plans" data-plans="landing"></ul>
-        <p class="prices__legal reveal"><span class="prices__legal-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span data-i18n="prices.legal"></span></p>
-        <p class="prices__note" data-i18n="prices.note"></p>
+        <p class="gate__from" data-from="landing"></p>
       </div>
     </section>
+
   </main>
 
   <!-- ============ Футер ============ -->

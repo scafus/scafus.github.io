@@ -7,10 +7,10 @@
 
   var C = window.SCAF_CONTENT;
   var root = document.documentElement;
-  /* Какая это страница (data-page на <body>): home, works, privacy, 404.
+  /* Какая это страница (data-page на <body>): home, landings, sites, prices, contacts, privacy, 404.
      Каждая часть сайта запускается, только если её блок есть на странице. */
   var page = document.body.getAttribute('data-page') || 'home';
-  /* Путь до корня сайта для картинок: '' на главной, '../' в landings/ и sites/ */
+  /* Путь до корня сайта для картинок: '' на главной, '../' в папках landings/, sites/, prices/, contacts/ */
   var BASE = document.body.getAttribute('data-base') || '';
   var introSeen = root.classList.contains('intro-seen');
   var failsafeFired = root.classList.contains('intro-done') && !introSeen;
@@ -59,6 +59,7 @@
     l = l || lang;
     var dict = C.i18n[l] || {};
     var v = dict[key] != null ? dict[key] : ((C.i18n.ru && C.i18n.ru[key]) || '');
+    if (typeof v === 'string') v = v.replace('{year}', new Date().getFullYear()); // год в подвале — сам
     return /^meta\./.test(key) ? v : typo(v, l);
   }
   function pick(v) { return (v && typeof v === 'object') ? (v[lang] || v.ru) : v; }
@@ -79,26 +80,44 @@
   function casesById(ids) {
     return ids.map(function (id) { return C.cases.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean);
   }
-  /* Главная: две колонки — C.featured.landing и C.featured.multi */
-  function buildFeatured() {
-    $$('[data-featured]').forEach(function (grid) {
-      var type = grid.getAttribute('data-featured');
-      var list = casesById((C.featured && C.featured[type]) || []);
-      buildCards(grid, list);
-      if (type === 'multi' && list.length < 2) grid.appendChild(inviteCard());
+  /* Главная: превью работ в переходах «Лендинги» и «Многостраничные сайты» —
+     C.featured.landing и C.featured.multi: первая работа крупно, вторая поверх */
+  function buildShots() {
+    $$('[data-shots]').forEach(function (box) {
+      casesById((C.featured && C.featured[box.getAttribute('data-shots')]) || []).slice(0, 2).forEach(function (c) {
+        var shot = el('div', 'shot');
+        var img = el('img');
+        img.src = BASE + 'assets/cases/preview/' + c.id + '.webp'; // лёгкая копия; нет её — берём обычный скриншот
+        img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        img.width = 1600; img.height = 900;
+        img.onerror = function () {
+          img.onerror = function () { shot.remove(); };
+          img.src = BASE + c.img;
+        };
+        shot.appendChild(img);
+        box.appendChild(shot);
+      });
     });
   }
-  /* Карточка-приглашение: место следующей многостраничной работы.
-     stack — вариант для стопки на странице sites/: крупная, с коротким текстом */
-  function inviteCard(stack) {
-    var li = el('li', 'case case--next' + (stack ? '' : ' reveal'));
+  /* названия работ под превью и цена «от» первого пакета */
+  function fillGates() {
+    $$('[data-shot-names]').forEach(function (n) {
+      n.textContent = casesById((C.featured && C.featured[n.getAttribute('data-shot-names')]) || []).slice(0, 2)
+        .map(function (c) { return (c[lang] || c.ru).title; }).join(', ');
+    });
+    $$('[data-from]').forEach(function (n) {
+      var p = (n.getAttribute('data-from') === 'multi' ? C.plansMulti : C.plans)[0];
+      n.textContent = t('from') + NBSP + (lang === 'ru' ? p.rub : p.usd);
+    });
+  }
+  /* Карточка-приглашение в стопке, пока многостраничная работа всего одна */
+  function inviteCard() {
+    var li = el('li', 'case case--next');
     li.innerHTML =
       '<div class="case__scale"><article class="case__card">' +
         '<div class="case__body">' +
-          (stack
-            ? '<h3 class="case__title" data-i18n="works.inviteTitle"></h3><p class="case__desc" data-i18n="works.inviteText"></p>'
-            : '<h4 class="case__title" data-i18n="works.next"></h4>') +
-          '<a class="case__btn" href="' + (page === 'home' ? '' : BASE) + '#contacts" data-i18n="nav.cta"></a>' +
+          '<h3 class="case__title" data-i18n="works.inviteTitle"></h3><p class="case__desc" data-i18n="works.inviteText"></p>' +
+          '<a class="case__btn" href="' + BASE + 'contacts/" data-i18n="nav.cta"></a>' +
         '</div>' +
         '<div class="case__shot">' +
           '<div class="case__bar" aria-hidden="true"><i></i><i></i><i></i></div>' +
@@ -108,16 +127,15 @@
     $('.case__frame', li).appendChild(scafusEl('hug-knees', 'scafus--next'));
     return li;
   }
-  function buildCards(grid, list, stack) {
-    var H = grid.hasAttribute('data-featured') ? 'h4' : 'h3'; // на главной над карточками есть заголовок колонки
+  function buildCards(grid, list) {
     list.forEach(function (c, i) {
-      var li = el('li', 'case case--' + c.id + (stack ? '' : ' reveal')); // в стопке карточки двигает скролл
+      var li = el('li', 'case case--' + c.id);
       li.innerHTML =
         '<div class="case__scale">' +
           '<article class="case__card">' +
             '<div class="case__body">' +
               '<div class="case__top"><span class="case__badge" data-i18n="works.concept"></span><p class="case__cat"></p></div>' +
-              '<' + H + ' class="case__title"></' + H + '>' +
+              '<h3 class="case__title"></h3>' +
               '<p class="case__desc"></p>' +
               '<ul class="case__tags"></ul>' +
               '<div class="case__action"></div>' +
@@ -169,8 +187,8 @@
     $$('[data-cases]').forEach(function (stack) {
       var type = stack.getAttribute('data-cases');
       var list = C.cases.filter(function (c) { return (c.type || 'landing') === type; });
-      buildCards(stack, list, true);
-      if (type === 'multi' && list.length < 2) stack.appendChild(inviteCard(true));
+      buildCards(stack, list);
+      if (type === 'multi' && list.length < 2) stack.appendChild(inviteCard());
       $$('.case', stack).forEach(function (li, i) {
         li.style.setProperty('--i', i); // номер в стопке: отступ от шапки
         var dim = el('div', 'case__dim');
@@ -292,8 +310,9 @@
         '<p class="plan__note"></p>' +
         '<p class="plan__price"><span class="plan__was"><s class="plan__old"></s><span class="plan__save"></span></span><span class="plan__main"></span></p>' +
         '<ul class="plan__list"></ul>' +
-        '<p class="plan__term"><span class="plan__term-l"></span><b class="plan__term-v"></b></p>' +
-        '<a class="btn" href="' + (page === 'home' ? '' : BASE) + '#contacts"></a>';
+        '<dl class="plan__facts"><div><dt class="plan__revs-l"></dt><dd class="plan__revs-v"></dd></div>' +
+        '<div><dt class="plan__term-l"></dt><dd class="plan__term-v"></dd></div></dl>' +
+        '<a class="btn" href="' + BASE + 'contacts/?plan=' + p.id + '"></a>';
       var big = /premium/.test(p.id);
       li.appendChild(scafusEl(p.pose, 'scafus--price' + (big ? ' scafus--price-lg' : '')));
       list.appendChild(li);
@@ -315,7 +334,8 @@
     })();
   }
 
-  /* Главная: переключатель «Лендинги / Многостраничные сайты» над тарифами.
+  /* Страница цен: переключатель «Лендинги / Многостраничные сайты» над тарифами.
+     Раздел можно открыть ссылкой: prices/#landing и prices/#multi.
      Доступные вкладки (стрелки, Home/End), плавная смена. */
   function initPriceTabs() {
     var bar = $('#priceTabs');
@@ -324,7 +344,7 @@
     var cur = tabs.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
     var swapT = 0;
     function panelOf(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
-    function select(tab, focus) {
+    function select(tab, focus, now) {
       if (focus) tab.focus();
       if (tab === cur) return;
       var prev = cur; cur = tab;
@@ -338,7 +358,7 @@
       function show() {
         tabs.forEach(function (x) { if (x !== tab) { var p = panelOf(x); p.hidden = true; p.classList.toggle('is-out', false); } });
         to.hidden = false;
-        if (motion) {
+        if (motion && !now) {
           to.classList.add('is-pre');
           void to.offsetWidth; // зафиксировать стартовое состояние
           to.classList.toggle('is-pre', false);
@@ -347,12 +367,15 @@
         $$('.reveal', to).forEach(function (n) { n.classList.add('is-in'); });
         if (hasGSAP) ScrollTrigger.refresh();
       }
-      if (motion && !from.hidden) { from.classList.add('is-out'); swapT = setTimeout(show, 200); }
+      if (motion && !now && !from.hidden) { from.classList.add('is-out'); swapT = setTimeout(show, 200); }
       else show();
     }
     tabs.forEach(function (tab, i) {
       tab.tabIndex = tab === cur ? 0 : -1;
-      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('click', function () {
+        select(tab);
+        if (history.replaceState) history.replaceState(null, '', '#' + tab.id.replace('ptab-', ''));
+      });
       tab.addEventListener('keydown', function (e) {
         var n = tabs.length, j = null;
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
@@ -364,6 +387,12 @@
         select(tabs[j], true);
       });
     });
+    function fromHash(e) {
+      var tab = /^#(landing|multi)$/.test(location.hash) && document.getElementById('ptab-' + location.hash.slice(1));
+      if (tab) select(tab, false, !e); // при открытии страницы — сразу, без анимации
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
   function fillPlans() {
     planRefs.forEach(function (r) {
@@ -388,6 +417,8 @@
       var ul = $('.plan__list', li);
       ul.innerHTML = '';
       d.features.forEach(function (f) { ul.appendChild(el('li', null, typo(f))); });
+      $('.plan__revs-l', li).textContent = t('prices.revs');
+      $('.plan__revs-v', li).textContent = d.revs;
       $('.plan__term-l', li).textContent = t('prices.term');
       $('.plan__term-v', li).textContent = d.term;
       var btn = $('.btn', li);
@@ -397,12 +428,194 @@
   }
 
   /* ------------------------------------------------------------------
+     Форма заявки (contacts/): Web3Forms, ключ — C.form.accessKey
+     ------------------------------------------------------------------ */
+  var formRefresh = null;
+  function initForm() {
+    var form = $('#leadForm');
+    if (!form) return;
+    var F = {
+      name: $('#f-name'), contact: $('#f-contact'), plan: $('#f-plan'),
+      msg: $('#f-msg'), consent: $('#f-consent')
+    };
+    var send = $('.form__send', form), fail = $('#formFail'), ok = $('#formOk');
+    var types = $$('input[name="type"]', form);
+    var groups = { landing: C.plans, multi: C.plansMulti };
+    var errors = {}, busy = false, failKey = null, sentPlan = null;
+
+    function planById(id) {
+      var found = null;
+      Object.keys(groups).forEach(function (g) {
+        groups[g].forEach(function (p) { if (p.id === id) found = { type: g, data: p }; });
+      });
+      return found;
+    }
+    function typeValue() { return types.filter(function (r) { return r.checked; })[0].value; }
+    function setType(v) { types.forEach(function (r) { r.checked = r.value === v; }); }
+    function planLabel(p, l) { return p[l].name + ', ' + (l === 'ru' ? p.rub : p.usd); }
+
+    function fillPlanSelect(value) {
+      F.plan.innerHTML = '';
+      F.plan.appendChild(new Option(t('form.plan.none'), ''));
+      Object.keys(groups).forEach(function (g) {
+        var og = el('optgroup');
+        og.label = t('prices.tab.' + g);
+        groups[g].forEach(function (p) { og.appendChild(new Option(planLabel(p, lang), p.id)); });
+        F.plan.appendChild(og);
+      });
+      F.plan.value = value || '';
+    }
+
+    /* ---------- проверка ---------- */
+    function contactProblem(v) {
+      if (!v) return 'form.err.contact';
+      var tg = /^(@|(https?:\/\/)?(t\.me|telegram\.me)\/)?[a-z][a-z0-9_]{3,31}\/?$/i.test(v);
+      var digits = v.replace(/\D/g, '').length;
+      var tel = /^\+?[\d\s().\-]+$/.test(v) && digits >= 7 && digits <= 15;
+      return tg || tel ? null : 'form.err.contactBad';
+    }
+    var checks = {
+      name: function () { return F.name.value.trim() ? null : 'form.err.name'; },
+      contact: function () { return contactProblem(F.contact.value.trim()); },
+      consent: function () { return F.consent.checked ? null : 'form.err.consent'; }
+    };
+    function paint(k) {
+      var box = document.getElementById(F[k].id + '-err'), key = errors[k];
+      box.hidden = !key;
+      box.textContent = key ? t(key) : '';
+      if (key) F[k].setAttribute('aria-invalid', 'true'); else F[k].removeAttribute('aria-invalid');
+    }
+    function check(k) { errors[k] = checks[k](); paint(k); return !errors[k]; }
+    Object.keys(checks).forEach(function (k) {
+      /* ошибку показываем после отправки, убираем сразу, как поле исправили */
+      F[k].addEventListener(k === 'consent' ? 'change' : 'input', function () { if (errors[k]) check(k); });
+    });
+
+    F.plan.addEventListener('change', function () {
+      var p = planById(F.plan.value);
+      if (p) setType(p.type);
+    });
+    types.forEach(function (r) {
+      r.addEventListener('change', function () {
+        var p = planById(F.plan.value);
+        if (p && p.type !== typeValue()) F.plan.value = '';
+      });
+    });
+
+    /* ---------- состояния ---------- */
+    function showFail(key) {
+      failKey = key;
+      fail.innerHTML = '';
+      if (!key) return;
+      fail.appendChild(el('p', null, t(key)));
+      var tg = C.contacts.filter(function (c) { return c.id === 'telegram'; })[0];
+      if (tg) {
+        var a = el('a', null, 'Telegram ' + tg.handle);
+        a.href = tg.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        fail.appendChild(a);
+      }
+    }
+    function setBusy(on) {
+      busy = on;
+      send.disabled = on;
+      send.textContent = t(on ? 'form.sending' : 'form.send');
+    }
+    function paintOk() {
+      var box = $('#formOkPlan');
+      box.hidden = !sentPlan;
+      box.textContent = sentPlan ? t('form.okPlan') + ' ' + planLabel(sentPlan.data, lang) : '';
+    }
+    function showOk(plan) {
+      sentPlan = plan;
+      paintOk();
+      form.hidden = true;
+      ok.hidden = false;
+      ok.focus({ preventScroll: true });
+      ok.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      showFail(null);
+      var bad = Object.keys(checks).filter(function (k) { return !check(k); });
+      if (bad.length) { F[bad[0]].focus(); return; }
+      if (form.elements.botcheck.checked) return; // ловушка сработала: это бот
+      var key = C.form && C.form.accessKey;
+      if (!key) { showFail('form.err.off'); return; }
+
+      /* письмо всегда на русском: его читаем мы */
+      var plan = planById(F.plan.value);
+      var typeNames = { landing: 'Лендинг', multi: 'Многостраничный сайт', unknown: 'Не знает' };
+      var body = {
+        access_key: key,
+        subject: 'Заявка с сайта: ' + F.name.value.trim() + (plan ? ', пакет «' + plan.data.ru.name + '»' : ''),
+        from_name: 'Сайт SCAFUS',
+        'Имя': F.name.value.trim(),
+        'Как связаться': F.contact.value.trim(),
+        'Тип сайта': typeNames[typeValue()],
+        'Пакет': plan ? typeNames[plan.type] + ' · ' + planLabel(plan.data, 'ru') : 'Не выбран',
+        'Задача': F.msg.value.trim() || 'Не заполнено',
+        'Язык сайта': lang.toUpperCase(),
+        'Согласие на обработку данных': 'Да'
+      };
+      setBusy(true);
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (r.ok && d.success) { form.reset(); fillPlanSelect(''); showOk(plan); }
+          else showFail(r.status === 429 ? 'form.err.limit' : 'form.err.send');
+        });
+      }).catch(function () {
+        showFail('form.err.net');
+      }).then(function () {
+        clearTimeout(timer);
+        setBusy(false);
+      });
+    });
+    $('#formAgain').addEventListener('click', function () {
+      ok.hidden = true;
+      form.hidden = false;
+      F.name.focus();
+    });
+
+    formRefresh = function () {
+      fillPlanSelect(F.plan.value);
+      setBusy(busy);
+      Object.keys(checks).forEach(function (k) { if (errors[k]) paint(k); });
+      if (failKey) showFail(failKey);
+      paintOk();
+    };
+
+    /* пришли с кнопки пакета: contacts/?plan=standard */
+    var q = /[?&]plan=([\w-]+)/.exec(location.search);
+    var chosen = q && planById(q[1]);
+    fillPlanSelect(chosen ? q[1] : '');
+    if (chosen) setType(chosen.type);
+  }
+
+  /* ------------------------------------------------------------------
      Контакты (CTA + футер)
      ------------------------------------------------------------------ */
   function fillContacts() {
     var list = $('#contacts-list'), foot = $('#footer-contacts');
     if (list) list.innerHTML = '';
     if (foot) foot.innerHTML = '';
+    /* «Напишите нам» на главной: первой стоит такая же карточка со ссылкой на форму */
+    if (list && list.hasAttribute('data-form')) {
+      var form = el('a', 'contact'), head = el('span', 'contact__label', t('form.send'));
+      form.href = list.getAttribute('data-form') + (location.protocol === 'file:' ? 'index.html' : '');
+      head.appendChild(el('span', null, '→'));
+      form.appendChild(head);
+      form.appendChild(el('span', 'contact__handle', t('form.where')));
+      list.appendChild(el('li')).appendChild(form);
+    }
     C.contacts.forEach(function (c) {
       var live = isLive(c.url);
       var label = pick(c.label);
@@ -463,7 +676,9 @@
     fillCases();
     fillPlans();
     fillContacts();
+    fillGates();
     setDemoLang(lang, false);
+    if (formRefresh) formRefresh();
     if (meetRefresh) meetRefresh();
   }
 
@@ -581,10 +796,10 @@
   }
 
   /* ------------------------------------------------------------------
-     Появление текста, счётчики
+     Появление текста
      ------------------------------------------------------------------ */
   function initReveal() {
-    var items = $$('.reveal');
+    var items = $$('.reveal, .gate__shots');
     if (!motion || !('IntersectionObserver' in window)) {
       items.forEach(function (n) { n.classList.add('is-in'); });
       return;
@@ -624,6 +839,144 @@
       });
     }, { threshold: 0.6 });
     nums.forEach(function (n) { io.observe(n); });
+  }
+
+  /* ------------------------------------------------------------------
+     Шёлковые складки в сиреневых блоках с ценой (главная, «Лендинги», «Сайты»).
+     Складка = тонкая белая дуга (SVG) + мягкая тень и свет вдоль неё (маленький canvas,
+     растянутый на весь блок: рисуется один раз, покачивается уже готовая картинка).
+     Дуга — 4 точки кривой Безье в долях блока; w — ширина тени в px, k — её сила.
+     ------------------------------------------------------------------ */
+  var FOLDS = {
+    home: {
+      wide: [
+        { p: [-.06, .70, .26, 1.28, .40, .62, .60, -.12], w: 150, k: 1 },
+        { p: [.22, 1.14, .46, .58, .74, .92, 1.07, .60], w: 130, k: .9 },
+        { p: [-.06, .20, .30, -.10, .62, .16, 1.07, .98], w: 170, k: .7 },
+        { p: [.58, 1.14, .70, .70, .92, .42, .97, -.14], w: 120, k: .8 }
+      ],
+      tall: [
+        { p: [-.12, .62, .50, .68, .92, .36, .98, -.08], w: 100, k: 1 },
+        { p: [-.12, .44, .30, .56, .80, .66, 1.14, .44], w: 90, k: .8 },
+        { p: [.14, 1.08, .42, .92, .88, 1.00, 1.14, .74], w: 90, k: .9 }
+      ]
+    },
+    landings: {
+      wide: [
+        { p: [.34, -.14, .44, .46, .66, .60, 1.07, .34], w: 150, k: 1 },
+        { p: [-.06, .92, .34, .70, .56, 1.02, .80, -.14], w: 140, k: .9 },
+        { p: [.30, 1.14, .50, .78, .82, .86, 1.07, 1.02], w: 110, k: .8 },
+        { p: [-.06, .10, .24, .02, .44, .30, .56, 1.14], w: 160, k: .6 }
+      ],
+      tall: [
+        { p: [.66, -.08, .72, .24, .92, .32, 1.14, .28], w: 100, k: 1 },
+        { p: [-.12, .96, .46, 1.00, .94, .74, 1.02, -.08], w: 90, k: .9 },
+        { p: [-.12, .66, .36, .66, .80, .72, 1.06, 1.10], w: 90, k: .8 }
+      ]
+    },
+    sites: {
+      wide: [
+        { p: [-.06, .98, .30, 1.06, .74, .70, .88, -.14], w: 160, k: 1 },
+        { p: [.50, -.14, .54, .40, .78, .56, 1.07, .52], w: 130, k: .9 },
+        { p: [.16, 1.14, .48, .66, .80, 1.10, 1.07, .78], w: 120, k: .8 },
+        { p: [.40, 1.14, .50, .60, .62, .20, 1.07, .08], w: 150, k: .7 }
+      ],
+      tall: [
+        { p: [-.12, .74, .42, .84, 1.00, .64, 1.00, -.08], w: 100, k: 1 },
+        { p: [.30, 1.08, .52, .78, .76, .70, 1.14, .74], w: 90, k: .9 },
+        { p: [-.12, 1.02, .30, .84, .66, .98, 1.14, .92], w: 80, k: .7 }
+      ]
+    }
+  };
+  function initFolds() {
+    var NS = 'http://www.w3.org/2000/svg', PAD = 24; // запас за краем, чтобы покачивание не открывало кромку
+    var items = $$('.gate--prices, .band').map(function (box) {
+      var wrap = el('div', 'folds');
+      wrap.setAttribute('aria-hidden', 'true');
+      box.insertBefore(wrap, box.firstChild);
+      return { box: box, wrap: wrap, set: FOLDS[page] || FOLDS.home, folds: [], size: '' };
+    });
+    if (!items.length) return;
+
+    function build(it, n) {
+      it.wrap.textContent = '';
+      it.folds = [];
+      for (var i = 0; i < n; i++) {
+        var f = el('div', 'fold'), cv = el('canvas'), svg = document.createElementNS(NS, 'svg');
+        var lines = ['fold__glow', 'fold__line'].map(function (c) {
+          var p = svg.appendChild(document.createElementNS(NS, 'path'));
+          p.setAttribute('class', c);
+          p.setAttribute('pathLength', '1');
+          return p;
+        });
+        f.appendChild(cv); f.appendChild(svg);
+        it.wrap.appendChild(f);
+        it.folds.push({ cv: cv, svg: svg, lines: lines });
+      }
+    }
+    /* тень с одной стороны дуги, свет с другой; обе плавно гаснут */
+    function shade(cv, c, W, H, w, k) {
+      var step = W < 768 ? 4 : 6, N = 36, xs = [], ys = [], i, x, y;
+      for (i = 0; i <= N; i++) {
+        var s = i / N, q = 1 - s, a = q * q * q, b = 3 * q * q * s, d = 3 * q * s * s, e = s * s * s;
+        xs.push(a * c[0] + b * c[2] + d * c[4] + e * c[6]);
+        ys.push(a * c[1] + b * c[3] + d * c[5] + e * c[7]);
+      }
+      cv.width = Math.ceil(W / step); cv.height = Math.ceil(H / step);
+      var ctx = cv.getContext('2d'), img = ctx.createImageData(cv.width, cv.height), o = 0;
+      for (y = 0; y < cv.height; y++) for (x = 0; x < cv.width; x++, o += 4) {
+        var px = (x + .5) * step, py = (y + .5) * step, best = 1e12, sign = 0, at = 0;
+        for (i = 0; i < N; i++) {
+          var vx = xs[i + 1] - xs[i], vy = ys[i + 1] - ys[i], ux = px - xs[i], uy = py - ys[i];
+          var t0 = Math.max(0, Math.min(1, (ux * vx + uy * vy) / (vx * vx + vy * vy)));
+          var dx = ux - vx * t0, dy = uy - vy * t0, dd = dx * dx + dy * dy;
+          if (dd < best) { best = dd; sign = vx * uy - vy * ux; at = (i + t0) / N; }
+        }
+        var dist = Math.sqrt(best), dark = sign > 0, r = dist / (dark ? w : w * .8);
+        /* широкая мягкая тень + узкая глубокая у самого изгиба */
+        var v = (.68 * Math.exp(-r * r * 1.6 - r * .6) + .32 * Math.exp(-r * 5)) * Math.min(1, dist / 9) * k * (.72 + .28 * Math.sin(at * 7 + 1));
+        img.data[o] = dark ? 108 : 234; img.data[o + 1] = dark ? 78 : 227; img.data[o + 2] = dark ? 214 : 255;
+        img.data[o + 3] = Math.round(v * (dark ? 150 : 158));
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    function draw(it) {
+      var W = it.box.clientWidth, H = it.box.clientHeight, size = W + 'x' + H;
+      if (!W || size === it.size) return;
+      it.size = size;
+      var set = W > H * 1.15 ? it.set.wide : it.set.tall;
+      if (it.folds.length !== set.length) build(it, set.length);
+      set.forEach(function (s, i) {
+        var f = it.folds[i], c = s.p.map(function (v, n) { return +(v * (n % 2 ? H : W) + PAD).toFixed(1); });
+        f.svg.setAttribute('viewBox', '0 0 ' + (W + PAD * 2) + ' ' + (H + PAD * 2));
+        f.lines.forEach(function (l) { l.setAttribute('d', 'M' + c[0] + ' ' + c[1] + 'C' + c.slice(2).join(' ')); });
+        shade(f.cv, c, W + PAD * 2, H + PAD * 2, s.w, s.k);
+      });
+    }
+    function each(target, fn) { items.forEach(function (it) { if (it.box === target) fn(it); }); }
+
+    if (!('IntersectionObserver' in window) || !('ResizeObserver' in window)) {
+      items.forEach(function (it) { draw(it); it.wrap.classList.add('is-in'); });
+      return;
+    }
+    var ro = new ResizeObserver(function (es) { es.forEach(function (e) { each(e.target, draw); }); });
+    /* считаем складки заранее, за экран до блока */
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { ro.observe(e.target); near.unobserve(e.target); } });
+    }, { rootMargin: '100% 0px' });
+    /* is-in — прорисовка один раз, is-live — покачивание, только пока блок на экране */
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        each(e.target, function (it) {
+          if (e.intersectionRatio >= .3) { draw(it); void it.wrap.offsetWidth; it.wrap.classList.add('is-in'); }
+          it.wrap.classList.toggle('is-live', e.isIntersecting);
+        });
+      });
+    }, { threshold: [0, .3] });
+    items.forEach(function (it) {
+      if (!motion) it.wrap.classList.add('is-in');
+      near.observe(it.box); seen.observe(it.box);
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -1035,25 +1388,32 @@
      «Знакомьтесь, Скафус»: сценка
      Выходит слева → машет → зевает → спит. Клик по спящему или по позе —
      «пуф» и случайный образ; через 2.5 с без кликов — обратно и снова спать.
-     Кадры: assets/scafus-anim/ (пока их нет — подставляются статичные позы).
+     Кадры: assets/scafus-anim-v2/web/ — лёгкие копии PNG из assets/scafus-anim-v2/
+     (если кадр не загрузился — подставляется статичная поза).
      ------------------------------------------------------------------ */
   var meetRefresh = null;
   var MS = {
-    dir: 'assets/scafus-anim/',
-    /* доля высоты кадра, которую занимает сам Скафус (1 — во всю высоту).
-       Подгоняется под реальные кадры, чтобы рост был ~190px / ~130px. */
-    frameFill: 0.89, // кадры 220×222, стоящий Скафус ~197px из 222
+    dir: 'assets/scafus-anim-v2/web/', ext: '.webp',
+    /* размеры исходных кадров: холст 600×577, стоящий Скафус 521px, линия пола — 13px от низа */
+    frameH: 577, standH: 521, floorGap: 13,
+    /* Походка. stance — насколько опорная нога уходит назад от кадра к кадру (px исходника),
+       всего 448 за цикл. Скорость тела считается из этих чисел, поэтому ноги не скользят.
+       lock — насколько тело «прилипает» к стоящей ноге: 0 — едет ровно, 1 — движется рывками по кадрам. */
+    stance: [54, 96, 69, 33, 140, 56], cycle: 0.62, lock: 0.6,
+    /* в этом кадре ноги нарисованы правее — сдвигаем, чтобы стоял на месте */
+    shift: { 'wave-4': -33, 'yawn': -8 },
     /* натуральная высота стоящей позы в assets/scafus (scafus-stand.png) —
        по ней позы приводятся к росту Скафуса в кадрах */
     poseRef: 272, // scafus-stand.png: 288px с полями, сам персонаж ~270px
     frames: {
-      'walk-1': 'stand', 'walk-2': 'stand', 'walk-3': 'stand', 'walk-4': 'stand',
+      'walk-1': 'stand', 'walk-2': 'stand', 'walk-3': 'stand', 'walk-4': 'stand', 'walk-5': 'stand', 'walk-6': 'stand',
       'wave-1': 'hi', 'wave-2': 'hi', 'wave-3': 'hi', 'wave-4': 'hi',
       'yawn': 'stand', 'sleepy': 'stand', 'lie-down': 'sleep', 'sleep': 'sleep'
     },
     poses: ['laptop-sit', 'hat-laptop', 'phone', 'hat-selfie', 'bags',
             'headphones', 'cube-glasses', 'peace', 'question', 'jump-laptop'],
-    wave: [['wave-1', 220], ['wave-2', 180], ['wave-3', 180], ['wave-2', 180], ['wave-3', 180], ['wave-4', 320]],
+    wave: [['wave-1', 200], ['wave-2', 150], ['wave-3', 150], ['wave-4', 150], ['wave-3', 150],
+           ['wave-2', 150], ['wave-3', 150], ['wave-4', 150], ['wave-3', 150], ['wave-2', 150], ['wave-1', 320]],
     poseHold: 2500
   };
 
@@ -1084,7 +1444,7 @@
     }
     var jobs = [];
     Object.keys(MS.frames).forEach(function (k) {
-      jobs.push(load(k, MS.dir + 'scafus-' + k + '.png', 'assets/scafus/scafus-' + MS.frames[k] + '.png', true));
+      jobs.push(load(k, MS.dir + 'scafus-' + k + MS.ext, 'assets/scafus/scafus-' + MS.frames[k] + '.png', true));
     });
     MS.poses.forEach(function (p) { jobs.push(load('pose:' + p, 'assets/scafus/scafus-' + p + '.png', null, false)); });
     var ready = Promise.race([
@@ -1100,7 +1460,11 @@
     function sizeImg(img) {
       var f = F[img._key];
       if (!f) return;
-      img.style.height = (f.anim ? ah() / MS.frameFill : f.h * ah() / MS.poseRef) + 'px';
+      var k = ah() / MS.standH; // масштаб кадра: px на экране за 1px исходника
+      img.style.height = (f.anim ? MS.frameH * k : f.h * ah() / MS.poseRef) + 'px';
+      img.style.bottom = (f.anim ? -MS.floorGap * k : 0) + 'px';
+      img.style.marginLeft = (f.anim && MS.shift[img._key] || 0) * k + 'px';
+      img.classList.toggle('is-pose', !f.anim);
     }
     var front = 0;
     function show(key, fade) {
@@ -1181,26 +1545,29 @@
       cancel();
       setState('walk');
       gsap.set(actor, { left: 0, xPercent: 0 });
-      var aw = actor.offsetWidth;
-      var startX = -scene.getBoundingClientRect().left - aw;
+      var aw = actor.offsetWidth, k = ah() / MS.standH;
       var endX = (scene.clientWidth - aw) / 2;
-      var dur = mqMobile.matches ? 1.5 : 2.5;
+      var total = MS.stance.reduce(function (a, b) { return a + b; }, 0);
+      /* где стоит опорная нога в каждом кадре, считая от начала цикла */
+      var at = [0];
+      MS.stance.forEach(function (d) { at.push(at[at.length - 1] + d); });
+      /* целое число циклов от края экрана до центра: приходит ровно на шаг */
+      var cycles = Math.ceil((endX + scene.getBoundingClientRect().left + aw) / (total * k));
+      var startX = endX - cycles * total * k;
       gsap.set(actor, { x: startX });
       resetBody();
       show('walk-1');
       var t0 = performance.now(), fi = 0;
       ticking = function () {
-        var e = (performance.now() - t0) / 1000;
-        var n = Math.floor(e / 0.12) % 4;
-        if (n !== fi) { fi = n; show('walk-' + (n + 1)); }
-        var s = Math.sin(Math.PI * ((e % 0.24) / 0.24)); // один подскок на 2 кадра
-        var low = Math.pow(1 - s, 3);                    // «нижняя точка»
-        gsap.set(hop, { y: -7 * s });
-        gsap.set(body, { scaleY: 1 - 0.035 * low, scaleX: 1 + 0.025 * low, rotation: 2 * Math.sin(Math.PI * 2 * e / 0.48) });
-        gsap.set(shadow, { scaleX: 1 - 0.2 * s, opacity: 1 - 0.35 * s });
+        var e = (performance.now() - t0) / 1000 / MS.cycle;
+        if (e >= cycles) { land(); return; }
+        var full = Math.floor(e), d = (e - full) * total, n = 0;
+        while (n < MS.stance.length && d > (at[n] + at[n + 1]) / 2) n++; // ближайший кадр
+        var x = d + (at[n] - d) * MS.lock;
+        if (n % 6 !== fi) { fi = n % 6; show('walk-' + (fi + 1)); }
+        gsap.set(actor, { x: startX + (full * total + x) * k });
       };
       gsap.ticker.add(ticking);
-      gsap.to(actor, { x: endX, duration: dur, ease: 'none', onComplete: land });
     }
     function land() {
       stopTick();
@@ -1216,13 +1583,11 @@
       setState('wave');
       var i = 0;
       (function step() {
-        var w = MS.wave[i], d = w[1] / 1000;
+        var w = MS.wave[i];
         show(w[0], i === 0 ? 0.06 : 0);
-        gsap.to(body, { rotation: i % 2 ? -2.5 : 2.5, duration: d, ease: 'sine.inOut' });
-        gsap.to(hop, { y: -2, duration: d / 2, yoyo: true, repeat: 1, ease: 'sine.inOut' });
         i++;
         if (i < MS.wave.length) later(step, w[1]);
-        else later(function () { gsap.to(body, { rotation: 0, duration: 0.15 }); yawnSeq(); }, w[1]);
+        else later(yawnSeq, w[1]);
       })();
     }
 
@@ -1238,7 +1603,6 @@
         later(function () {
           show('lie-down', 0.06);
           gsap.to(body, { scaleY: 1, duration: 0.3, ease: 'sine.out' });
-          gsap.to(hop, { y: 4, duration: 0.35, ease: 'sine.inOut' });
           later(sleep, 420);
         }, 500);
       }, 800);
@@ -1329,31 +1693,100 @@
 
   /* ------------------------------------------------------------------
      Новогодний снег в «Знакомьтесь, Скафус» (только при html.newyear).
-     Canvas, один requestAnimationFrame, крутится только пока блок на экране.
-     reduced motion — несколько неподвижных снежинок.
+     Один canvas рисует и сугробы, и хлопья. Хлопья трёх планов: мелкие далеко и медленно,
+     крупные ближе и быстрее. Долетев до сугроба, хлопок тает, а сугроб в этом месте
+     чуть подрастает и потом потихоньку оседает.
+     Кадры считаются, только пока блок на экране. reduced motion — одни сугробы, без снега.
      ------------------------------------------------------------------ */
   function initNewYearSnow() {
     if (!root.classList.contains('newyear')) return;
     var cv = $('#nySnow');
     if (!cv || !cv.getContext) return;
     var host = cv.parentNode, ctx = cv.getContext('2d');
+    var scene = $('#mscene'), actor = $('#msActor'), tree = $('.ny-tree');
     var still = !motion; // reduced motion или анимации выключены
-    var flakes = [], w = 0, h = 0, dpr = 1, raf = 0, visible = false, last = 0;
+    var STEP = 6; // шаг линии сугроба, px
+    var flakes = [], ground = [], pile = [], limit = [], back = null, sprites = null;
+    var w = 0, h = 0, dpr = 1, raf = 0, visible = false, last = 0, snowFill = null, nearFill = null, nearY = 0;
 
-    function count() {
-      var base = mqMobile.matches ? 35 : 90;
-      return still ? Math.round(base * 0.3) : Math.round(base * Math.min(1.4, Math.max(0.6, w * h / 1100000)));
+    function makeSprite(size, paint) {
+      var c = document.createElement('canvas');
+      c.width = c.height = size;
+      var g = c.getContext('2d');
+      g.translate(size / 2, size / 2);
+      paint(g, size / 2);
+      return c;
     }
-    function flake(randomY) {
-      var r = 1 + Math.pow(Math.random(), 2) * 2.6;   // в основном мелкие, изредка крупные
+    function buildSprites() {
+      function soft(core) {
+        return makeSprite(32, function (g, r) {
+          var gr = g.createRadialGradient(0, 0, 0, 0, 0, r);
+          gr.addColorStop(0, 'rgba(255,255,255,1)');
+          gr.addColorStop(core, 'rgba(250,248,255,.95)');
+          gr.addColorStop(1, 'rgba(241,238,255,0)');
+          g.fillStyle = gr;
+          g.fillRect(-r, -r, r * 2, r * 2);
+        });
+      }
       return {
-        x: Math.random() * w, y: randomY ? Math.random() * h : -6,
-        r: r,
-        vy: 14 + r * 12 + Math.random() * 10,        // крупные падают быстрее
-        sway: 8 + Math.random() * 18,                // амплитуда покачивания
-        ph: Math.random() * Math.PI * 2, f: 0.4 + Math.random() * 0.8,
-        wind: 6 + Math.random() * 10,                // лёгкий снос вправо
-        a: 0.45 + Math.random() * 0.5
+        dot: soft(0.55), fluff: soft(0.2),
+        star: makeSprite(64, function (g, r) { // шестилучевая снежинка
+          g.strokeStyle = '#fff'; g.lineWidth = 4; g.lineCap = 'round';
+          for (var i = 0; i < 6; i++) {
+            g.beginPath();
+            g.moveTo(0, 0); g.lineTo(0, -r * 0.86);
+            g.moveTo(-r * 0.24, -r * 0.74); g.lineTo(0, -r * 0.5); g.lineTo(r * 0.24, -r * 0.74);
+            g.stroke();
+            g.rotate(Math.PI / 3);
+          }
+        })
+      };
+    }
+    function smooth(a, b, v) { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+
+    /* линия переднего сугроба: под Скафусом ровно, по краям холмы, под ёлкой горка */
+    function buildGround() {
+      var hr = host.getBoundingClientRect(), sr = scene.getBoundingClientRect();
+      var ah = actor.offsetHeight, floor = sr.bottom - hr.top - parseFloat(getComputedStyle(actor).bottom);
+      var cx = sr.left - hr.left + sr.width / 2;
+      var tr = tree.getBoundingClientRect(), tx = tr.left - hr.left + tr.width / 2;
+      ground = []; pile = []; limit = [];
+      for (var x = 0; x <= w + STEP; x += STEP) {
+        var away = smooth(ah * 0.8, ah * 2.2, Math.abs(x - cx));
+        var hill = 10 + 13 * Math.sin(x / 190 + 2.2) + 6 * Math.sin(x / 83);
+        var mound = ah * 0.12 * Math.exp(-Math.pow((x - tx) / (tr.width * 0.62), 2));
+        ground.push(floor - away * hill - mound);
+        pile.push(0);
+        limit.push(3 + 9 * away); // под ногами Скафуса снег почти не копится
+      }
+      tree.style.bottom = (sr.bottom - hr.top - ground[Math.round(tx / STEP)] - 5) + 'px';
+      back = [
+        { c: '#35314A', y: floor - ah * 0.34, a: 20, f: 260, p: 0.6 },
+        { c: '#776E9C', y: floor - ah * 0.14, a: 14, f: 170, p: 3.4 }
+      ];
+      snowFill = ctx.createLinearGradient(0, floor - 40, 0, h);
+      snowFill.addColorStop(0, '#FFFFFF');
+      snowFill.addColorStop(0.5, '#E6E0F3');
+      snowFill.addColorStop(1, '#CFC6EA');
+      nearY = floor + (h - floor) * 0.42;
+      nearFill = ctx.createLinearGradient(0, nearY - 20, 0, h);
+      nearFill.addColorStop(0, '#FFFFFF');
+      nearFill.addColorStop(1, '#DCD5EF');
+    }
+    function count() {
+      if (still) return 0;
+      return mqMobile.matches ? 30 : Math.round(105 * Math.min(1.4, Math.max(0.6, w * h / 950000)));
+    }
+    function flake(anywhere) {
+      var z = Math.pow(Math.random(), 1.7); // 0 — далеко, 1 — близко; далёких больше
+      var star = z > 0.62 && Math.random() < 0.6;
+      return {
+        x: Math.random() * (w + 80) - 60, y: anywhere ? Math.random() * h * 0.9 : -14, z: z,
+        s: star ? 11 + z * 7 : 2.6 + z * 12, img: star ? 'star' : z > 0.45 ? 'fluff' : 'dot',
+        vy: 20 + z * 52 + Math.random() * 8,
+        sway: 5 + z * 20 + Math.random() * 6, f: 0.5 + Math.random() * 0.7, ph: Math.random() * 6.28,
+        wind: 4 + z * 10, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.9,
+        a: 0.5 + z * 0.45, deep: 2 + Math.random() * 16, melt: 0
       };
     }
     function resize() {
@@ -1361,46 +1794,89 @@
       w = host.clientWidth; h = host.clientHeight;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = count();
+      buildGround();
       flakes = [];
-      for (var i = 0; i < n; i++) flakes.push(flake(true));
+      for (var i = 0, n = count(); i < n; i++) flakes.push(flake(true));
       draw(0);
     }
+    function xAt(f, t) { return f.x + Math.sin(t * f.f + f.ph) * f.sway; }
     function draw(t) {
+      var i, x;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = '#F1EEE8';
-      for (var i = 0; i < flakes.length; i++) {
+      back.forEach(function (b) {
+        ctx.fillStyle = b.c;
+        ctx.beginPath(); ctx.moveTo(0, h);
+        for (x = 0; x <= w + 12; x += 12) ctx.lineTo(x, b.y + Math.sin(x / b.f + b.p) * b.a + Math.sin(x / (b.f * 0.41)) * b.a * 0.3);
+        ctx.lineTo(w + 12, h); ctx.fill();
+      });
+      ctx.fillStyle = snowFill;
+      ctx.beginPath(); ctx.moveTo(0, h);
+      for (i = 0; i < ground.length; i++) ctx.lineTo(i * STEP, ground[i] - pile[i]);
+      ctx.lineTo(w + STEP, h); ctx.fill();
+      ctx.fillStyle = nearFill; // ближний пологий сугроб: снег не выглядит плоским
+      ctx.beginPath(); ctx.moveTo(0, h);
+      for (x = 0; x <= w + 12; x += 12) ctx.lineTo(x, nearY + Math.sin(x / 300 + 4.4) * 16 + Math.sin(x / 120) * 4);
+      ctx.lineTo(w + 12, h); ctx.fill();
+      for (i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        var x = f.x + (still ? 0 : Math.sin(t * f.f + f.ph) * f.sway);
-        ctx.globalAlpha = f.a;
-        ctx.beginPath();
-        ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = f.a * (1 - f.melt);
+        x = xAt(f, t);
+        if (f.img === 'star') {
+          ctx.save(); ctx.translate(x, f.y); ctx.rotate(f.rot);
+          ctx.drawImage(sprites.star, -f.s / 2, -f.s / 2, f.s, f.s);
+          ctx.restore();
+        } else ctx.drawImage(sprites[f.img], x - f.s / 2, f.y - f.s / 2, f.s, f.s);
       }
       ctx.globalAlpha = 1;
+    }
+    function settle(x, size) { // снег лёг: холмик шириной ~7 точек
+      var c = Math.round(x / STEP);
+      for (var k = -3; k <= 3; k++) {
+        var i = c + k;
+        if (pile[i] == null) continue;
+        pile[i] += (limit[i] - pile[i]) * 0.012 * size * (1 - Math.abs(k) / 4);
+      }
     }
     function tick(now) {
       raf = 0;
       if (!visible) return;
-      var dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+      var dt = last ? Math.min((now - last) / 1000, 0.05) : 0, t = now / 1000, i;
       last = now;
-      for (var i = 0; i < flakes.length; i++) {
+      for (i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        f.y += f.vy * dt;
-        f.x += f.wind * dt;
-        if (f.y > h + 6) { flakes[i] = flake(false); }
-        else if (f.x > w + 30) { f.x = -30; }
+        if (f.melt) {
+          f.melt += dt * 2.2;
+          if (f.melt >= 1) flakes[i] = flake(false);
+          continue;
+        }
+        f.y += f.vy * dt; f.x += f.wind * dt; f.rot += f.vr * dt;
+        var x = xAt(f, t), gi = Math.min(ground.length - 1, Math.max(0, Math.round(x / STEP)));
+        if (f.y >= ground[gi] - pile[gi] + f.deep) {
+          f.melt = 0.01;
+          f.x = x; f.sway = 0; // лёг и больше не качается
+          settle(x, f.s);
+        }
       }
-      draw(now / 1000);
+      for (i = 0; i < pile.length; i++) pile[i] *= 1 - 0.02 * dt;
+      draw(t);
       raf = requestAnimationFrame(tick);
     }
     function start() { if (!raf && !still && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
     function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
+    sprites = buildSprites();
     resize();
     var rt = 0;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 150); });
-    if (still) return; // статичный снег уже нарисован
+    window.addEventListener('resize', function () {
+      /* адресная строка на телефоне меняет только высоту окна — снег не пересоздаём */
+      if (host.clientWidth === w && host.clientHeight === h) return;
+      clearTimeout(rt); rt = setTimeout(resize, 150);
+    });
+    /* шрифты и язык меняют высоту блока */
+    if ('ResizeObserver' in window) new ResizeObserver(function () {
+      if (host.clientWidth !== w || host.clientHeight !== h) { clearTimeout(rt); rt = setTimeout(resize, 60); }
+    }).observe(host);
+    if (still) return; // сугробы нарисованы, снег не нужен
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         visible = es[0].isIntersecting;
@@ -1412,15 +1888,15 @@
 
   /* ------------------------------------------------------------------
      Открыто двойным кликом (file://): браузер не открывает index.html
-     в папке сам, поэтому дописываем его к ссылкам вида «landings/», «../#contacts».
-     На GitHub Pages ссылки остаются красивыми: /landings/, /#contacts.
+     в папке сам, поэтому дописываем его к ссылкам вида «landings/», «../contacts/?plan=start».
+     На GitHub Pages ссылки остаются красивыми: /landings/, /contacts/.
      ------------------------------------------------------------------ */
   function fixFileLinks() {
     if (location.protocol !== 'file:') return;
     $$('a[href]').forEach(function (a) {
       var h = a.getAttribute('href');
       if (/^[a-z]+:/i.test(h) || h.charAt(0) === '#') return;
-      var m = /^([^#]*\/)(#.*)?$/.exec(h);
+      var m = /^([^#?]*\/)([#?].*)?$/.exec(h);
       if (m) a.setAttribute('href', m[1] + 'index.html' + (m[2] || ''));
     });
   }
@@ -1436,20 +1912,22 @@
   /* ------------------------------------------------------------------
      Старт
      ------------------------------------------------------------------ */
-  fixFileLinks();
   countProjects();
-  buildFeatured();
+  buildShots();
   buildStacks();
   buildPlans();
   buildFaq();
+  fixFileLinks();
+  initForm();
   applyLang();
   initFaq();
   initScafus();
   initReveal();
+  initDemoLang();
   initCounters();
+  initFolds();
   initLenis();
   initHeader();
-  initDemoLang();
   initHero();
   initStacks();
   initPriceTabs();

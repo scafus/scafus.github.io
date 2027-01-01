@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <!-- страница показывается и по вложенным адресам (/a/b/c): стили и ссылки берём от корня сайта -->
+  <script>if (location.protocol !== 'file:') document.write('<base href="/">');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- GitHub Pages показывает эту страницу по любому несуществующему адресу (например /a/b/c),
        поэтому на сайте все пути считаем от корня: <base href="/">. С диска (file://) — от папки сайта. -->
@@ -43,8 +45,8 @@
           <li><a href="./" data-i18n="nav.home"></a></li>
           <li><a href="landings/" data-i18n="nav.landings"></a></li>
           <li><a href="sites/" data-i18n="nav.sites"></a></li>
-          <li><a href="./#prices" data-i18n="nav.prices"></a></li>
-          <li><a href="./#contacts" data-i18n="nav.contacts"></a></li>
+          <li><a href="prices/" data-i18n="nav.prices"></a></li>
+          <li><a href="contacts/" data-i18n="nav.contacts"></a></li>
         </ul>
       </nav>
 
@@ -54,7 +56,7 @@
           <span class="lang__sep" aria-hidden="true">/</span>
           <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn--lav btn--sm hdr__cta" href="./#contacts" data-i18n="nav.cta"></a>
+        <a class="btn btn--lav btn--sm hdr__cta" href="contacts/" data-i18n="nav.cta"></a>
         <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">
           <span></span><span></span>
         </button>

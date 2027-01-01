@@ -42,7 +42,10 @@
       if (!rm) d.classList.add('motion');
       /* повторный заход в этой вкладке — логотип сразу готов */
       try { if (sessionStorage.getItem('scaf-intro-seen')) d.classList.add('intro-done', 'intro-seen'); } catch (e) {}
-      /* пришли по ссылке на раздел (например, /#prices со страницы «Работы») — без интро */
+      /* старые ссылки на разделы главной, которые переехали на свои страницы */
+      var moved = { '#prices': 'prices/', '#faq': 'prices/#faq', '#process': 'prices/#process', '#contacts': 'contacts/', '#works': 'landings/' }[location.hash];
+      if (moved) { location.replace(location.protocol === 'file:' ? moved.replace('/', '/index.html') : moved); return; }
+      /* пришли по ссылке на раздел — без интро */
       if (location.hash.length > 1 && location.hash !== '#top') d.classList.add('intro-done');
       /* Новогодний режим (снег, сугробы, ёлка в «Знакомьтесь, Скафус»): html.newyear.
          Включается сам с 1 декабря по 14 января по дате на устройстве посетителя.
@@ -73,8 +76,8 @@
           <li><a href="#top" aria-current="page" data-i18n="nav.home"></a></li>
           <li><a href="landings/" data-i18n="nav.landings"></a></li>
           <li><a href="sites/" data-i18n="nav.sites"></a></li>
-          <li><a href="#prices" data-i18n="nav.prices"></a></li>
-          <li><a href="#contacts" data-i18n="nav.contacts"></a></li>
+          <li><a href="prices/" data-i18n="nav.prices"></a></li>
+          <li><a href="contacts/" data-i18n="nav.contacts"></a></li>
         </ul>
       </nav>
 
@@ -84,7 +87,7 @@
           <span class="lang__sep" aria-hidden="true">/</span>
           <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn--lav btn--sm hdr__cta" href="#contacts" data-i18n="nav.cta"></a>
+        <a class="btn btn--lav btn--sm hdr__cta" href="contacts/" data-i18n="nav.cta"></a>
         <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.menu">
           <span></span><span></span>
         </button>
@@ -112,10 +115,51 @@
 
       <div class="scafus scafus--hero" data-pose="hi" data-eager data-wave></div>
 
-      <a class="hero__scroll" href="#about"><span data-i18n="hero.scroll"></span><i aria-hidden="true"></i></a>
+      <a class="hero__scroll" href="#sections"><span data-i18n="hero.scroll"></span><i aria-hidden="true"></i></a>
     </section>
 
-    <!-- ============ 3. Кто мы ============ -->
+    <!-- ============ 3. Три перехода: лендинги, сайты, цены ============
+         Превью работ — featured в content.js, цена «от» — первый пакет в plans -->
+    <div class="gates" id="sections">
+      <article class="gate gate--landings light">
+        <div class="container gate__in">
+          <div class="gate__text">
+            <h2 class="gate__title"><a class="gate__link" href="landings/" data-i18n="prices.tab.landing"></a></h2>
+            <p class="gate__desc" data-i18n="gate.landings.d"></p>
+            <span class="btn gate__btn" aria-hidden="true"><span data-i18n="gate.landings.a"></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+            <p class="gate__note"><span data-i18n="gate.shots"></span> <span data-shot-names="landing"></span></p>
+          </div>
+          <div class="gate__shots" data-shots="landing" aria-hidden="true"></div>
+        </div>
+      </article>
+      <article class="gate gate--sites dark dark--2">
+        <div class="container gate__in">
+          <div class="gate__text">
+            <h2 class="gate__title"><a class="gate__link" href="sites/" data-i18n="prices.tab.multi"></a></h2>
+            <p class="gate__desc" data-i18n="gate.sites.d"></p>
+            <span class="btn gate__btn" aria-hidden="true"><span data-i18n="gate.sites.a"></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+            <p class="gate__note"><span data-i18n="gate.shots"></span> <span data-shot-names="multi"></span></p>
+          </div>
+          <div class="gate__shots" data-shots="multi" aria-hidden="true"></div>
+        </div>
+      </article>
+      <article class="gate gate--prices">
+        <div class="container gate__in">
+          <div class="gate__text">
+            <h2 class="gate__title"><a class="gate__link" href="prices/" data-i18n="prices.h1"></a></h2>
+            <p class="gate__desc" data-i18n="gate.prices.d"></p>
+            <span class="btn gate__btn" aria-hidden="true"><span data-i18n="gate.prices.a"></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+          </div>
+          <div class="gate__sum">
+            <div class="scafus scafus--gate" data-pose="hat-briefcase" data-shadow></div>
+            <p class="gate__from" data-from="landing"></p>
+            <p class="gate__cap" data-i18n="gate.prices.cap"></p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ 4. Кто мы ============ -->
     <section class="about light" id="about" aria-labelledby="about-title">
       <div class="container about__grid">
         <div class="about__text">
@@ -148,7 +192,7 @@
       </div>
     </section>
 
-    <!-- ============ 4. Почему с нами ============ -->
+    <!-- ============ 5. Почему с нами ============ -->
     <section class="why dark" aria-labelledby="why-title">
       <div class="container">
         <p class="eyebrow" data-i18n="why.eyebrow"></p>
@@ -188,137 +232,9 @@
       </div>
     </section>
 
-    <!-- ============ 5. Работы ============ -->
-    <section class="works light light--2" id="works" aria-labelledby="works-title">
-      <div class="container">
-        <div class="works__head">
-          <div class="works__title">
-            <div>
-              <p class="eyebrow" data-i18n="works.eyebrow"></p>
-              <h2 class="h2 reveal" id="works-title" data-i18n="works.title"></h2>
-              <p class="works__note reveal" data-i18n="works.note"></p>
-            </div>
-            <div class="scafus scafus--works-jump" data-pose="jump-laptop"></div>
-          </div>
-          <p class="lead works__sub reveal" data-i18n="works.sub"></p>
-        </div>
-
-        <!-- Две колонки (на телефоне — одна под другой). Карточки генерируются
-             из content.js: какие работы показать — featured.landing и featured.multi -->
-        <div class="wcols">
-          <div class="wcol">
-            <h3 class="wcol__title reveal" data-i18n="works.colLandings"></h3>
-            <ul class="cgrid" data-featured="landing"></ul>
-            <a class="btn btn--dark wcol__all" href="landings/" data-i18n="works.allLandings"></a>
-          </div>
-          <div class="wcol">
-            <h3 class="wcol__title reveal" data-i18n="works.colSites"></h3>
-            <ul class="cgrid" data-featured="multi"></ul>
-            <a class="btn btn--dark wcol__all" href="sites/" data-i18n="works.allSites"></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 6. Как работаем ============ -->
-    <section class="process light" id="process" aria-labelledby="process-title">
-      <div class="container">
-        <p class="eyebrow" data-i18n="process.eyebrow"></p>
-        <h2 class="h2 reveal" id="process-title" data-i18n="process.title"></h2>
-
-        <div class="steps">
-          <div class="steps__track" aria-hidden="true"><span class="steps__line" id="stepsLine"></span></div>
-          <ol class="steps__list">
-            <li class="step">
-              <div class="step__pic"><div class="scafus scafus--step" data-pose="question"></div></div>
-              <span class="step__dot" aria-hidden="true"></span>
-              <span class="step__num">01</span>
-              <h3 class="h3" data-i18n="process.1.t"></h3>
-              <p data-i18n="process.1.d"></p>
-            </li>
-            <li class="step">
-              <div class="step__pic"><div class="scafus scafus--step" data-pose="hat-laptop"></div></div>
-              <span class="step__dot" aria-hidden="true"></span>
-              <span class="step__num">02</span>
-              <h3 class="h3" data-i18n="process.2.t"></h3>
-              <p data-i18n="process.2.d"></p>
-            </li>
-            <li class="step">
-              <div class="step__pic"><div class="scafus scafus--step" data-pose="stand"></div></div>
-              <span class="step__dot" aria-hidden="true"></span>
-              <span class="step__num">03</span>
-              <h3 class="h3" data-i18n="process.3.t"></h3>
-              <p data-i18n="process.3.d"></p>
-            </li>
-            <li class="step">
-              <div class="step__pic"><div class="scafus scafus--step" data-pose="jump-laptop"></div></div>
-              <span class="step__dot" aria-hidden="true"></span>
-              <span class="step__num">04</span>
-              <h3 class="h3" data-i18n="process.4.t"></h3>
-              <p data-i18n="process.4.d"></p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 7. Цены ============ -->
-    <section class="prices dark" id="prices" aria-labelledby="prices-title">
-      <div class="container">
-        <div class="prices__head">
-          <div>
-            <p class="eyebrow" data-i18n="prices.eyebrow"></p>
-            <h2 class="h2 reveal" id="prices-title" data-i18n="prices.title"></h2>
-          </div>
-          <p class="lead reveal" data-i18n="prices.sub"></p>
-        </div>
-        <!-- Переключатель: пакеты лендингов / многостраничных сайтов (логика — initPriceTabs в main.js) -->
-        <div class="ptabs" id="priceTabs" role="tablist" data-i18n-aria="prices.tabs">
-          <button type="button" class="ptabs__tab" role="tab" id="ptab-landing" aria-controls="ppanel-landing" aria-selected="true" data-i18n="prices.tab.landing"></button>
-          <button type="button" class="ptabs__tab" role="tab" id="ptab-multi" aria-controls="ppanel-multi" aria-selected="false" data-i18n="prices.tab.multi"></button>
-        </div>
-        <p class="prices__launch reveal"><span class="prices__launch-dot" aria-hidden="true"></span><span data-i18n="prices.launch"></span></p>
-        <!-- Тарифы генерируются из content.js: plans и plansMulti -->
-        <div class="ptabs__panel" id="ppanel-landing" role="tabpanel" aria-labelledby="ptab-landing">
-          <ul class="plans" data-plans="landing"></ul>
-        </div>
-        <div class="ptabs__panel" id="ppanel-multi" role="tabpanel" aria-labelledby="ptab-multi" hidden>
-          <ul class="plans" data-plans="multi"></ul>
-        </div>
-        <p class="prices__legal reveal"><span class="prices__legal-ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span data-i18n="prices.legal"></span></p>
-        <p class="prices__note" data-i18n="prices.note"></p>
-      </div>
-    </section>
-
-    <!-- ============ 8. В каждом пакете ============ -->
-    <section class="pack light" aria-labelledby="pack-title">
-      <div class="container">
-        <p class="eyebrow" data-i18n="pack.eyebrow"></p>
-        <h2 class="h2 reveal" id="pack-title" data-i18n="pack.title"></h2>
-        <ul class="pack__grid">
-          <li class="pack__item reveal">
-            <span class="pack__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 22c6 0 6-12 13-12s7 12 13 12"/></svg></span>
-            <h3 class="h3" data-i18n="pack.1.t"></h3><p data-i18n="pack.1.d"></p>
-          </li>
-          <li class="pack__item reveal">
-            <span class="pack__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M11 17l3.5 3.5L21.5 12"/></svg></span>
-            <h3 class="h3" data-i18n="pack.2.t"></h3><p data-i18n="pack.2.d"></p>
-          </li>
-          <li class="pack__item reveal">
-            <span class="pack__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 26l3-8L22 5l5 5L14 23z"/><path d="M19 8l5 5"/></svg></span>
-            <h3 class="h3" data-i18n="pack.3.t"></h3><p data-i18n="pack.3.d"></p>
-          </li>
-          <li class="pack__item reveal">
-            <span class="pack__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 8h22v14H13l-6 5v-5H5z"/></svg></span>
-            <h3 class="h3" data-i18n="pack.4.t"></h3><p data-i18n="pack.4.d"></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ 9. Знакомьтесь, Скафус ============ -->
+    <!-- ============ 6. Знакомьтесь, Скафус ============ -->
     <section class="meet dark dark--2" aria-labelledby="meet-title">
-      <!-- Новогоднее: снег (canvas), сугробы и ёлка — видны только при html.newyear -->
+      <!-- Новогоднее: снег и сугробы (canvas) и ёлка — видны только при html.newyear -->
       <canvas class="ny-snow" id="nySnow" aria-hidden="true"></canvas>
       <div class="container">
         <div class="meet__head">
@@ -326,48 +242,50 @@
           <p class="lead reveal" data-i18n="meet.sub"></p>
         </div>
         <!-- Сценка: Скафус выходит слева, машет, зевает и засыпает. Клик — смена образа.
-             Вся логика — initMeetScene() в main.js, кадры — assets/scafus-anim/ -->
+             Вся логика — initMeetScene() в main.js, кадры — assets/scafus-anim-v2/ -->
         <div class="mscene" id="mscene">
-          <!-- сугробы: слева, по центру (на нём стоит/спит Скафус) и большой справа под ёлкой -->
-          <svg class="ny-drifts" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <!-- ёлка в стиле Скафуса: толстая обводка, снег на ветках, шары, огоньки мерцают -->
+          <svg class="ny-tree" viewBox="0 0 160 222" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="nySnowFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#F1EEE8"/>
-                <stop offset=".55" stop-color="#F1EEE8" stop-opacity=".95"/>
-                <stop offset="1" stop-color="#F1EEE8" stop-opacity="0"/>
+              <linearGradient id="nyGreen" x1="0" y1="0" x2="1" y2=".35">
+                <stop offset="0" stop-color="#4CC98A"/><stop offset=".45" stop-color="#27A569"/><stop offset="1" stop-color="#0F6444"/>
               </linearGradient>
-              <linearGradient id="nySnowShade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#B9A3FF" stop-opacity=".35"/>
-                <stop offset="1" stop-color="#B9A3FF" stop-opacity="0"/>
-              </linearGradient>
+              <clipPath id="nyT0"><path d="M80 96C100 128 124 160 150 184Q141 196 128 189Q118 203 104 194Q92 207 80 197Q68 207 56 194Q42 203 32 189Q19 196 10 184C36 160 60 128 80 96Z"/></clipPath>
+              <clipPath id="nyT1"><path d="M80 60C96 88 114 112 134 132Q126 143 114 137Q104 149 92 141Q86 148 80 143Q74 148 68 141Q56 149 46 137Q34 143 26 132C46 112 64 88 80 60Z"/></clipPath>
+              <clipPath id="nyT2"><path d="M80 24C90 48 104 68 118 84Q111 94 100 89Q91 99 80 91Q69 99 60 89Q49 94 42 84C56 68 70 48 80 24Z"/></clipPath>
             </defs>
-            <path class="ny-drifts__shade" d="M0 64 C30 52 70 36 150 33 C215 30 255 36 300 31 C345 26 370 25 400 25 L600 25 C640 25 680 31 720 27 C780 11 890 3 955 21 C982 34 995 50 1000 64 Z"/>
-            <path class="ny-drifts__snow" d="M0 64 C30 50 70 32 150 28 C215 25 255 31 300 26 C345 21 370 20 400 20 L600 20 C640 20 680 26 720 22 C780 6 890 -2 955 16 C982 30 995 48 1000 64 Z"/>
-          </svg>
-          <!-- ёлка в стиле Скафуса: толстая обводка, звезда, огоньки (жёлтые и сиреневые) -->
-          <svg class="ny-tree" viewBox="0 0 160 220" aria-hidden="true" focusable="false">
-            <rect class="ny-tree__trunk" x="69" y="186" width="22" height="26" rx="4"/>
-            <path class="ny-tree__tier" d="M80 92 L148 188 Q80 204 12 188 Z"/>
-            <path class="ny-tree__tier" d="M80 58 L132 134 Q80 148 28 134 Z"/>
-            <path class="ny-tree__tier" d="M80 28 L116 90 Q80 100 44 90 Z"/>
-            <path class="ny-tree__garland" d="M30 168 Q82 186 136 160"/>
-            <path class="ny-tree__garland" d="M42 122 Q84 136 120 112"/>
-            <path class="ny-tree__garland" d="M56 80 Q84 90 106 72"/>
-            <g class="ny-tree__lights">
-              <circle cx="36" cy="171" r="5" class="is-warm" style="--d:0s"/>
-              <circle cx="58" cy="177" r="5" class="is-lav" style="--d:.6s"/>
-              <circle cx="82" cy="178" r="5" class="is-warm" style="--d:1.2s"/>
-              <circle cx="106" cy="174" r="5" class="is-lav" style="--d:.3s"/>
-              <circle cx="128" cy="165" r="5" class="is-warm" style="--d:.9s"/>
-              <circle cx="48" cy="126" r="4.5" class="is-lav" style="--d:1.5s"/>
-              <circle cx="70" cy="131" r="4.5" class="is-warm" style="--d:.4s"/>
-              <circle cx="93" cy="129" r="4.5" class="is-lav" style="--d:1s"/>
-              <circle cx="114" cy="117" r="4.5" class="is-warm" style="--d:1.7s"/>
-              <circle cx="62" cy="83" r="4" class="is-warm" style="--d:.8s"/>
-              <circle cx="84" cy="85" r="4" class="is-lav" style="--d:.2s"/>
-              <circle cx="101" cy="76" r="4" class="is-warm" style="--d:1.3s"/>
+            <rect class="ny-tree__trunk" x="68" y="188" width="24" height="28" rx="4"/>
+            <path class="ny-tree__tier" d="M80 96C100 128 124 160 150 184Q141 196 128 189Q118 203 104 194Q92 207 80 197Q68 207 56 194Q42 203 32 189Q19 196 10 184C36 160 60 128 80 96Z"/>
+            <g clip-path="url(#nyT0)"><path class="ny-tree__snow" d="M4 190C26 166 42 146 56 120L66 138Q56 142 58 154Q46 156 46 168Q34 168 32 180Q18 182 14 196Z"/><path class="ny-tree__snow" d="M156 190C136 170 122 152 110 132L104 146Q114 148 112 160Q124 160 126 172Q138 172 142 190Z"/><path class="ny-tree__wire" d="M10 150Q80 186 150 146"/></g>
+            <path class="ny-tree__edge" d="M80 96C100 128 124 160 150 184Q141 196 128 189Q118 203 104 194Q92 207 80 197Q68 207 56 194Q42 203 32 189Q19 196 10 184C36 160 60 128 80 96Z"/>
+            <path class="ny-tree__tier" d="M80 60C96 88 114 112 134 132Q126 143 114 137Q104 149 92 141Q86 148 80 143Q74 148 68 141Q56 149 46 137Q34 143 26 132C46 112 64 88 80 60Z"/>
+            <g clip-path="url(#nyT1)"><path class="ny-tree__snow" d="M140 140C118 118 104 98 94 76L88 90Q98 94 96 106Q108 106 108 118Q122 120 124 136Z"/><path class="ny-tree__wire" d="M20 99Q80 127 140 97"/></g>
+            <path class="ny-tree__edge" d="M80 60C96 88 114 112 134 132Q126 143 114 137Q104 149 92 141Q86 148 80 143Q74 148 68 141Q56 149 46 137Q34 143 26 132C46 112 64 88 80 60Z"/>
+            <path class="ny-tree__tier" d="M80 24C90 48 104 68 118 84Q111 94 100 89Q91 99 80 91Q69 99 60 89Q49 94 42 84C56 68 70 48 80 24Z"/>
+            <g clip-path="url(#nyT2)"><path class="ny-tree__snow" d="M34 92C54 70 66 50 76 28L84 42Q72 46 74 58Q62 60 62 72Q52 74 48 90Z"/><path class="ny-tree__wire" d="M40 55Q80 72 120 50"/></g>
+            <path class="ny-tree__edge" d="M80 24C90 48 104 68 118 84Q111 94 100 89Q91 99 80 91Q69 99 60 89Q49 94 42 84C56 68 70 48 80 24Z"/>
+            <g>
+              <g><circle class="ny-tree__ball" cx="43" cy="172" r="6.5" fill="#F0384F"/><circle cx="40.9" cy="169.7" r="1.7" fill="#fff" opacity=".85"/></g>
+              <g><circle class="ny-tree__ball" cx="78" cy="182" r="6.5" fill="#B9A3FF"/><circle cx="75.9" cy="179.7" r="1.7" fill="#fff" opacity=".85"/></g>
+              <g><circle class="ny-tree__ball" cx="114" cy="174" r="6.5" fill="#FFC94D"/><circle cx="111.9" cy="171.7" r="1.7" fill="#fff" opacity=".85"/></g>
+              <g><circle class="ny-tree__ball" cx="60" cy="126" r="6" fill="#FFC94D"/><circle cx="58.0" cy="123.8" r="1.6" fill="#fff" opacity=".85"/></g>
+              <g><circle class="ny-tree__ball" cx="98" cy="129" r="6" fill="#F0384F"/><circle cx="96.0" cy="126.8" r="1.6" fill="#fff" opacity=".85"/></g>
+              <g><circle class="ny-tree__ball" cx="70" cy="78" r="5.2" fill="#B9A3FF"/><circle cx="68.3" cy="76.1" r="1.4" fill="#fff" opacity=".85"/></g>
+              <g><circle class="ny-tree__ball" cx="93" cy="80" r="5.2" fill="#F0384F"/><circle cx="91.3" cy="78.1" r="1.4" fill="#fff" opacity=".85"/></g>
             </g>
-            <polygon class="ny-tree__star" points="80,4 84.4,15.9 96.2,16.7 87.1,24.3 90,35.8 80,29.5 70,35.8 72.9,24.3 63.8,16.7 75.6,15.9"/>
+            <g class="ny-tree__lights">
+              <circle cx="42" cy="160" r="3" style="--d:0s"/>
+              <circle cx="62" cy="165" r="3" style="--d:0.7s"/>
+              <circle cx="97" cy="165" r="3" style="--d:1.3s"/>
+              <circle cx="118" cy="158" r="3" style="--d:0.4s"/>
+              <circle cx="56" cy="111" r="3" style="--d:1s"/>
+              <circle cx="80" cy="113" r="3" style="--d:0.2s"/>
+              <circle cx="104" cy="109" r="3" style="--d:1.6s"/>
+              <circle cx="70" cy="62" r="3" style="--d:0.9s"/>
+              <circle cx="90" cy="61" r="3" style="--d:0.5s"/>
+            </g>
+            <polygon class="ny-tree__star" points="80,2 85.2,15.6 99.6,16.4 88.4,25.4 92.2,39.4 80,31.5 67.8,39.4 71.6,25.4 60.4,16.4 74.8,15.6"/>
+            <path class="ny-tree__base" d="M44 222Q50 208 66 210Q78 202 92 209Q110 206 116 222Z"/>
           </svg>
           <div class="mscene__actor" id="msActor">
             <span class="mscene__shadow" aria-hidden="true"></span>
@@ -385,26 +303,13 @@
       </div>
     </section>
 
-    <!-- ============ 9½. FAQ ============ -->
-    <section class="faq light" id="faq" aria-labelledby="faq-title">
-      <div class="container faq__grid">
-        <div class="faq__head">
-          <p class="eyebrow" data-i18n="faq.eyebrow"></p>
-          <h2 class="h2 reveal" id="faq-title" data-i18n="faq.title"></h2>
-          <div class="faq__pic"><div class="scafus scafus--faq" data-pose="question"></div></div>
-        </div>
-        <!-- Вопросы и ответы генерируются из content.js (ключи faq.N.q / faq.N.a) -->
-        <div class="faq__list" id="faqList"></div>
-      </div>
-    </section>
-
-    <!-- ============ 10. CTA ============ -->
-    <section class="cta" id="contacts" aria-labelledby="cta-title">
+    <!-- ============ 7. Призыв написать ============ -->
+    <section class="cta" id="write" aria-labelledby="cta-title">
       <div class="container cta__grid">
         <div class="cta__text">
           <h2 class="cta__title reveal" id="cta-title" data-i18n="cta.title"></h2>
           <p class="cta__sub reveal" data-i18n="cta.sub"></p>
-          <ul class="contacts" id="contacts-list"></ul>
+          <ul class="contacts contacts--row" id="contacts-list" data-form="contacts/"></ul>
         </div>
         <!-- Мы вдвоём: сначала peace, через 0.15 с — laptop-sit -->
         <div class="cta__duo">
@@ -415,7 +320,7 @@
     </section>
   </main>
 
-  <!-- ============ 11. Футер ============ -->
+  <!-- ============ 8. Футер ============ -->
   <footer class="ftr dark">
     <div class="container ftr__in">
       <div class="ftr__brand">

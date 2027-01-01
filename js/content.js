@@ -15,6 +15,11 @@ window.SCAF_CONTENT = {
     /* url '#' = контакт ещё не готов (покажется пометка «скоро») */
   ],
 
+  /* ---------- Форма заявки (страница contacts/), сервис Web3Forms.
+     accessKey — ключ с web3forms.com, привязанный к scafus.studio@gmail.com: на эту почту придут письма.
+     Пока ключ пустой, форма честно просит написать в Telegram. ---------- */
+  form: { accessKey: '994bc21f-3515-48d0-982d-4ef2bfd11b15' },
+
   /* ---------- Кейсы. url — живой сайт, открывается в новой вкладке.
      urlEn — если у работы есть отдельный английский адрес, он откроется с английской версии сайта.
      type: 'landing' — лендинг, 'multi' — многостраничный сайт, 'logo' — логотип.
@@ -103,10 +108,9 @@ window.SCAF_CONTENT = {
     }
   ],
 
-  /* ---------- Какие кейсы показывать на главной (по id, в этом порядке):
-     landing — левая колонка (до 3 работ), multi — правая.
-     Если в multi одна работа, под ней стоит карточка «Следующий проект — ваш». ---------- */
-  featured: { landing: ['orbi', 'se1', 'form'], multi: ['vamo', 'blush', 'tish', 'emal'] },
+  /* ---------- Превью работ на главной (по id): первая — крупно, вторая — поверх неё.
+     landing — переход «Лендинги», multi — переход «Многостраничные сайты». ---------- */
+  featured: { landing: ['orbi', 'se1'], multi: ['vamo', 'blush'] },
 
   /* ---------- Цены. В RU главная цена в рублях, в EN — в долларах.
      rubOld/usdOld — обычная цена (зачёркнутая), rub/usd — стартовая цена со скидкой.
@@ -115,60 +119,72 @@ window.SCAF_CONTENT = {
     {
       id: 'start', pose: 'hat-selfie', rub: '15 000 ₽', usd: '$185', rubOld: '20 000 ₽', usdOld: '$245', rubSave: '−5 000 ₽', usdSave: '−$60', popular: false,
       ru: { name: 'Старт', note: 'Быстрый и аккуратный лендинг',
-            features: ['До 5 секций', 'Адаптив под телефон', 'Анимации появления', 'Форма заявки', '1 круг правок'],
+            features: ['До 5 секций', 'Адаптив под телефон', 'Анимации появления', 'Форма заявки'],
+            revs: '1 круг',
             term: '~5 дней' },
       en: { name: 'Start', note: 'A quick, neat landing page',
-            features: ['Up to 5 sections', 'Mobile-ready layout', 'Reveal animations', 'Lead form', '1 round of revisions'],
+            features: ['Up to 5 sections', 'Mobile-ready layout', 'Reveal animations', 'Lead form'],
+            revs: '1 round',
             term: '~5 days' }
     },
     {
       id: 'standard', pose: 'hat-briefcase', rub: '30 000 ₽', usd: '$365', rubOld: '35 000 ₽', usdOld: '$425', rubSave: '−5 000 ₽', usdSave: '−$60', popular: true,
       ru: { name: 'Стандарт', note: 'Сайт с характером под ваш бренд',
-            features: ['До 10 секций', 'Уникальный дизайн', 'Анимации при скролле', 'RU / EN', '2 круга правок'],
+            features: ['До 10 секций', 'Уникальный дизайн', 'Анимации при скролле', 'RU / EN'],
+            revs: '2 круга',
             term: '~10 дней' },
       en: { name: 'Standard', note: 'A site with character, made for your brand',
-            features: ['Up to 10 sections', 'Unique design', 'Scroll animations', 'RU / EN', '2 rounds of revisions'],
+            features: ['Up to 10 sections', 'Unique design', 'Scroll animations', 'RU / EN'],
+            revs: '2 rounds',
             term: '~10 days' }
     },
     {
       id: 'premium', pose: 'round', rub: '50 000 ₽', usd: '$600', rubOld: '55 000 ₽', usdOld: '$660', rubSave: '−5 000 ₽', usdSave: '−$60', popular: false,
       ru: { name: 'Премиум', note: 'Когда нужен вау-эффект',
-            features: ['Всё из Стандарта', 'Wow-интро или 3D', 'Скорость и SEO-база', '3 круга правок', 'Помощь с запуском'],
+            features: ['Всё из Стандарта', 'Wow-интро или 3D', 'Скорость и SEO-база', 'Помощь с запуском'],
+            revs: '3 круга',
             term: '~14–20 дней' },
       en: { name: 'Premium', note: 'When you need a wow effect',
-            features: ['Everything in Standard', 'Wow intro or 3D', 'Speed & SEO basics', '3 rounds of revisions', 'Launch support'],
+            features: ['Everything in Standard', 'Wow intro or 3D', 'Speed & SEO basics', 'Launch support'],
+            revs: '3 rounds',
             term: '~14–20 days' }
     }
   ],
 
-  /* ---------- Цены многостраничных сайтов (страница sites/ и вкладка на главной).
+  /* ---------- Цены многостраничных сайтов (вторая вкладка на странице prices/).
      Устроены так же, как plans выше. ---------- */
   plansMulti: [
     {
       id: 'm-card', pose: 'phone', rub: '35 000 ₽', usd: '$430', rubOld: '40 000 ₽', usdOld: '$490', rubSave: '−5 000 ₽', usdSave: '−$60', popular: false,
       ru: { name: 'Визитка', note: 'Компактный сайт о вас и ваших услугах',
-            features: ['До 5 страниц', 'Адаптив под телефон', 'Анимации появления', 'Форма заявки', '1 круг правок'],
+            features: ['До 5 страниц', 'Адаптив под телефон', 'Анимации появления', 'Форма заявки'],
+            revs: '1 круг',
             term: '~10 дней' },
       en: { name: 'Showcase', note: 'A compact site about you and your services',
-            features: ['Up to 5 pages', 'Mobile-ready layout', 'Reveal animations', 'Lead form', '1 round of revisions'],
+            features: ['Up to 5 pages', 'Mobile-ready layout', 'Reveal animations', 'Lead form'],
+            revs: '1 round',
             term: '~10 days' }
     },
     {
       id: 'm-business', pose: 'hat-laptop', rub: '65 000 ₽', usd: '$800', rubOld: '70 000 ₽', usdOld: '$860', rubSave: '−5 000 ₽', usdSave: '−$60', popular: true,
       ru: { name: 'Бизнес', note: 'Полноценный сайт для растущего бизнеса',
-            features: ['До 10 страниц', 'Уникальный дизайн', 'Анимации при скролле', 'RU / EN', 'Базовое SEO', '2 круга правок'],
+            features: ['До 10 страниц', 'Уникальный дизайн', 'Анимации при скролле', 'RU / EN', 'Базовое SEO'],
+            revs: '2 круга',
             term: '~20 дней' },
       en: { name: 'Business', note: 'A full website for a growing business',
-            features: ['Up to 10 pages', 'Unique design', 'Scroll animations', 'RU / EN', 'SEO basics', '2 rounds of revisions'],
+            features: ['Up to 10 pages', 'Unique design', 'Scroll animations', 'RU / EN', 'SEO basics'],
+            revs: '2 rounds',
             term: '~20 days' }
     },
     {
       id: 'm-premium', pose: 'cube-glasses', rub: '100 000 ₽', usd: '$1,235', rubOld: '105 000 ₽', usdOld: '$1,295', rubSave: '−5 000 ₽', usdSave: '−$60', popular: false,
       ru: { name: 'Премиум', note: 'Большой сайт с вау-эффектом',
-            features: ['До 15 страниц', 'Wow-интро или 3D', 'Каталог или блог', 'Скорость и SEO', '3 круга правок', 'Помощь с запуском'],
+            features: ['До 15 страниц', 'Wow-интро или 3D', 'Каталог или блог', 'Скорость и SEO', 'Помощь с запуском'],
+            revs: '3 круга',
             term: '~30 дней' },
       en: { name: 'Premium', note: 'A large website with a wow effect',
-            features: ['Up to 15 pages', 'Wow intro or 3D', 'Catalogue or blog', 'Speed & SEO', '3 rounds of revisions', 'Launch support'],
+            features: ['Up to 15 pages', 'Wow intro or 3D', 'Catalogue or blog', 'Speed & SEO', 'Launch support'],
+            revs: '3 rounds',
             term: '~30 days' }
     }
   ],
@@ -218,15 +234,78 @@ window.SCAF_CONTENT = {
       'hero.meta': 'Дизайн · Анимации · Разработка · RU / EN',
       'hero.scroll': 'Листайте',
 
+      /* Главная: три перехода */
+      'gate.landings.d': 'Одна страница, которая рассказывает о главном и ведёт к заявке.',
+      'gate.landings.a': 'Смотреть лендинги',
+      'gate.sites.d': 'Каталог, меню, запись и заказ на отдельных страницах, но в одном характере.',
+      'gate.sites.a': 'Смотреть сайты',
+      'gate.prices.d': 'Шесть пакетов: что входит, сколько правок и какой срок.',
+      'gate.prices.a': 'Открыть прайс',
+      'gate.prices.cap': 'лендинг «Старт», стартовая цена',
+      'gate.shots': 'На превью концепт-проекты:',
+      'from': 'от',
+
+      /* Переход к прайсу внизу страниц работ */
+      'band.landings.t': 'Сколько стоит лендинг',
+      'band.sites.t': 'Сколько стоит многостраничный сайт',
+      'band.d': 'Три пакета с фиксированной ценой до старта.',
+      'band.a': 'Сравнить пакеты',
+
+      /* Страница цен */
+      'meta.prices.title': 'Цены на сайты — SCAFUS.',
+      'meta.prices.desc': 'Пакеты и цены студии SCAFUS: лендинги от 15 000 ₽, многостраничные сайты от 35 000 ₽. Что входит, сколько правок и какой срок.',
+      'prices.h1': 'Цены',
+      'prices.revs': 'Правки',
+      'pay.title': 'Оплата двумя частями',
+      'pay.1.t': 'до старта',
+      'pay.1.d': 'Предоплата. После неё начинаем работу.',
+      'pay.2.t': 'после приёмки',
+      'pay.2.d': 'Когда вы приняли готовый сайт.',
+
+      /* Страница контактов */
+      'meta.contacts.title': 'Контакты и заявка — SCAFUS.',
+      'meta.contacts.desc': 'Оставьте заявку на сайт или напишите студии SCAFUS в Telegram и на почту. Отвечаем в течение дня.',
+      'contacts.title': 'Расскажите о проекте',
+      'contacts.sub': 'Обсуждение бесплатное. Предложим характер, сроки и цену.',
+      'contacts.direct': 'Или напишите напрямую',
+      'form.aria': 'Заявка на сайт',
+      'form.name': 'Как вас зовут',
+      'form.contact': 'Telegram или телефон',
+      'form.contactHint': 'Например, @username или +7 900 000-00-00',
+      'form.type': 'Какой сайт нужен',
+      'form.type.landing': 'Лендинг',
+      'form.type.multi': 'Многостраничный',
+      'form.type.unknown': 'Не знаю',
+      'form.plan': 'Пакет',
+      'form.plan.none': 'Пока не знаю',
+      'form.msg': 'Пара слов о задаче',
+      'form.optional': 'необязательно',
+      'form.consent': 'Даю согласие на обработку данных, как описано в',
+      'form.consentLink': 'политике конфиденциальности',
+      'form.send': 'Оставить заявку',
+      'form.where': 'форма на сайте',
+      'form.sending': 'Отправляем…',
+      'form.ok': 'Заявка отправлена, ответим в течение дня',
+      'form.okPlan': 'Пакет:',
+      'form.again': 'Отправить ещё одну',
+      'form.err.name': 'Напишите, как к вам обращаться.',
+      'form.err.contact': 'Оставьте Telegram или телефон, иначе мы не сможем ответить.',
+      'form.err.contactBad': 'Не похоже на Telegram или телефон. Пример: @username или +7 900 000-00-00.',
+      'form.err.consent': 'Без согласия мы не можем принять заявку.',
+      'form.err.send': 'Не получилось отправить заявку. Текст сохранился: попробуйте ещё раз или напишите в Telegram.',
+      'form.err.net': 'Сервис не ответил, и мы не знаем, дошла ли заявка. Проверьте интернет и попробуйте ещё раз или напишите в Telegram.',
+      'form.err.limit': 'Слишком много попыток подряд. Подождите пару минут или напишите в Telegram.',
+      'form.err.off': 'Форма ещё не подключена. Напишите нам в Telegram, ответим там.',
+
       'about.eyebrow': 'Кто мы',
       'about.title': 'Двое ребят, которые делают сайты так, чтобы их хотелось листать.',
       'about.text': 'Привет, мы Фуган и Аид. Сайт вам делают те же двое, с кем вы переписываетесь: без посредников, без пересказов и без потерянных правок. Вы говорите, что нужно, а мы сразу показываем, как это может выглядеть.',
       'about.stat1': 'проектов в портфолио',
       'about.stat2': 'каждый сайт на двух языках',
       'about.stat3': 'уникальный дизайн, без шаблонов',
-
       'why.eyebrow': 'Почему с нами',
       'why.title': 'Сайт, который запоминают',
+
       'why.1.t': 'Свой характер',
       'why.1.d': 'Никаких шаблонов: под каждый проект придумываем свой визуальный язык, шрифты и настроение.',
       'why.2.t': 'Живые анимации',
@@ -237,14 +316,6 @@ window.SCAF_CONTENT = {
       'why.4.d': 'RU и EN из коробки: переключатель без перезагрузки и тексты, которые звучат естественно на обоих.',
       'why.4.switch': 'Язык этой карточки',
 
-      'works.eyebrow': 'Работы',
-      'works.title': 'Каждый сайт — свой характер',
-      'works.sub': 'Каждый проект звучит по-своему. Здесь — часть работ, все остальные — в разделах «Лендинги» и «Многостраничные сайты».',
-      'works.allLandings': 'Все лендинги →',
-      'works.allSites': 'Все многостраничные →',
-      'works.colLandings': 'Лендинги',
-      'works.colSites': 'Многостраничные сайты',
-      'works.next': 'Следующий проект — ваш',
       /* карточка-приглашение в стопке на странице sites/ */
       'works.inviteTitle': 'Следующий проект — ваш',
       'works.inviteText': 'Расскажите о задаче — предложим характер, сроки и цену. Здесь появится ваш сайт.',
@@ -265,7 +336,7 @@ window.SCAF_CONTENT = {
       'lp.sub': 'Одна страница, которая продаёт: яркий первый экран, живые анимации и понятный путь к заявке. Ниже — наши лендинги и сколько стоит такой же.',
       'sp.eyebrow': 'Работы',
       'sp.title': 'Многостраничные сайты',
-      'sp.sub': 'Когда одного экрана мало: меню, каталог, блог, адреса и заказ — на нескольких страницах, но в одном характере. Ниже — наши работы и пакеты.',
+      'sp.sub': 'Когда одного экрана мало: меню, каталог, блог, адреса и заказ — на нескольких страницах, но в одном характере. Ниже — наши работы и цены.',
       'prices.tabs': 'Тип сайта',
       'prices.tab.landing': 'Лендинги',
       'prices.tab.multi': 'Многостраничные сайты',
@@ -295,11 +366,10 @@ window.SCAF_CONTENT = {
       'process.4.d': 'Вносим правки, проверяем на устройствах, помогаем выложить сайт и подключить домен.',
 
       'prices.eyebrow': 'Цены',
-      'prices.title': 'Понятные пакеты',
       'prices.sub': 'Фиксированная цена до старта. Нужно что-то особенное — обсудим.',
       'prices.popular': '★ Популярный',
       'prices.term': 'Срок',
-      'prices.cta': 'Обсудить',
+      'prices.cta': 'Оставить заявку',
       'prices.legal': 'Работаем официально: на каждую оплату — чек самозанятого',
       'prices.launch': 'Мы только начинаем — поэтому первые проекты делаем по стартовым ценам',
       'prices.oldLabel': 'Обычная цена',
@@ -344,7 +414,7 @@ window.SCAF_CONTENT = {
       'cta.title': 'Напишите нам — обсудим проект бесплатно',
       'cta.sub': 'Расскажите, что за проект, а мы предложим характер, сроки и цену. Отвечаем в течение дня.',
 
-      'footer.rights': '© 2026 SCAFUS. Сайты с характером.',
+      'footer.rights': '© {year} SCAFUS. Сайты с характером.',
       'footer.privacy': 'Политика конфиденциальности',
       'footer.top': 'Наверх ↑',
       'prices.note': 'Цены на сайте — ориентир и не являются публичной офертой. Точную стоимость и состав работ фиксируем после брифа, до начала работы.',
@@ -372,15 +442,74 @@ window.SCAF_CONTENT = {
       'hero.meta': 'Design · Motion · Development · RU / EN',
       'hero.scroll': 'Scroll',
 
+      'gate.landings.d': 'One page that tells the main story and leads to an enquiry.',
+      'gate.landings.a': 'See landing pages',
+      'gate.sites.d': 'Catalogue, menu, booking and ordering on separate pages, in one character.',
+      'gate.sites.a': 'See websites',
+      'gate.prices.d': 'Six packages: what’s included, how many revisions and how long it takes.',
+      'gate.prices.a': 'Open pricing',
+      'gate.prices.cap': '“Start” landing page, launch price',
+      'gate.shots': 'Concept projects shown:',
+      'from': 'from',
+
+      'band.landings.t': 'What a landing page costs',
+      'band.sites.t': 'What a website costs',
+      'band.d': 'Three packages with a price fixed before we start.',
+      'band.a': 'Compare packages',
+
+      'meta.prices.title': 'Website pricing — SCAFUS.',
+      'meta.prices.desc': 'SCAFUS packages and prices: landing pages from $185, multi-page websites from $430. What’s included, revisions and timelines.',
+      'prices.h1': 'Pricing',
+      'prices.revs': 'Revisions',
+      'pay.title': 'Pay in two parts',
+      'pay.1.t': 'before we start',
+      'pay.1.d': 'A deposit. Work begins once it’s in.',
+      'pay.2.t': 'after approval',
+      'pay.2.d': 'Once you’ve approved the finished site.',
+
+      'meta.contacts.title': 'Contact and enquiry — SCAFUS.',
+      'meta.contacts.desc': 'Send SCAFUS an enquiry, or write to us on Telegram or by email. We reply within a day.',
+      'contacts.title': 'Tell us about your project',
+      'contacts.sub': 'Talking it through is free. We’ll suggest a character, timeline and price.',
+      'contacts.direct': 'Or write to us directly',
+      'form.aria': 'Website enquiry',
+      'form.name': 'Your name',
+      'form.contact': 'Telegram or phone',
+      'form.contactHint': 'For example, @username or +44 7000 000000',
+      'form.type': 'What kind of site',
+      'form.type.landing': 'Landing page',
+      'form.type.multi': 'Multi-page',
+      'form.type.unknown': 'Not sure',
+      'form.plan': 'Package',
+      'form.plan.none': 'Not sure yet',
+      'form.msg': 'A few words about the project',
+      'form.optional': 'optional',
+      'form.consent': 'I agree to my data being processed under the',
+      'form.consentLink': 'privacy policy',
+      'form.send': 'Send enquiry',
+      'form.where': 'form on this site',
+      'form.sending': 'Sending…',
+      'form.ok': 'Enquiry sent. We’ll reply within a day',
+      'form.okPlan': 'Package:',
+      'form.again': 'Send another one',
+      'form.err.name': 'Tell us what to call you.',
+      'form.err.contact': 'Leave a Telegram username or phone number so we can reply.',
+      'form.err.contactBad': 'That doesn’t look like Telegram or a phone number. Example: @username or +44 7000 000000.',
+      'form.err.consent': 'We can’t accept the enquiry without your consent.',
+      'form.err.send': 'We couldn’t send your enquiry. Your text is still here: try again or write to us on Telegram.',
+      'form.err.net': 'The service didn’t respond, so we don’t know if your enquiry arrived. Check your connection and try again, or write to us on Telegram.',
+      'form.err.limit': 'Too many attempts in a row. Wait a couple of minutes or write to us on Telegram.',
+      'form.err.off': 'The form isn’t connected yet. Write to us on Telegram and we’ll reply there.',
+
       'about.eyebrow': 'Who we are',
       'about.title': 'Two guys who build websites you actually want to scroll.',
       'about.text': 'Hi, we\'re Fuhan and Aid. Your site is built by the same two people you\'re chatting with: no middlemen, no lost-in-translation briefs, no forgotten edits. Tell us what you need, and we\'ll show you how it could look right away.',
       'about.stat1': 'portfolio projects',
       'about.stat2': 'every site in two languages',
       'about.stat3': 'unique design, no templates',
-
       'why.eyebrow': 'Why us',
       'why.title': 'A website people remember',
+
       'why.1.t': 'Its own character',
       'why.1.d': 'No templates: every project gets its own visual language, typefaces and mood.',
       'why.2.t': 'Lively motion',
@@ -391,14 +520,6 @@ window.SCAF_CONTENT = {
       'why.4.d': 'RU and EN out of the box: an instant switch and copy that sounds natural in both.',
       'why.4.switch': 'Language of this card',
 
-      'works.eyebrow': 'Work',
-      'works.title': 'Every site, its own character',
-      'works.sub': 'Every project has its own voice. Here are a few of them — the rest are under Landing pages and Websites.',
-      'works.allLandings': 'All landing pages →',
-      'works.allSites': 'All websites →',
-      'works.colLandings': 'Landing pages',
-      'works.colSites': 'Websites',
-      'works.next': 'The next project is yours',
       'works.inviteTitle': 'Your project is next',
       'works.inviteText': 'Tell us what you need — we’ll suggest a character, timeline and price. Your website will appear here.',
       'works.note': 'These are concept projects: fictional brands we built to show what we can do. Yours could be the first real one.',
@@ -417,7 +538,7 @@ window.SCAF_CONTENT = {
       'lp.sub': 'One page that sells: a bold first screen, lively motion and a clear path to the enquiry. Below are our landing pages and what one like them costs.',
       'sp.eyebrow': 'Work',
       'sp.title': 'Websites',
-      'sp.sub': 'When one screen isn’t enough: menus, catalogues, blogs, locations and ordering — across several pages, in one character. Below are our projects and packages.',
+      'sp.sub': 'When one screen isn’t enough: menus, catalogues, blogs, locations and ordering — across several pages, in one character. Below are our projects and prices.',
       'prices.tabs': 'Site type',
       'prices.tab.landing': 'Landing pages',
       'prices.tab.multi': 'Websites',
@@ -445,11 +566,10 @@ window.SCAF_CONTENT = {
       'process.4.d': 'We polish, test on devices and help you publish the site and connect a domain.',
 
       'prices.eyebrow': 'Pricing',
-      'prices.title': 'Clear packages',
       'prices.sub': 'Fixed price agreed before we start. Need something special? Let’s talk.',
       'prices.popular': '★ Popular',
       'prices.term': 'Timeline',
-      'prices.cta': 'Let’s talk',
+      'prices.cta': 'Send enquiry',
       'prices.legal': 'We work officially: every payment comes with an official tax receipt',
       'prices.launch': 'We’re just getting started — so our first projects get launch prices',
       'prices.oldLabel': 'Regular price',
@@ -494,7 +614,7 @@ window.SCAF_CONTENT = {
       'cta.title': 'Write to us — let’s discuss your project for free',
       'cta.sub': 'Tell us about the project and we’ll suggest a character, timeline and price. We reply within a day.',
 
-      'footer.rights': '© 2026 SCAFUS. Websites with character.',
+      'footer.rights': '© {year} SCAFUS. Websites with character.',
       'footer.privacy': 'Privacy policy',
       'footer.top': 'Back to top ↑',
       'prices.note': 'Prices on this site are a guide, not a binding offer. The exact price and scope are agreed after the brief, before work starts.',
